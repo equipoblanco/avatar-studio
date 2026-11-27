@@ -15,7 +15,7 @@ public class WebConfig implements WebMvcConfigurer {
      * Mapea la ruta URL "/uploads/**" a la carpeta física "uploads/" en el
      * servidor.
      * 
-     * <h3>¿Por qué es necesario?</h3>
+     * <h3>
      * <p>
      * Por defecto, Spring Boot no permite que los navegadores accedan a archivos
      * del disco duro por seguridad. Al añadir este "Resource Handler", le decimos:
