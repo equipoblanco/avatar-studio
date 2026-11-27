@@ -35,116 +35,98 @@ export type OfficialCategoryCode =
 interface CategoryNavTab {
   id: OfficialCategoryCode;
   label: string;
-  icon: React.ReactNode;
 }
 
 // Pestañas de navegación superior para las 7 categorías oficiales
 const CATEGORY_NAV_TABS: CategoryNavTab[] = [
+  { id: 'cuerpo_base', label: 'Cuerpo' },
+  { id: 'rostro', label: 'Rostro' },
+  { id: 'peinado', label: 'Cabello' },
+  { id: 'ropa_superior', label: 'Ropa superior' },
+  { id: 'ropa_inferior', label: 'Ropa inferior' },
+  { id: 'calzado', label: 'Zapatos' },
+  { id: 'accesorios', label: 'Accesorios' },
+];
+
+// Cosméticos faciales disponibles para la categoría Rostro
+export const ROSTRO_COSMETIC_ASSETS: CatalogAsset[] = [
   {
-    id: 'cuerpo_base',
-    label: 'Cuerpo',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="5" r="2.5" />
-        <path d="M7 21v-7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7" />
-        <path d="M12 12v9" />
-      </svg>
-    ),
+    id: 9001,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 1',
+    spriteUrl: '/cosmetics/ojos_1.png',
+    thumbnailUrl: '/cosmetics/ojos_1_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
   },
   {
-    id: 'rostro',
-    label: 'Rostro',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9 10h.01M15 10h.01" strokeWidth="3" />
-        <path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
-      </svg>
-    ),
+    id: 9002,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 2',
+    spriteUrl: '/cosmetics/ojos_2.png',
+    thumbnailUrl: '/cosmetics/ojos_2_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
   },
   {
-    id: 'peinado',
-    label: 'Cabello',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="6" cy="6" r="3" />
-        <circle cx="6" cy="18" r="3" />
-        <line x1="20" y1="4" x2="8.12" y2="15.88" />
-        <line x1="14.47" y1="14.48" x2="20" y2="20" />
-        <line x1="8.12" y1="8.12" x2="12" y2="12" />
-      </svg>
-    ),
-  },
-  {
-    id: 'ropa_superior',
-    label: 'Ropa superior',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.5a2 2 0 0 0 1.97 1.67H7v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9h2.17a2 2 0 0 0 1.97-1.67l.58-3.5a2 2 0 0 0-1.34-2.23z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'ropa_inferior',
-    label: 'Ropa inferior',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 4h14v7l-2 9h-3l-2-7-2 7H7l-2-9V4z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'calzado',
-    label: 'Zapatos',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 17a4 4 0 0 0 4 4h12a2 2 0 0 0 2-2v-3a4 4 0 0 0-4-4h-3l-2-4H7a4 4 0 0 0-4 4v5z" />
-        <path d="M7 13h4" />
-      </svg>
-    ),
-  },
-  {
-    id: 'accesorios',
-    label: 'Accesorios',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="6" cy="14" r="4" />
-        <circle cx="18" cy="14" r="4" />
-        <line x1="10" y1="14" x2="14" y2="14" />
-        <path d="M6 10l2-6M18 10l-2-6" />
-      </svg>
-    ),
+    id: 9003,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 3',
+    spriteUrl: '/cosmetics/ojos_3.png',
+    thumbnailUrl: '/cosmetics/ojos_3_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
   },
 ];
 
-// LISTA DE BOCAS: Hemos añadido 'none' al principio para permitir quitar la boca.
-const MOUTH_OPTIONS: { id: MouthStyle; label: string }[] = [
-  { id: 'none', label: 'Ninguno' },
-  { id: 'neutral', label: 'Neutral' },
-  { id: 'smile', label: 'Sonrisa' },
-  { id: 'teeth', label: 'Dientes' },
-  { id: 'open', label: 'Asombro' },
-  { id: 'smirk', label: 'Pícara' },
-  { id: 'tongue', label: 'Lengua' },
-  { id: 'frown', label: 'Seria' },
-  { id: 'laugh', label: 'Carcajada' },
-  { id: 'whistle', label: 'Silbido' },
-  { id: 'cat', label: 'Gatito' },
-  { id: 'fangs', label: 'Colmillos' },
-  { id: 'wavy', label: 'Ondulada' },
-];
+export interface MangoBodyOption {
+  id: string;
+  name: string;
+  imageUrl: string;
+  cardBg: string;
+  pillBg: string;
+}
 
-// LISTA DE OJOS: Hemos añadido 'none' al principio para permitir quitar los ojos.
-const EYE_OPTIONS: { id: EyeStyle; label: string }[] = [
-  { id: 'none', label: 'Ninguno' },
-  { id: 'classic', label: 'Clásicos' },
-  { id: 'round', label: 'Curiosos' },
-  { id: 'happy', label: 'Felices' },
-  { id: 'wink', label: 'Sonrientes' },
-  { id: 'angry', label: 'Desafiantes' },
-  { id: 'cartoon', label: 'Sorprendidos' },
-  { id: 'star', label: 'Estrella' },
-  { id: 'sleepy', label: 'Relajados' },
+export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
+  {
+    id: 'mango_maduro',
+    name: 'Mango Maduro',
+    imageUrl: '/mango_base.png',
+    cardBg: 'bg-[#F5F1FF]',
+    pillBg: 'bg-[#EAE4FE]',
+  },
+  {
+    id: 'mango_verde',
+    name: 'Mango Verde',
+    imageUrl: '/mango_verde.png',
+    cardBg: 'bg-[#EDF9ED]',
+    pillBg: 'bg-[#DCF5DC]',
+  },
+  {
+    id: 'mango_pinton',
+    name: 'Mango Pintón',
+    imageUrl: '/mango_pinton.png',
+    cardBg: 'bg-[#FFF9EC]',
+    pillBg: 'bg-[#FEF0D5]',
+  },
 ];
 
 interface AvatarStudioEditorPageProps {
@@ -162,9 +144,13 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   const [incompatibilityRules, setIncompatibilityRules] = useState<IncompatibilityRule[]>([]);
   const [equippedAssets, setEquippedAssets] = useState<Record<string, CatalogAsset | null>>({});
 
-  // --- ESTADOS DE CUERPO BASE ---
+  // --- ESTADOS DE CUERPO BASE (ESTADOS DEL MANGO) ---
+  const [selectedBodyId, setSelectedBodyId] = useState<string>('mango_maduro');
   const [skinColor, setSkinColor] = useState<string>('#FFFFFF');
   const [bodyPattern, setBodyPattern] = useState<BodyPatternType>('none');
+
+  const currentBodyOption =
+    MANGO_BODY_OPTIONS.find((b) => b.id === selectedBodyId) || MANGO_BODY_OPTIONS[0];
 
   // --- ESTADOS DE EXPRESIONES FACIALES ---
   // Inicializados en 'none' para que el avatar aparezca sin cara por defecto.
@@ -172,7 +158,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   const [mouthStyle, setMouthStyle] = useState<MouthStyle>('none');
 
   // --- ESTADOS DE UI ---
-  const [activeTab, setActiveTab] = useState<OfficialCategoryCode>('rostro');
+  const [activeTab, setActiveTab] = useState<OfficialCategoryCode>('cuerpo_base');
   const [outfitName, setOutfitName] = useState<string>('mi_avatar');
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState<boolean>(true);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
@@ -270,20 +256,23 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
 
       const pickRandom = (arr: CatalogAsset[]) => (arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : null);
 
-      // Incluimos 'none' en las listas para aleatorizar caras vacías
-      const eyesList: EyeStyle[] = ['none', 'classic', 'cartoon', 'wink', 'happy', 'angry', 'round', 'star', 'sleepy'];
-      const mouthList: MouthStyle[] = [
-        'none', 'neutral', 'smile', 'teeth', 'open', 'smirk', 'tongue',
-        'frown', 'laugh', 'whistle', 'cat', 'fangs', 'wavy',
-      ];
-      const skinList = AVATAR_BASE_COLORS.map((c) => c.hex);
+      // Seleccionar estado de mango aleatorio
+      const randomMango = MANGO_BODY_OPTIONS[Math.floor(Math.random() * MANGO_BODY_OPTIONS.length)];
+      setSelectedBodyId(randomMango.id);
 
-      setEyesStyle(eyesList[Math.floor(Math.random() * eyesList.length)]);
-      setMouthStyle(mouthList[Math.floor(Math.random() * mouthList.length)]);
-      setSkinColor(skinList[Math.floor(Math.random() * skinList.length)]);
+      // Desactivar expresiones faciales artificiales (se usan cosméticos png)
+      setEyesStyle('none');
+      setMouthStyle('none');
+
+      // Cosmético facial aleatorio (ojos disponibles o ninguno)
+      const randomRostro =
+        Math.random() > 0.3
+          ? ROSTRO_COSMETIC_ASSETS[Math.floor(Math.random() * ROSTRO_COSMETIC_ASSETS.length)]
+          : null;
 
       setEquippedAssets((prev) => ({
         ...prev,
+        rostro: randomRostro,
         peinado: pickRandom(availableHairs),
         ropa_superior: pickRandom(availableTops),
         ropa_inferior: pickRandom(availableBottoms),
@@ -309,10 +298,12 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
       calzado: null,
       accesorios: null,
     }));
+    setSelectedBodyId('mango_maduro');
     setSkinColor('#FFFFFF');
     setBodyPattern('none');
     setEyesStyle('none');   // Resetea a Ninguno
     setMouthStyle('none');  // Resetea a Ninguno
+    setZoomLevel(100);      // Resetea zoom a 100%
     setHasUnsavedChanges(true);
   };
 
@@ -350,15 +341,12 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
     }
   };
 
-  // --- TEXTOS DINÁMICOS SEGÚN LA PESTAÑA ---
-  const isRostro = activeTab === 'rostro';
-  const pageHeadline = isRostro ? 'Ponle tu mejor cara.' : 'Hazlo a tu manera.';
-  const pageSubtitle = isRostro
-    ? 'Un gesto lo cambia todo. Combina ojos y bocas a tu estilo.'
-    : 'Mezcla, prueba y crea un avatar que sea tan único como tú.';
+  // --- TEXTO PRINCIPAL ESTÁTICO DE LA PLATAFORMA ---
+  const pageHeadline = 'Hazlo a tu manera.';
+  const pageSubtitle = 'Mezcla, prueba y crea un avatar que sea tan único como tú.';
 
   const activeTabObj = CATEGORY_NAV_TABS.find((t) => t.id === activeTab);
-  const activeCategoryName = activeTabObj?.label || 'Rostro';
+  const activeCategoryName = activeTabObj?.label || 'Cuerpo';
 
   return (
     <div className="h-full w-full overflow-hidden bg-[#FAF9FD] text-[#252137] flex flex-col px-6 py-4 select-none">
@@ -384,13 +372,17 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-[78px] h-[72px] rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all ${isActive
-                    ? 'bg-[#7446E8] text-white border-2 border-[#252137] shadow-[2px_2px_0px_#252137]'
-                    : 'bg-white border border-[#E5E3ED] text-[#252137] hover:border-purple-300 hover:bg-stone-50 shadow-2xs'
+                  className={`w-[78px] h-[72px] rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${isActive
+                    ? 'bg-[#7042E7] text-white shadow-md shadow-purple-500/25 border border-purple-600'
+                    : 'bg-white border border-[#ECEAF3] text-[#252137] hover:border-purple-300 hover:bg-[#FAF8FF] shadow-xs'
                     }`}
                 >
-                  <div>{tab.icon}</div>
-                  <span className="text-[10px] font-bold leading-tight line-clamp-1">
+                  <img
+                    src={isActive ? `/icons/${tab.id}_white.png` : `/icons/${tab.id}_purple.png`}
+                    alt={tab.label}
+                    className="w-6 h-6 object-contain pointer-events-none select-none transition-transform"
+                  />
+                  <span className={`text-[10px] font-bold leading-tight line-clamp-1 ${isActive ? 'text-white' : 'text-[#252137]'}`}>
                     {tab.label}
                   </span>
                 </button>
@@ -405,21 +397,21 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
           {/* COLUMNA IZQUIERDA: VISOR DEL AVATAR */}
-          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-white border-2 border-[#252137] rounded-3xl p-5 shadow-sm">
-            <div className="flex-1 min-h-[260px] flex flex-col items-center justify-center relative overflow-hidden">
-              <div className="w-[240px] h-[240px] rounded-full bg-[#A0E7E5] absolute flex items-center justify-center" />
+          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-white border-2 border-[#252137] rounded-3xl p-5 shadow-sm min-h-0 overflow-hidden">
+            <div className="flex-1 min-h-0 flex flex-col items-center justify-center relative overflow-hidden py-1">
 
               <div
-                className="relative z-10 w-[240px] h-[240px] flex items-center justify-center transition-transform"
+                className="relative z-10 w-[340px] h-[340px] max-w-full max-h-full aspect-square flex items-center justify-center transition-transform"
                 style={{ transform: `scale(${zoomLevel / 100})` }}
               >
                 <ToonixPreviewer
+                  baseImageUrl={currentBodyOption.imageUrl}
                   skinColorHex={skinColor}
                   bodyPattern={bodyPattern}
                   eyesStyle={eyesStyle}
                   mouthStyle={mouthStyle}
-                  width={240}
-                  height={240}
+                  width={340}
+                  height={340}
                   showPedestal={false}
                 />
 
@@ -459,15 +451,17 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
-                  className="hover:text-stone-900 px-1"
+                  className="hover:text-stone-900 px-1 font-bold text-sm"
+                  title="Alejar"
                 >
                   −
                 </button>
-                <span>{zoomLevel}%</span>
+                <span className="min-w-[40px] text-center font-mono">{zoomLevel}%</span>
                 <button
                   type="button"
-                  onClick={() => setZoomLevel((z) => Math.min(140, z + 10))}
-                  className="hover:text-stone-900 px-1"
+                  onClick={() => setZoomLevel((z) => Math.min(180, z + 10))}
+                  className="hover:text-stone-900 px-1 font-bold text-sm"
+                  title="Acercar"
                 >
                   +
                 </button>
@@ -484,7 +478,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             </div>
 
             {/* Nombre y Botón Guardar */}
-            <div className="mt-4 pt-3 border-t border-[#E5E3ED] space-y-2.5 shrink-0">
+            <div className="mt-3 pt-3 border-t border-[#E5E3ED] space-y-2 shrink-0">
               <div className="flex justify-between items-center text-[11px] font-bold text-stone-600">
                 <span>Nombre de tu avatar</span>
                 <span className="text-stone-400 font-mono">{outfitName.length} / 24</span>
@@ -498,10 +492,10 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   setOutfitName(e.target.value);
                   setHasUnsavedChanges(true);
                 }}
-                className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl px-4 py-2.5 text-xs font-semibold text-[#252137] outline-none focus:border-[#7446E8] focus:ring-2 focus:ring-[#7446E8]/20 transition-all shadow-inner"
+                className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl px-4 py-2 text-xs font-semibold text-[#252137] outline-none focus:border-[#7446E8] focus:ring-2 focus:ring-[#7446E8]/20 transition-all shadow-inner"
               />
 
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex items-center justify-between pt-0.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold">
                   <span
                     className={`w-2 h-2 rounded-full ${hasUnsavedChanges ? 'bg-[#7446E8] animate-pulse' : 'bg-emerald-500'
@@ -537,290 +531,140 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               <h2 className="text-xl font-black text-[#252137]">
                 {activeCategoryName}
               </h2>
+              {activeTab === 'cuerpo_base' && (
+                <p className="text-xs text-stone-500 font-medium mt-0.5">
+                  Selecciona el estado del mango
+                </p>
+              )}
+              {activeTab === 'rostro' && (
+                <p className="text-xs text-stone-500 font-medium mt-0.5">
+                  Selecciona la expresión de tu avatar
+                </p>
+              )}
             </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto py-3 pr-1 scrollbar-thin scrollbar-thumb-stone-200">
 
               {/* =========================================================
-                  VISTA 1: ROSTRO (OJOS Y BOCAS)
+                  VISTA 1: ROSTRO (COSMÉTICOS FACIALES)
                   ========================================================= */}
               {activeTab === 'rostro' && (
-                <div className="space-y-6">
-                  <div className="relative">
-                    <input
-                      type="text"
-                      placeholder="Buscar ojos o bocas... /"
-                      className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl px-4 py-2.5 text-xs text-stone-600 placeholder-stone-400 outline-none focus:border-[#7446E8]"
-                    />
-                  </div>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {/* Opción 1: Ninguno */}
+                    <button
+                      type="button"
+                      onClick={() => handleUnequipAsset('rostro')}
+                      title="Ninguno / Sin rostro"
+                      className={`p-3 rounded-2xl flex flex-col items-center justify-between transition-all cursor-pointer relative aspect-square ${
+                        equippedAssets.rostro === null || equippedAssets.rostro === undefined
+                          ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                          : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                      }`}
+                    >
+                      {(equippedAssets.rostro === null || equippedAssets.rostro === undefined) && (
+                        <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
+                          ✓
+                        </div>
+                      )}
 
-                  {/* SECCIÓN OJOS */}
-                  <div>
-                    <div className="flex justify-between items-center mb-2.5">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#252137]">
-                        <span>👁</span>
-                        <span>Ojos</span>
+                      <div className="w-full flex-1 flex items-center justify-center text-stone-400">
+                        <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                          <circle cx="12" cy="12" r="9" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
                       </div>
-                      <span className="text-[11px] font-semibold text-stone-500 capitalize">
-                        {eyesStyle === 'none' ? 'Ninguno' : eyesStyle}
-                      </span>
-                    </div>
 
-                    <div className="grid grid-cols-4 gap-3">
-                      {EYE_OPTIONS.map((item) => {
-                        const isSelected = eyesStyle === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              setEyesStyle(item.id);
-                              setHasUnsavedChanges(true);
-                            }}
-                            className={`p-3 rounded-2xl flex flex-col items-center justify-center transition-all cursor-pointer relative aspect-[4/3] ${isSelected
+                      <span className="text-[11px] font-bold text-[#252137] text-center line-clamp-1">
+                        Ninguno
+                      </span>
+                    </button>
+
+                    {/* Cosméticos faciales (Ojos) */}
+                    {ROSTRO_COSMETIC_ASSETS.map((asset) => {
+                      const isEquipped = equippedAssets.rostro?.id === asset.id;
+                      return (
+                        <button
+                          key={asset.id}
+                          type="button"
+                          onClick={() => handleEquipAsset('rostro', asset)}
+                          title={asset.name}
+                          className={`p-3 rounded-2xl flex flex-col items-center justify-between transition-all cursor-pointer relative aspect-square ${
+                            isEquipped
                               ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
                               : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
-                              }`}
-                          >
-                            {isSelected && (
-                              <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
-                                ✓
-                              </div>
-                            )}
-
-                            <div className="h-7 flex items-center justify-center">
-                              {/* Ícono de Ninguno (Círculo tachado) para Ojos */}
-                              {item.id === 'none' && (
-                                <svg viewBox="0 0 24 24" className="w-6 h-6 text-stone-400" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                                  <circle cx="12" cy="12" r="9" />
-                                  <line x1="6" y1="6" x2="18" y2="18" />
-                                </svg>
-                              )}
-                              {item.id === 'classic' && (
-                                <div className="flex gap-4">
-                                  <span className="w-2.5 h-2.5 rounded-full bg-[#252137]" />
-                                  <span className="w-2.5 h-2.5 rounded-full bg-[#252137]" />
-                                </div>
-                              )}
-                              {item.id === 'round' && (
-                                <div className="flex gap-4">
-                                  <span className="w-2.5 h-3.5 rounded-full bg-[#252137]" />
-                                  <span className="w-2.5 h-3.5 rounded-full bg-[#252137]" />
-                                </div>
-                              )}
-                              {item.id === 'happy' && (
-                                <div className="flex gap-4 text-base font-black text-[#252137]">
-                                  <span>^</span>
-                                  <span>^</span>
-                                </div>
-                              )}
-                              {item.id === 'wink' && (
-                                <div className="flex gap-4 text-base font-black text-[#252137]">
-                                  <span>^</span>
-                                  <span>^</span>
-                                </div>
-                              )}
-                              {item.id === 'angry' && (
-                                <div className="flex gap-4">
-                                  <span className="w-3.5 h-1.5 bg-[#252137] rotate-12 rounded-sm" />
-                                  <span className="w-3.5 h-1.5 bg-[#252137] -rotate-12 rounded-sm" />
-                                </div>
-                              )}
-                              {item.id === 'cartoon' && (
-                                <div className="flex gap-4">
-                                  <span className="w-2.5 h-2.5 rounded-full border-2 border-[#252137]" />
-                                  <span className="w-2.5 h-2.5 rounded-full border-2 border-[#252137]" />
-                                </div>
-                              )}
-                              {item.id === 'star' && (
-                                <div className="flex gap-3 text-xs text-[#252137]">
-                                  <span>★</span>
-                                  <span>★</span>
-                                </div>
-                              )}
-                              {item.id === 'sleepy' && (
-                                <div className="flex gap-3">
-                                  <span className="w-3.5 h-1 bg-[#252137] rounded-sm" />
-                                  <span className="w-3.5 h-1 bg-[#252137] rounded-sm" />
-                                </div>
-                              )}
+                          }`}
+                        >
+                          {isEquipped && (
+                            <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
+                              ✓
                             </div>
+                          )}
 
-                            <span className="text-[11px] font-bold text-[#252137] mt-2">
-                              {item.label}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                          <div className="w-full flex-1 flex items-center justify-center p-1">
+                            <img
+                              src={asset.thumbnailUrl || asset.spriteUrl}
+                              alt={asset.name}
+                              className="max-h-16 max-w-16 object-contain filter drop-shadow-2xs select-none"
+                              draggable={false}
+                            />
+                          </div>
 
-                  {/* SECCIÓN BOCAS */}
-                  <div>
-                    <div className="flex justify-between items-center mb-2.5">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#252137]">
-                        <span>😊</span>
-                        <span>Bocas</span>
-                      </div>
-                      <span className="text-[11px] font-semibold text-stone-500 capitalize">
-                        {mouthStyle === 'none' ? 'Ninguno' : mouthStyle}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                      {MOUTH_OPTIONS.map((item) => {
-                        const isSelected = mouthStyle === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              setMouthStyle(item.id);
-                              setHasUnsavedChanges(true);
-                            }}
-                            className={`p-3 rounded-2xl flex flex-col items-center justify-center transition-all cursor-pointer relative aspect-[4/3] ${isSelected
-                              ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                              : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
-                              }`}
-                          >
-                            {isSelected && (
-                              <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
-                                ✓
-                              </div>
-                            )}
-
-                            <div className="h-7 flex items-center justify-center">
-                              {/* Ícono de Ninguno (Círculo tachado) para Bocas */}
-                              {item.id === 'none' && (
-                                <svg viewBox="0 0 24 24" className="w-6 h-6 text-stone-400" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                                  <circle cx="12" cy="12" r="9" />
-                                  <line x1="6" y1="6" x2="18" y2="18" />
-                                </svg>
-                              )}
-                              {item.id === 'neutral' && (
-                                <div className="w-6 h-1 bg-[#252137] rounded-full" />
-                              )}
-                              {item.id === 'smile' && (
-                                <div className="w-6 h-3 border-b-3 border-[#252137] rounded-b-full" />
-                              )}
-                              {item.id === 'teeth' && (
-                                <div className="w-6 h-3 rounded-md border-2 border-[#252137]" />
-                              )}
-                              {item.id === 'open' && (
-                                <div className="w-3.5 h-4 bg-[#252137] rounded-full" />
-                              )}
-                              {item.id === 'smirk' && (
-                                <div className="w-6 h-2 border-b-3 border-[#252137] rounded-br-full rotate-6" />
-                              )}
-                              {item.id === 'tongue' && (
-                                <div className="relative flex flex-col items-center">
-                                  <div className="w-5 h-2 border-b-2 border-[#252137] rounded-b-full" />
-                                  <div className="w-3 h-2.5 bg-rose-500 rounded-b-md -mt-0.5" />
-                                </div>
-                              )}
-                              {item.id === 'frown' && (
-                                <div className="w-6 h-3 border-t-3 border-[#252137] rounded-t-full mt-1" />
-                              )}
-                              {item.id === 'laugh' && (
-                                <div className="w-6 h-3.5 bg-[#252137] rounded-b-full relative overflow-hidden">
-                                  <div className="w-4 h-2 bg-rose-500 rounded-t-full absolute bottom-0 left-1" />
-                                </div>
-                              )}
-                              {item.id === 'whistle' && (
-                                <div className="w-2.5 h-2.5 rounded-full bg-[#252137]" />
-                              )}
-                              {item.id === 'cat' && (
-                                <span className="text-xs font-black text-[#252137] tracking-tighter">:3</span>
-                              )}
-                              {item.id === 'fangs' && (
-                                <div className="w-6 h-3 bg-[#252137] rounded-b-full relative flex justify-around px-0.5">
-                                  <span className="w-1 h-1.5 bg-white rounded-b-xs" />
-                                  <span className="w-1 h-1.5 bg-white rounded-b-xs" />
-                                </div>
-                              )}
-                              {item.id === 'wavy' && (
-                                <span className="text-base font-black text-[#252137] leading-none">~</span>
-                              )}
-                            </div>
-
-                            <span className="text-[11px] font-bold text-[#252137] mt-2">
-                              {item.label}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                          <span className="text-[11px] font-bold text-[#252137] text-center line-clamp-1 w-full mt-1">
+                            {asset.name}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
 
               {/* =========================================================
-                  VISTA 2: CUERPO BASE (COLORES Y PATRONES)
+                  VISTA 2: CUERPO BASE (ESTADOS DEL MANGO)
                   ========================================================= */}
               {activeTab === 'cuerpo_base' && (
-                <div className="space-y-5">
-                  <div>
-                    <h4 className="text-[11px] font-extrabold text-[#252137] uppercase tracking-wider mb-2">
-                      Colores Solos
-                    </h4>
-                    <div className="grid grid-cols-6 gap-2.5">
-                      {AVATAR_BASE_COLORS.map((c) => {
-                        const isSelected = skinColor.toLowerCase() === c.hex.toLowerCase();
-                        return (
-                          <button
-                            key={c.id}
-                            type="button"
-                            onClick={() => {
-                              setSkinColor(c.hex);
-                              setHasUnsavedChanges(true);
-                            }}
-                            title={c.name}
-                            className={`aspect-square rounded-2xl transition-all relative flex flex-col items-center justify-center p-2 shadow-xs ${isSelected
-                              ? 'border-2 border-[#7446E8] ring-3 ring-[#7446E8]/30 scale-105 shadow-md z-10'
-                              : 'border border-[#DEDCE7] hover:border-purple-300'
-                              }`}
-                            style={{ backgroundColor: c.hex }}
-                          >
-                            {isSelected && (
-                              <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
-                                ✓
-                              </div>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                <div className="grid grid-cols-3 gap-4 h-full max-h-[380px] pt-1">
+                  {MANGO_BODY_OPTIONS.map((mango) => {
+                    const isSelected = selectedBodyId === mango.id;
+                    return (
+                      <div
+                        key={mango.id}
+                        onClick={() => {
+                          setSelectedBodyId(mango.id);
+                          setHasUnsavedChanges(true);
+                        }}
+                        className={`relative rounded-3xl p-4 flex flex-col justify-between items-center cursor-pointer transition-all duration-200 select-none ${mango.cardBg} ${
+                          isSelected
+                            ? 'border-2 border-[#7446E8] shadow-xs'
+                            : 'border-2 border-transparent hover:border-stone-300'
+                        }`}
+                      >
+                        {/* Indicador de Selección con Checkmark */}
+                        {isSelected && (
+                          <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white flex items-center justify-center text-[10px] font-black absolute top-3.5 right-3.5 shadow-xs">
+                            ✓
+                          </div>
+                        )}
 
-                  <div>
-                    <h4 className="text-[11px] font-extrabold text-[#252137] uppercase tracking-wider mb-2">
-                      Patrones de Piel
-                    </h4>
-                    <div className="grid grid-cols-4 gap-2.5">
-                      {WII_PATTERNS.map((pat) => {
-                        const isSelected = bodyPattern === pat.id;
-                        return (
-                          <button
-                            key={pat.id}
-                            type="button"
-                            onClick={() => {
-                              setBodyPattern(pat.id);
-                              setHasUnsavedChanges(true);
-                            }}
-                            className={`p-3 rounded-2xl flex flex-col items-center justify-center transition-all ${isSelected
-                              ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                              : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
-                              }`}
-                          >
-                            <PatternIconSvg pattern={pat.id} className="w-8 h-8" />
-                            <span className="text-[10px] font-bold text-[#252137] mt-1 line-clamp-1">
-                              {pat.name}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                        {/* Imagen del Mango */}
+                        <div className="flex-1 w-full flex items-center justify-center py-2 min-h-[200px]">
+                          <img
+                            src={mango.imageUrl}
+                            alt={mango.name}
+                            className="max-h-[220px] w-auto object-contain pointer-events-none drop-shadow-sm select-none transition-transform hover:scale-105"
+                          />
+                        </div>
+
+                        {/* Etiqueta / Botón Píldora */}
+                        <div
+                          className={`w-full py-2.5 px-3 rounded-2xl text-center text-xs font-black tracking-tight text-[#252137] ${mango.pillBg} shadow-2xs`}
+                        >
+                          {mango.name}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
