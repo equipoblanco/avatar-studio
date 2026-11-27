@@ -24,6 +24,26 @@ public class OutfitManifestDto {
     private String skinColor = "#FFFFFF";
 
     /**
+     * Identificador del cuerpo base del avatar (ej: "mango_maduro", "mango_verde", "mango_pinton")
+     */
+    private String bodyId;
+
+    /**
+     * Estilo de ojos cuando se usan expresiones procedimentales
+     */
+    private String eyesStyle;
+
+    /**
+     * Estilo de boca cuando se usan expresiones procedimentales
+     */
+    private String mouthStyle;
+
+    /**
+     * Metadatos opcionales para snapshot visual o previsualizaciones
+     */
+    private Map<String, Object> metadata;
+
+    /**
      * Mapa de ranuras donde la clave es el código de categoría (ej: "peinado", "ropa_superior")
      * y el valor es el activo asignado a ese slot.
      * Garantiza la unicidad por ranura (CA-02).

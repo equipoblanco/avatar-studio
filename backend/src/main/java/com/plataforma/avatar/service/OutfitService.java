@@ -93,4 +93,10 @@ public class OutfitService {
                 .updatedAt(outfit.getUpdatedAt())
                 .build();
     }
+
+    public void deleteOutfit(Long outfitId, Long userId) {
+        Outfit outfit = outfitRepository.findByIdAndUserId(outfitId, userId)
+                .orElseThrow(() -> new EntityNotFoundException("Outfit no encontrado con ID: " + outfitId));
+        outfitRepository.delete(outfit);
+    }
 }

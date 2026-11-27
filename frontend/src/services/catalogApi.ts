@@ -1,16 +1,20 @@
 import { Category, CatalogAsset } from '../types/catalog';
+import { mockStore } from './mockDataStore';
 
 const API_BASE = '/api/catalog';
 
 export const catalogApi = {
   async getCategories(): Promise<Category[]> {
     try {
-      const res = await fetch(`${API_BASE}/categories`);
-      if (res.ok) return await res.json();
+      const res = await fetch(`${API_BASE}/categories`, { signal: AbortSignal.timeout(2000) });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) return data;
+      }
     } catch (e) {
-      console.error('Error al cargar categorías reales:', e);
+      // Fallback local
     }
-    return []; // Si falla, devolvemos array vacío (adiós al mock)
+    return mockStore.getCategories();
   },
 
   async getCatalogAssets(params?: {
@@ -28,14 +32,14 @@ export const catalogApi = {
       if (params?.userId) queryParams.set('userId', params.userId.toString());
       if (params?.availableOnly !== undefined) queryParams.set('availableOnly', params.availableOnly.toString());
 
-      const res = await fetch(`${API_BASE}/assets?${queryParams.toString()}`);
+      const res = await fetch(`${API_BASE}/assets?${queryParams.toString()}`, { signal: AbortSignal.timeout(2000) });
       if (res.ok) {
         const data = await res.json();
-        return data; // Devolvemos exactamente lo que diga Java (si está vacío, será vacío)
+        if (Array.isArray(data) && data.length > 0) return data;
       }
     } catch (e) {
-      console.error('Error al cargar activos reales:', e);
+      // Fallback local
     }
-    return []; // Si falla, devolvemos array vacío (adiós al mock)
+    return mockStore.getCatalogAssets(params);
   },
 };
