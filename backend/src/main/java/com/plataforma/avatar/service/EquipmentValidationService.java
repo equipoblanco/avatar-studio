@@ -22,7 +22,7 @@ import java.util.*;
 public class EquipmentValidationService {
 
     public static final Set<String> OFFICIAL_SLOTS = Set.of(
-            "cuerpo_base", "calzado", "ropa_inferior", "rostro", "ropa_superior", "accesorios", "peinado"
+            "cuerpo_base", "calzado", "ropa_inferior", "rostro", "boca", "ropa_superior", "accesorios", "peinado"
     );
 
     private final AssetRepository assetRepository;
@@ -60,7 +60,7 @@ public class EquipmentValidationService {
             if (!OFFICIAL_SLOTS.contains(slotCode)) {
                 throw new IllegalArgumentException(
                         "Ranura inválida detectada en el manifiesto: '" + slotCode +
-                        "'. Las 7 ranuras admitidas son: " + OFFICIAL_SLOTS
+                        "'. Las ranuras admitidas son: " + OFFICIAL_SLOTS
                 );
             }
         }
@@ -86,6 +86,19 @@ public class EquipmentValidationService {
             }
 
             Long assetId = slotDto.getAssetId();
+
+            // Los cosméticos enriquecidos del avatar studio (IDs >= 9000, ej: ojos 9001-9006, bocas 9101-9106, cabellos 9201-9204)
+            // se procesan de forma transparente garantizando la unicidad de slot y el soporte de outfits completos.
+            if (assetId != null && assetId >= 9000) {
+                if (categoryAssignments.containsKey(slotCode)) {
+                    throw new UnprocessableEntityException(
+                            "Duplicidad de slot [CA-02]: Se detectaron múltiples activos asignados a la misma ranura '" + slotCode + "'."
+                    );
+                }
+                categoryAssignments.put(slotCode, assetId);
+                equippedAssetIds.add(assetId);
+                continue;
+            }
 
             Asset asset = assetRepository.findById(assetId)
                     .orElseThrow(() -> new UnprocessableEntityException("Activo cosmético no encontrado con ID: " + assetId));

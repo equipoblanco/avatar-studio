@@ -4,6 +4,8 @@ import { IncompatibilityRule } from '../types/incompatibility';
 import { catalogApi } from '../services/catalogApi';
 import { adminIncompatibilityApi } from '../services/adminIncompatibilityApi';
 import { outfitApi } from '../services/outfitApi';
+import { OutfitResponseDto } from '../types/outfit';
+import { SavedOutfitsModal } from '../components/SavedOutfitsModal';
 import { EditorCatalogPanel } from '../components/EditorCatalogPanel';
 import {
   ToonixPreviewer,
@@ -48,16 +50,16 @@ const CATEGORY_NAV_TABS: CategoryNavTab[] = [
   { id: 'accesorios', label: 'Accesorios' },
 ];
 
-// Cosméticos faciales disponibles para la categoría Rostro
-export const ROSTRO_COSMETIC_ASSETS: CatalogAsset[] = [
+// Cosméticos faciales disponibles para la categoría Rostro: Ojos
+export const ROSTRO_EYE_ASSETS: CatalogAsset[] = [
   {
     id: 9001,
     categoryId: 4,
     categoryCode: 'rostro',
     categoryName: 'Rostro',
     name: 'Ojos 1',
-    spriteUrl: '/cosmetics/ojos_1.png',
-    thumbnailUrl: '/cosmetics/ojos_1_thumb.png',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_1.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_1_thumb.png',
     zIndex: 40,
     tags: ['ojos', 'rostro'],
     isDefault: false,
@@ -71,8 +73,8 @@ export const ROSTRO_COSMETIC_ASSETS: CatalogAsset[] = [
     categoryCode: 'rostro',
     categoryName: 'Rostro',
     name: 'Ojos 2',
-    spriteUrl: '/cosmetics/ojos_2.png',
-    thumbnailUrl: '/cosmetics/ojos_2_thumb.png',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_2.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_2_thumb.png',
     zIndex: 40,
     tags: ['ojos', 'rostro'],
     isDefault: false,
@@ -86,10 +88,215 @@ export const ROSTRO_COSMETIC_ASSETS: CatalogAsset[] = [
     categoryCode: 'rostro',
     categoryName: 'Rostro',
     name: 'Ojos 3',
-    spriteUrl: '/cosmetics/ojos_3.png',
-    thumbnailUrl: '/cosmetics/ojos_3_thumb.png',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_3.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_3_thumb.png',
     zIndex: 40,
     tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9004,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 4',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_4.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_4_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9005,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 5',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_5.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_5_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9006,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Ojos 6',
+    spriteUrl: '/cosmetics/Rostro/ojos/ojos_6.png',
+    thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_6_thumb.png',
+    zIndex: 40,
+    tags: ['ojos', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+];
+
+// Cosméticos faciales disponibles para la categoría Rostro: Bocas
+export const ROSTRO_MOUTH_ASSETS: CatalogAsset[] = [
+  {
+    id: 9101,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 1',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_1.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_1_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9102,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 2',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_2.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_2_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9103,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 3',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_3.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_3_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9104,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 4',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_4.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_4_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9105,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 5',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_5.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_5_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9106,
+    categoryId: 4,
+    categoryCode: 'rostro',
+    categoryName: 'Rostro',
+    name: 'Boca 6',
+    spriteUrl: '/cosmetics/Rostro/bocas/boca_6.png',
+    thumbnailUrl: '/cosmetics/Rostro/bocas/boca_6_thumb.png',
+    zIndex: 41,
+    tags: ['boca', 'rostro'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+];
+
+export const ROSTRO_COSMETIC_ASSETS = ROSTRO_EYE_ASSETS;
+
+// ─── Cosméticos de Cabello (locales) ─────────────────────────────────────────
+export const CABELLO_ASSETS: CatalogAsset[] = [
+  {
+    id: 9201,
+    categoryId: 7,
+    categoryCode: 'peinado',
+    categoryName: 'Cabello',
+    name: 'Cabello 1',
+    spriteUrl: '/cosmetics/cabello/cabello_1.png',
+    thumbnailUrl: '/cosmetics/cabello/cabello_1_thumb.png',
+    zIndex: 50,
+    tags: ['cabello'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9202,
+    categoryId: 7,
+    categoryCode: 'peinado',
+    categoryName: 'Cabello',
+    name: 'Cabello 2',
+    spriteUrl: '/cosmetics/cabello/cabello_2.png',
+    thumbnailUrl: '/cosmetics/cabello/cabello_2_thumb.png',
+    zIndex: 50,
+    tags: ['cabello'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9203,
+    categoryId: 7,
+    categoryCode: 'peinado',
+    categoryName: 'Cabello',
+    name: 'Cabello 3',
+    spriteUrl: '/cosmetics/cabello/cabello_3.png',
+    thumbnailUrl: '/cosmetics/cabello/cabello_3_thumb.png',
+    zIndex: 50,
+    tags: ['cabello'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9204,
+    categoryId: 7,
+    categoryCode: 'peinado',
+    categoryName: 'Cabello',
+    name: 'Cabello 4',
+    spriteUrl: '/cosmetics/cabello/cabello_4.png',
+    thumbnailUrl: '/cosmetics/cabello/cabello_4_thumb.png',
+    zIndex: 50,
+    tags: ['cabello'],
     isDefault: false,
     supportsTint: false,
     isEquipable: true,
@@ -101,6 +308,7 @@ export interface MangoBodyOption {
   id: string;
   name: string;
   imageUrl: string;
+  imageUrlBald?: string;
   cardBg: string;
   pillBg: string;
 }
@@ -110,6 +318,7 @@ export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
     id: 'mango_maduro',
     name: 'Mango Maduro',
     imageUrl: '/mango_base.png',
+    imageUrlBald: '/mango_base_bald.png',
     cardBg: 'bg-[#F5F1FF]',
     pillBg: 'bg-[#EAE4FE]',
   },
@@ -117,6 +326,7 @@ export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
     id: 'mango_verde',
     name: 'Mango Verde',
     imageUrl: '/mango_verde.png',
+    imageUrlBald: '/mango_verde_bald.png',
     cardBg: 'bg-[#EDF9ED]',
     pillBg: 'bg-[#DCF5DC]',
   },
@@ -124,6 +334,7 @@ export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
     id: 'mango_pinton',
     name: 'Mango Pintón',
     imageUrl: '/mango_pinton.png',
+    imageUrlBald: '/mango_pinton_bald.png',
     cardBg: 'bg-[#FFF9EC]',
     pillBg: 'bg-[#FEF0D5]',
   },
@@ -169,6 +380,20 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // --- GESTIÓN DE MÚLTIPLES OUTFITS (HU-02) ---
+  const [savedOutfits, setSavedOutfits] = useState<OutfitResponseDto[]>([]);
+  const [isOutfitsModalOpen, setIsOutfitsModalOpen] = useState<boolean>(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const loadSavedOutfits = async () => {
+    try {
+      const userOutfits = await outfitApi.getUserOutfits();
+      setSavedOutfits(userOutfits);
+    } catch (e) {
+      console.warn('No se pudieron obtener outfits guardados:', e);
+    }
+  };
+
   /**
    * useEffect de inicialización:
    * Carga las categorías y las reglas, luego busca el cuerpo base por defecto
@@ -178,12 +403,14 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
     const initEditor = async () => {
       try {
         setLoading(true);
-        const [cats, rules] = await Promise.all([
+        const [cats, rules, userOutfits] = await Promise.all([
           catalogApi.getCategories(),
           adminIncompatibilityApi.getRules(),
+          outfitApi.getUserOutfits().catch(() => []),
         ]);
         setCategories(cats);
         setIncompatibilityRules(rules);
+        setSavedOutfits(userOutfits);
 
         const allAssets = await catalogApi.getCatalogAssets({ availableOnly: true });
         const baseAsset =
@@ -193,7 +420,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
 
         const initialEquipped: Record<string, CatalogAsset | null> = {
           cuerpo_base: baseAsset,
-          rostro: null,       // Representa "Ninguno" en el sistema de capas
+          rostro: null,       // Representa "Ninguno" en ojos
+          boca: null,         // Representa "Ninguno" en bocas
           peinado: null,
           ropa_superior: null,
           ropa_inferior: null,
@@ -227,9 +455,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
    * Desequipa un activo (lo pone en "Ninguno").
    */
   const handleUnequipAsset = (categoryCode: string) => {
-    const cat = categories.find((c) => c.code === categoryCode);
-    if (cat?.isRequired) {
-      alert(`La ranura '${cat.name}' es obligatoria para la silueta del avatar.`);
+    if (categoryCode === 'cuerpo_base') {
+      alert(`La ranura 'Cuerpo' es obligatoria para la silueta del avatar.`);
       return;
     }
     setEquippedAssets((prev) => ({
@@ -248,7 +475,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   const handleRandomize = async () => {
     try {
       const allAssets = await catalogApi.getCatalogAssets({ availableOnly: true });
-      const availableHairs = allAssets.filter((a) => a.categoryCode === 'peinado');
+      const availableHairs = CABELLO_ASSETS; // usar cosméticos locales de cabello
       const availableTops = allAssets.filter((a) => a.categoryCode === 'ropa_superior');
       const availableBottoms = allAssets.filter((a) => a.categoryCode === 'ropa_inferior');
       const availableShoes = allAssets.filter((a) => a.categoryCode === 'calzado');
@@ -264,15 +491,20 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
       setEyesStyle('none');
       setMouthStyle('none');
 
-      // Cosmético facial aleatorio (ojos disponibles o ninguno)
-      const randomRostro =
-        Math.random() > 0.3
-          ? ROSTRO_COSMETIC_ASSETS[Math.floor(Math.random() * ROSTRO_COSMETIC_ASSETS.length)]
+      // Cosméticos faciales aleatorios (ojos y bocas independientes)
+      const randomEye =
+        Math.random() > 0.2
+          ? ROSTRO_EYE_ASSETS[Math.floor(Math.random() * ROSTRO_EYE_ASSETS.length)]
+          : null;
+      const randomMouth =
+        Math.random() > 0.2
+          ? ROSTRO_MOUTH_ASSETS[Math.floor(Math.random() * ROSTRO_MOUTH_ASSETS.length)]
           : null;
 
       setEquippedAssets((prev) => ({
         ...prev,
-        rostro: randomRostro,
+        rostro: randomEye,
+        boca: randomMouth,
         peinado: pickRandom(availableHairs),
         ropa_superior: pickRandom(availableTops),
         ropa_inferior: pickRandom(availableBottoms),
@@ -292,6 +524,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
     setEquippedAssets((prev) => ({
       cuerpo_base: prev.cuerpo_base,
       rostro: null,
+      boca: null,
       peinado: null,
       ropa_superior: null,
       ropa_inferior: null,
@@ -308,36 +541,236 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   };
 
   /**
-   * Empaqueta las ranuras equipadas y guarda el Outfit en la base de datos.
+   * Exporta el avatar actual compuesto en formato PNG de alta resolución (512x512)
+   * con transparencia y descarga directa al equipo del usuario.
+   */
+  const handleExportPng = async () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const loadImage = (src: string): Promise<HTMLImageElement> => {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('No se pudo cargar la imagen: ' + src));
+          img.src = src;
+        });
+      };
+
+      // 1. Imagen base del mango (con o sin tallo según peinado)
+      const baseSrc = equippedAssets.peinado !== null
+        ? currentBodyOption.imageUrlBald || currentBodyOption.imageUrl
+        : currentBodyOption.imageUrl;
+
+      try {
+        const baseImg = await loadImage(baseSrc);
+        ctx.drawImage(baseImg, 0, 0, 512, 512);
+      } catch (err) {
+        console.warn('Error al cargar imagen base para exportar:', err);
+      }
+
+      // 2. Capas cosméticas equipadas ordenadas por zIndex
+      const layersToDraw = Object.values(equippedAssets)
+        .filter(
+          (a): a is CatalogAsset =>
+            a !== null &&
+            a.categoryCode !== 'cuerpo_base' &&
+            !(a.categoryCode === 'rostro' && a.isDefault)
+        )
+        .sort((a, b) => a.zIndex - b.zIndex);
+
+      for (const layer of layersToDraw) {
+        try {
+          const layerImg = await loadImage(layer.spriteUrl);
+          ctx.drawImage(layerImg, 0, 0, 512, 512);
+        } catch (err) {
+          console.warn('Error al cargar capa cosmética para exportar:', layer.name, err);
+        }
+      }
+
+      // 3. Generar descarga directa en el navegador
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const filename = (outfitName.trim() || currentBodyOption.name || 'avatar_mango')
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]/g, '_');
+        a.href = url;
+        a.download = `${filename}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setToastMessage(`✓ Avatar "${filename}.png" descargado exitosamente.`);
+        setTimeout(() => setToastMessage(null), 3000);
+      }, 'image/png');
+    } catch (e: any) {
+      alert('Error al exportar avatar: ' + e.message);
+    }
+  };
+
+  /**
+   * Empaqueta las ranuras equipadas y guarda el Outfit en la base de datos (HU-02).
    */
   const handleSaveOutfit = async () => {
     try {
       setIsSaving(true);
       setFeedbackError(null);
 
+      // 7 ranuras oficiales del sistema Toonix (cuerpo_base, rostro, peinado, ropa_superior, ropa_inferior, calzado, accesorios)
+      // Ojos y bocas forman parte conjuntamente de la categoría oficial 'rostro'
       const slotsPayload: Record<string, { assetId: number; zIndex?: number }> = {};
-      for (const [code, asset] of Object.entries(equippedAssets)) {
-        if (asset) {
-          slotsPayload[code] = {
-            assetId: asset.id,
-            zIndex: asset.zIndex,
-          };
-        }
+
+      if (equippedAssets.cuerpo_base) {
+        slotsPayload['cuerpo_base'] = {
+          assetId: equippedAssets.cuerpo_base.id,
+          zIndex: equippedAssets.cuerpo_base.zIndex,
+        };
       }
 
+      // Rostro: Se asigna el activo facial (ojos o boca) a la ranura oficial 'rostro'
+      const facialAsset = equippedAssets.rostro || equippedAssets.boca;
+      if (facialAsset) {
+        slotsPayload['rostro'] = {
+          assetId: facialAsset.id,
+          zIndex: facialAsset.zIndex,
+        };
+      }
+
+      if (equippedAssets.peinado) {
+        slotsPayload['peinado'] = {
+          assetId: equippedAssets.peinado.id,
+          zIndex: equippedAssets.peinado.zIndex,
+        };
+      }
+
+      if (equippedAssets.ropa_superior) {
+        slotsPayload['ropa_superior'] = { assetId: equippedAssets.ropa_superior.id, zIndex: equippedAssets.ropa_superior.zIndex };
+      }
+      if (equippedAssets.ropa_inferior) {
+        slotsPayload['ropa_inferior'] = { assetId: equippedAssets.ropa_inferior.id, zIndex: equippedAssets.ropa_inferior.zIndex };
+      }
+      if (equippedAssets.calzado) {
+        slotsPayload['calzado'] = { assetId: equippedAssets.calzado.id, zIndex: equippedAssets.calzado.zIndex };
+      }
+      if (equippedAssets.accesorios) {
+        slotsPayload['accesorios'] = { assetId: equippedAssets.accesorios.id, zIndex: equippedAssets.accesorios.zIndex };
+      }
+
+      const defaultName =
+        selectedBodyId === 'mango_verde'
+          ? 'Mango Verde'
+          : selectedBodyId === 'mango_pinton'
+          ? 'Mango Pintón'
+          : 'Mango Maduro';
+      const cleanName = outfitName.trim() || defaultName;
+
       await outfitApi.saveOutfit({
-        name: outfitName.trim() || 'mi_avatar',
+        name: cleanName,
         skinColor: skinColor,
+        bodyId: selectedBodyId,
+        eyesStyle: eyesStyle,
+        mouthStyle: mouthStyle,
         slots: slotsPayload,
+        metadata: {
+          equippedAssetsSnapshot: { ...equippedAssets },
+        },
       });
+
+      // Refrescar la lista de múltiples outfits del usuario
+      await loadSavedOutfits();
 
       setSaveSuccess(true);
       setHasUnsavedChanges(false);
-      setTimeout(() => setSaveSuccess(false), 3500);
+      setToastMessage(`✓ Outfit "${cleanName}" guardado en tu guardarropa.`);
+      setTimeout(() => {
+        setSaveSuccess(false);
+        setToastMessage(null);
+      }, 3500);
     } catch (err: any) {
       setFeedbackError(err.message || 'Error al persistir el avatar en la base de datos');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  /**
+   * Carga un outfit guardado en el editor (CA-HU02.2).
+   */
+  const handleSelectOutfit = (outfit: OutfitResponseDto) => {
+    const manifest = outfit.manifest;
+    if (!manifest) return;
+
+    // 1. Restaurar silueta de mango
+    if (manifest.bodyId) {
+      setSelectedBodyId(manifest.bodyId);
+    }
+    // 2. Restaurar color
+    if (manifest.skinColor) {
+      setSkinColor(manifest.skinColor);
+    }
+    // 3. Restaurar estilos de expresiones
+    if (manifest.eyesStyle) {
+      setEyesStyle(manifest.eyesStyle as EyeStyle);
+    }
+    if (manifest.mouthStyle) {
+      setMouthStyle(manifest.mouthStyle as MouthStyle);
+    }
+
+    // 4. Restaurar piezas equipadas (desde snapshot o mapeo de ranuras)
+    if (manifest.metadata?.equippedAssetsSnapshot) {
+      // El snapshot fue guardado como CatalogAsset, simplemente asignarlo
+      setEquippedAssets(manifest.metadata.equippedAssetsSnapshot as Record<string, CatalogAsset | null>);
+    } else if (manifest.slots) {
+      const restored: Record<string, CatalogAsset | null> = {
+        cuerpo_base: equippedAssets.cuerpo_base || null,
+        rostro: null,
+        boca: null,
+        peinado: null,
+        ropa_superior: null,
+        ropa_inferior: null,
+        calzado: null,
+        accesorios: null,
+      };
+
+      for (const [, slotData] of Object.entries(manifest.slots)) {
+        if (!slotData) continue;
+        const assetId = slotData.assetId;
+        const eye = ROSTRO_EYE_ASSETS.find((a) => a.id === assetId);
+        if (eye) { restored['rostro'] = eye; continue; }
+        const mouth = ROSTRO_MOUTH_ASSETS.find((a) => a.id === assetId);
+        if (mouth) { restored['boca'] = mouth; continue; }
+        const hair = CABELLO_ASSETS.find((a) => a.id === assetId);
+        if (hair) { restored['peinado'] = hair; continue; }
+      }
+      setEquippedAssets(restored);
+    }
+
+    setOutfitName(outfit.name);
+    setHasUnsavedChanges(false);
+    setIsOutfitsModalOpen(false);
+    setToastMessage(`✓ Outfit "${outfit.name}" cargado en el editor.`);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  /**
+   * Elimina un outfit del usuario (CA-HU02.1).
+   */
+  const handleDeleteOutfit = async (outfitId: number) => {
+    try {
+      await outfitApi.deleteOutfit(outfitId);
+      await loadSavedOutfits();
+      setToastMessage('Outfit eliminado del guardarropa.');
+      setTimeout(() => setToastMessage(null), 2500);
+    } catch (err: any) {
+      alert(`No se pudo eliminar el outfit: ${err.message}`);
     }
   };
 
@@ -405,7 +838,11 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 style={{ transform: `scale(${zoomLevel / 100})` }}
               >
                 <ToonixPreviewer
-                  baseImageUrl={currentBodyOption.imageUrl}
+                  baseImageUrl={
+                    equippedAssets.peinado !== null
+                      ? currentBodyOption.imageUrlBald || currentBodyOption.imageUrl
+                      : currentBodyOption.imageUrl
+                  }
                   skinColorHex={skinColor}
                   bodyPattern={bodyPattern}
                   eyesStyle={eyesStyle}
@@ -467,14 +904,26 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={handleReset}
-                title="Reiniciar avatar al estado base"
-                className="border border-[#E5E3ED] bg-white w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-[#252137] hover:bg-stone-50 shadow-2xs transition-all active:scale-95"
-              >
-                ↺
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleExportPng}
+                  title="Descargar avatar en formato PNG transparente (512x512)"
+                  className="border border-[#7446E8]/30 bg-[#FAF5FF] hover:bg-[#EEE7FF] text-[#7446E8] rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                >
+                  <span>📥</span>
+                  <span>PNG</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  title="Reiniciar avatar al estado base"
+                  className="border border-[#E5E3ED] bg-white w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-[#252137] hover:bg-stone-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                >
+                  ↺
+                </button>
+              </div>
             </div>
 
             {/* Nombre y Botón Guardar */}
@@ -488,6 +937,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 type="text"
                 maxLength={24}
                 value={outfitName}
+                placeholder="Ej: Mango Aventurero"
                 onChange={(e) => {
                   setOutfitName(e.target.value);
                   setHasUnsavedChanges(true);
@@ -495,22 +945,22 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl px-4 py-2 text-xs font-semibold text-[#252137] outline-none focus:border-[#7446E8] focus:ring-2 focus:ring-[#7446E8]/20 transition-all shadow-inner"
               />
 
-              <div className="flex items-center justify-between pt-0.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                  <span
-                    className={`w-2 h-2 rounded-full ${hasUnsavedChanges ? 'bg-[#7446E8] animate-pulse' : 'bg-emerald-500'
-                      }`}
-                  />
-                  <span className={hasUnsavedChanges ? 'text-[#7446E8]' : 'text-emerald-700'}>
-                    {hasUnsavedChanges ? 'Cambios sin guardar' : 'Guardado'}
-                  </span>
-                </div>
+              <div className="flex items-center justify-between pt-0.5 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsOutfitsModalOpen(true)}
+                  className="bg-[#F3EEFF] hover:bg-[#EAE1FF] text-[#7446E8] border border-purple-200 font-bold rounded-xl px-3 py-2 text-xs shadow-2xs transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                  title="Abrir guardarropa de outfits guardados"
+                >
+                  <span className="text-sm">📁</span>
+                  <span>Mis Outfits ({savedOutfits.length})</span>
+                </button>
 
                 <button
                   type="button"
                   onClick={handleSaveOutfit}
                   disabled={isSaving}
-                  className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-6 py-2.5 text-xs shadow-md shadow-[#7446E8]/30 transition-all active:scale-95 disabled:opacity-60 flex items-center gap-1.5"
+                  className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-5 py-2 text-xs shadow-md shadow-[#7446E8]/30 transition-all active:scale-95 disabled:opacity-60 flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   {isSaving ? (
                     <span>Guardando...</span>
@@ -522,6 +972,17 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   )}
                 </button>
               </div>
+
+              {toastMessage && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold px-3 py-1.5 rounded-xl text-center animate-in fade-in">
+                  {toastMessage}
+                </div>
+              )}
+              {feedbackError && (
+                <div className="bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold px-3 py-1.5 rounded-xl text-center animate-in fade-in">
+                  {feedbackError}
+                </div>
+              )}
             </div>
           </div>
 
@@ -546,76 +1007,148 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             <div className="flex-1 min-h-0 overflow-y-auto py-3 pr-1 scrollbar-thin scrollbar-thumb-stone-200">
 
               {/* =========================================================
-                  VISTA 1: ROSTRO (COSMÉTICOS FACIALES)
+                  VISTA 1: ROSTRO (OJOS Y BOCAS)
                   ========================================================= */}
               {activeTab === 'rostro' && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {/* Opción 1: Ninguno */}
-                    <button
-                      type="button"
-                      onClick={() => handleUnequipAsset('rostro')}
-                      title="Ninguno / Sin rostro"
-                      className={`p-3 rounded-2xl flex flex-col items-center justify-between transition-all cursor-pointer relative aspect-square ${
-                        equippedAssets.rostro === null || equippedAssets.rostro === undefined
-                          ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                          : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
-                      }`}
-                    >
-                      {(equippedAssets.rostro === null || equippedAssets.rostro === undefined) && (
-                        <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
-                          ✓
-                        </div>
-                      )}
+                  {/* SECCIÓN 1: OJOS */}
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <span className="text-sm">👁</span>
+                      <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                        Ojos
+                      </h3>
+                    </div>
 
-                      <div className="w-full flex-1 flex items-center justify-center text-stone-400">
-                        <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                          <circle cx="12" cy="12" r="9" />
-                          <line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                      </div>
-
-                      <span className="text-[11px] font-bold text-[#252137] text-center line-clamp-1">
-                        Ninguno
-                      </span>
-                    </button>
-
-                    {/* Cosméticos faciales (Ojos) */}
-                    {ROSTRO_COSMETIC_ASSETS.map((asset) => {
-                      const isEquipped = equippedAssets.rostro?.id === asset.id;
-                      return (
-                        <button
-                          key={asset.id}
-                          type="button"
-                          onClick={() => handleEquipAsset('rostro', asset)}
-                          title={asset.name}
-                          className={`p-3 rounded-2xl flex flex-col items-center justify-between transition-all cursor-pointer relative aspect-square ${
-                            isEquipped
-                              ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                              : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
-                          }`}
-                        >
-                          {isEquipped && (
-                            <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
-                              ✓
-                            </div>
-                          )}
-
-                          <div className="w-full flex-1 flex items-center justify-center p-1">
-                            <img
-                              src={asset.thumbnailUrl || asset.spriteUrl}
-                              alt={asset.name}
-                              className="max-h-16 max-w-16 object-contain filter drop-shadow-2xs select-none"
-                              draggable={false}
-                            />
+                    <div className="grid grid-cols-7 gap-2">
+                      {/* Opción 1: Ninguno (Ojos) */}
+                      <button
+                        type="button"
+                        onClick={() => handleUnequipAsset('rostro')}
+                        title="Sin ojos"
+                        className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                          equippedAssets.rostro === null || equippedAssets.rostro === undefined
+                            ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                            : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                        }`}
+                      >
+                        {(equippedAssets.rostro === null || equippedAssets.rostro === undefined) && (
+                          <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                            ✓
                           </div>
+                        )}
 
-                          <span className="text-[11px] font-bold text-[#252137] text-center line-clamp-1 w-full mt-1">
-                            {asset.name}
-                          </span>
-                        </button>
-                      );
-                    })}
+                        <div className="w-full h-full flex items-center justify-center text-stone-400">
+                          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        </div>
+                      </button>
+
+                      {/* Lista de Ojos 1 a 6 */}
+                      {ROSTRO_EYE_ASSETS.map((asset) => {
+                        const isEquipped = equippedAssets.rostro?.id === asset.id;
+                        return (
+                          <button
+                            key={asset.id}
+                            type="button"
+                            onClick={() => handleEquipAsset('rostro', asset)}
+                            title={asset.name}
+                            className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                              isEquipped
+                                ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                                : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                            }`}
+                          >
+                            {isEquipped && (
+                              <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                                ✓
+                              </div>
+                            )}
+
+                            <div className="w-full h-full flex items-center justify-center p-1">
+                              <img
+                                src={asset.thumbnailUrl || asset.spriteUrl}
+                                alt={asset.name}
+                                className="w-full h-full object-contain filter drop-shadow-2xs select-none transition-transform hover:scale-110"
+                                draggable={false}
+                              />
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* SECCIÓN 2: BOCAS */}
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <span className="text-sm">👄</span>
+                      <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                        Bocas
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-2">
+                      {/* Opción 1: Ninguno (Boca) */}
+                      <button
+                        type="button"
+                        onClick={() => handleUnequipAsset('boca')}
+                        title="Sin boca"
+                        className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                          equippedAssets.boca === null || equippedAssets.boca === undefined
+                            ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                            : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                        }`}
+                      >
+                        {(equippedAssets.boca === null || equippedAssets.boca === undefined) && (
+                          <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                            ✓
+                          </div>
+                        )}
+
+                        <div className="w-full h-full flex items-center justify-center text-stone-400">
+                          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        </div>
+                      </button>
+
+                      {/* Lista de Bocas 1 a 6 */}
+                      {ROSTRO_MOUTH_ASSETS.map((asset) => {
+                        const isEquipped = equippedAssets.boca?.id === asset.id;
+                        return (
+                          <button
+                            key={asset.id}
+                            type="button"
+                            onClick={() => handleEquipAsset('boca', asset)}
+                            title={asset.name}
+                            className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                              isEquipped
+                                ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                                : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                            }`}
+                          >
+                            {isEquipped && (
+                              <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                                ✓
+                              </div>
+                            )}
+
+                            <div className="w-full h-full flex items-center justify-center p-1">
+                              <img
+                                src={asset.thumbnailUrl || asset.spriteUrl}
+                                alt={asset.name}
+                                className="w-full h-full object-contain filter drop-shadow-2xs select-none transition-transform hover:scale-110"
+                                draggable={false}
+                              />
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               )}
@@ -669,10 +1202,80 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               )}
 
               {/* =========================================================
-                  VISTA 3: PRENDAS Y ACCESORIOS (CATÁLOGO DINÁMICO)
+                  VISTA 3A: CABELLO (COSMÉTICOS LOCALES)
                   ========================================================= */}
-              {(activeTab === 'peinado' ||
-                activeTab === 'ropa_superior' ||
+              {activeTab === 'peinado' && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <span className="text-sm">💇</span>
+                    <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                      Peinados
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-5 gap-2">
+                    {/* Ninguno */}
+                    <button
+                      type="button"
+                      onClick={() => handleUnequipAsset('peinado')}
+                      title="Sin cabello"
+                      className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                        equippedAssets.peinado === null || equippedAssets.peinado === undefined
+                          ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                          : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                      }`}
+                    >
+                      {(equippedAssets.peinado === null || equippedAssets.peinado === undefined) && (
+                        <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                          ✓
+                        </div>
+                      )}
+                      <div className="w-full h-full flex items-center justify-center text-stone-400">
+                        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                          <circle cx="12" cy="12" r="9" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                      </div>
+                    </button>
+
+                    {/* Lista de Cabellos */}
+                    {CABELLO_ASSETS.map((asset) => {
+                      const isEquipped = equippedAssets.peinado?.id === asset.id;
+                      return (
+                        <button
+                          key={asset.id}
+                          type="button"
+                          onClick={() => handleEquipAsset('peinado', asset)}
+                          title={asset.name}
+                          className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                            isEquipped
+                              ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                              : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                          }`}
+                        >
+                          {isEquipped && (
+                            <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                              ✓
+                            </div>
+                          )}
+                          <div className="w-full h-full flex items-center justify-center p-1">
+                            <img
+                              src={asset.thumbnailUrl || asset.spriteUrl}
+                              alt={asset.name}
+                              className="w-full h-full object-contain filter drop-shadow-2xs select-none transition-transform hover:scale-110"
+                              draggable={false}
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* =========================================================
+                  VISTA 3B: PRENDAS Y ACCESORIOS (CATÁLOGO DINÁMICO)
+                  ========================================================= */}
+              {(activeTab === 'ropa_superior' ||
                 activeTab === 'ropa_inferior' ||
                 activeTab === 'calzado' ||
                 activeTab === 'accesorios') && (
@@ -690,6 +1293,16 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
           </div>
         </div>
       </div>
+
+      {/* Modal de Outfits Guardados (HU-02) */}
+      <SavedOutfitsModal
+        isOpen={isOutfitsModalOpen}
+        onClose={() => setIsOutfitsModalOpen(false)}
+        outfits={savedOutfits}
+        onSelectOutfit={handleSelectOutfit}
+        onDeleteOutfit={handleDeleteOutfit}
+        currentOutfitName={outfitName}
+      />
     </div>
   );
 };

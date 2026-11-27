@@ -10,7 +10,7 @@ const API_BASE = '/api/v1/admin/incompatibility-rules';
 export const adminIncompatibilityApi = {
   async getRules(): Promise<IncompatibilityRule[]> {
     try {
-      const res = await fetch(API_BASE);
+      const res = await fetch(API_BASE, { signal: AbortSignal.timeout(2000) });
       if (res.ok) return await res.json();
     } catch {
       // Fallback local

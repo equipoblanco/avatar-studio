@@ -61,4 +61,13 @@ public class OutfitController {
     ) {
         return ResponseEntity.ok(outfitService.getOutfitById(id, userId));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteOutfit(
+            @PathVariable Long id,
+            @RequestParam(required = false, defaultValue = "1") Long userId
+    ) {
+        outfitService.deleteOutfit(id, userId);
+        return ResponseEntity.noContent().build();
+    }
 }

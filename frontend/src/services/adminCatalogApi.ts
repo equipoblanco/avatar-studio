@@ -15,8 +15,11 @@ const fileToDataUrl = (file: File): Promise<string> => {
 export const adminCatalogApi = {
   async getCategories(): Promise<Category[]> {
     try {
-      const res = await fetch(`${API_BASE}/categories`);
-      if (res.ok) return await res.json();
+      const res = await fetch(`${API_BASE}/categories`, { signal: AbortSignal.timeout(2000) });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) return data;
+      }
     } catch {
       // Fallback local
     }
@@ -29,6 +32,7 @@ export const adminCatalogApi = {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ defaultAssetId }),
+        signal: AbortSignal.timeout(2000),
       });
       if (res.ok) return await res.json();
     } catch {
@@ -38,6 +42,7 @@ export const adminCatalogApi = {
   },
 
   async getAssets(params?: { categoryId?: number; status?: AssetStatus; query?: string; page?: number }): Promise<{ content: Asset[]; totalPages: number; totalElements: number }> {
+    let remoteContent: Asset[] = [];
     try {
       const queryParams = new URLSearchParams();
       if (params?.categoryId) queryParams.set('categoryId', params.categoryId.toString());
@@ -45,20 +50,54 @@ export const adminCatalogApi = {
       if (params?.query) queryParams.set('query', params.query);
       if (params?.page !== undefined) queryParams.set('page', params.page.toString());
 
-      const res = await fetch(`${API_BASE}/assets?${queryParams.toString()}`);
-      if (res.ok) return await res.json();
+      const res = await fetch(`${API_BASE}/assets?${queryParams.toString()}`, { signal: AbortSignal.timeout(2000) });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.content)) {
+          // Filtrar activos antiguos de Toonix y basura en memoria
+          remoteContent = data.content.filter((a: any) =>
+            !a.name?.toLowerCase().includes('toonix') &&
+            !a.spriteUrl?.toLowerCase().includes('toonix') &&
+            !a.name?.toLowerCase().includes('descontinuada') &&
+            !a.tags?.includes('toonix') &&
+            ([1, 2, 3].includes(a.id) || (a.id >= 9000 && a.id <= 9304))
+          );
+        }
+      }
     } catch {
       // Fallback local
     }
-    const filtered = mockStore.getAssets({
+
+    // Combinar con los activos de Mango (mockStore) asegurando que estén Ojos 1..6, Boca 1..6 y Cabello 1..4
+    const localAssets = mockStore.getAssets({
       categoryId: params?.categoryId,
       status: params?.status,
       query: params?.query,
     });
+
+    const existingIds = new Set(remoteContent.map((a) => a.id));
+    const merged = [...remoteContent];
+    for (const la of localAssets) {
+      if (!existingIds.has(la.id)) {
+        merged.push(la);
+      }
+    }
+
+    // Filtrar de acuerdo a la categoría solicitada
+    const finalContent = merged.filter((a) => {
+      if (params?.categoryId && a.categoryId !== params.categoryId) return false;
+      if (params?.status && a.status !== params.status) return false;
+      if (params?.query && params.query.trim().length > 0) {
+        const q = params.query.toLowerCase().trim();
+        return a.name.toLowerCase().includes(q) || a.tags?.some((t) => t.toLowerCase().includes(q));
+      }
+      return true;
+    });
+
     return {
-      content: filtered,
+      content: finalContent,
       totalPages: 1,
-      totalElements: filtered.length,
+      totalElements: finalContent.length,
     };
   },
 
