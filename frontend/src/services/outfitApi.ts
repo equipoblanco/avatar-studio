@@ -16,12 +16,11 @@ export function isObsoleteOutfit(o: OutfitResponseDto): boolean {
 }
 
 /**
- * Sanitiza el manifest para garantizar que el backend no reciba ranuras inválidas.
- * - Elimina 'boca' de equippedAssetsSnapshot (lo fusiona en 'rostro').
- * - Asegura que slots solo tenga ranuras oficiales.
+ * Sanitiza el manifest para garantizar que el backend reciba todas las ranuras oficiales
+ * preservando todas las piezas cosméticas equipadas (rostro, boca, cabello, ropa, etc.).
  */
 function sanitizeManifestForBackend(manifest: OutfitManifestDto): OutfitManifestDto {
-  const VALID_SLOTS = ['cuerpo_base', 'rostro', 'peinado', 'ropa_superior', 'ropa_inferior', 'calzado', 'accesorios'];
+  const VALID_SLOTS = ['cuerpo_base', 'rostro', 'boca', 'peinado', 'ropa_superior', 'ropa_inferior', 'calzado', 'accesorios'];
 
   // Limpiar slots
   const cleanSlots: Record<string, { assetId: number; zIndex?: number }> = {};
@@ -33,15 +32,10 @@ function sanitizeManifestForBackend(manifest: OutfitManifestDto): OutfitManifest
     }
   }
 
-  // Limpiar snapshot de metadata: mover 'boca' a 'rostro' si no hay 'rostro' ya
+  // Preservar snapshot íntegro de metadata
   let cleanSnapshot: Record<string, any> | undefined;
   if (manifest.metadata?.equippedAssetsSnapshot) {
-    const snap = { ...manifest.metadata.equippedAssetsSnapshot };
-    if (snap.boca && !snap.rostro) {
-      snap.rostro = snap.boca;
-    }
-    delete snap.boca;
-    cleanSnapshot = snap;
+    cleanSnapshot = { ...manifest.metadata.equippedAssetsSnapshot };
   }
 
   return {

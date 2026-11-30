@@ -381,12 +381,12 @@ const SPRITE_ACC_DRAGON_WINGS = makeSvgSprite(`
 
 export const INITIAL_CATEGORIES: Category[] = [
   { id: 1, code: 'cuerpo_base',   name: 'Cuerpo',           zIndexDefault: 10, defaultAssetId: 1, defaultAssetName: 'Mango Maduro', defaultAssetSpriteUrl: '/mango_base.png', isRequired: true },
-  { id: 2, code: 'calzado',       name: 'Zapatos',          zIndexDefault: 20, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
-  { id: 3, code: 'ropa_inferior', name: 'Ropa inferior',    zIndexDefault: 25, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
-  { id: 4, code: 'rostro',        name: 'Rostro',           zIndexDefault: 40, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
-  { id: 5, code: 'ropa_superior', name: 'Ropa superior',    zIndexDefault: 35, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 2, code: 'calzado',       name: 'Zapatos',          zIndexDefault: 15, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 3, code: 'ropa_inferior', name: 'Ropa inferior',    zIndexDefault: 20, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 4, code: 'rostro',        name: 'Rostro',           zIndexDefault: 50, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 5, code: 'ropa_superior', name: 'Ropa superior',    zIndexDefault: 30, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
   { id: 6, code: 'accesorios',    name: 'Accesorios',       zIndexDefault: 70, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
-  { id: 7, code: 'peinado',       name: 'Cabello',          zIndexDefault: 50, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 7, code: 'peinado',       name: 'Cabello',          zIndexDefault: 60, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
 ];
 
 export const INITIAL_ASSETS: Asset[] = [
@@ -417,11 +417,21 @@ export const INITIAL_ASSETS: Asset[] = [
   { id: 9203, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 3',                  spriteUrl: '/cosmetics/cabello/cabello_3.png', thumbnailUrl: '/cosmetics/cabello/cabello_3_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
   { id: 9204, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 4',                  spriteUrl: '/cosmetics/cabello/cabello_4.png', thumbnailUrl: '/cosmetics/cabello/cabello_4_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- ROPA SUPERIOR (Z-INDEX: 35) ---
-  { id: 9301, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Verde',             spriteUrl: '/cosmetics/ropa_superior/camisa_1.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa_1_thumb.png', zIndex: 35, tags: ['camiseta', 'verde', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 9302, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Suéter Azul Lunares',        spriteUrl: '/cosmetics/ropa_superior/camisa_2.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa_2_thumb.png', zIndex: 35, tags: ['sueter', 'azul', 'lunares', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 9303, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Blusa Rosa',                 spriteUrl: '/cosmetics/ropa_superior/camisa_3.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa_3_thumb.png', zIndex: 35, tags: ['blusa', 'rosa', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 9304, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Suéter Amarillo Mango',      spriteUrl: '/cosmetics/ropa_superior/camisa_4.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa_4_thumb.png', zIndex: 35, tags: ['sueter', 'amarillo', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- ROPA SUPERIOR (Z-INDEX: 30) ---
+  { id: 9301, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Azul',             spriteUrl: '/cosmetics/ropa_superior/camisa1.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa1_thumb.png', zIndex: 30, tags: ['camiseta', 'azul', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9302, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Negra Mango',      spriteUrl: '/cosmetics/ropa_superior/camisa2.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa2_thumb.png', zIndex: 30, tags: ['camiseta', 'negra', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9303, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Rosa Paleta',      spriteUrl: '/cosmetics/ropa_superior/camisa3.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa3_thumb.png', zIndex: 30, tags: ['camiseta', 'rosa', 'paleta', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9304, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Blanca Mango',     spriteUrl: '/cosmetics/ropa_superior/camisa4.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa4_thumb.png', zIndex: 30, tags: ['camiseta', 'blanca', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+
+  // --- ROPA INFERIOR (Z-INDEX: 20) ---
+  { id: 9501, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Pantalón Negro Clásico',    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf1.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf1_thumb.png', zIndex: 20, tags: ['pantalon', 'negro', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9502, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Bermuda Mostaza',           spriteUrl: '/cosmetics/ropa_inferior/ropa_inf2.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf2_thumb.png', zIndex: 20, tags: ['bermuda', 'mostaza', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9503, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Short Gris Claro',          spriteUrl: '/cosmetics/ropa_inferior/ropa_inf3.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf3_thumb.png', zIndex: 20, tags: ['short', 'gris', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9504, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Short Rosa',                spriteUrl: '/cosmetics/ropa_inferior/ropa_inf4.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf4_thumb.png', zIndex: 20, tags: ['short', 'rosa', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+
+  // --- CALZADO / ZAPATOS (Z-INDEX: 15) ---
+  { id: 9401, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',        name: 'Zapatos Negros Urbanos',    spriteUrl: '/cosmetics/zapatos/zapatos_1.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_1_thumb.png', zIndex: 15, tags: ['zapatos', 'negro', 'calzado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9402, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',        name: 'Zapatos Guinda Urbanos',    spriteUrl: '/cosmetics/zapatos/zapatos_2.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_2_thumb.png', zIndex: 15, tags: ['zapatos', 'guinda', 'calzado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 ];
 
 export const INITIAL_RULES: IncompatibilityRule[] = [];
@@ -436,6 +446,10 @@ export const USER_1_INVENTORY_IDS = [
   9201, 9202, 9203, 9204,
   // Ropa superior
   9301, 9302, 9303, 9304,
+  // Zapatos
+  9401, 9402,
+  // Ropa inferior
+  9501, 9502, 9503, 9504,
 ];
 
 // Manejador reactivo de almacenamiento local

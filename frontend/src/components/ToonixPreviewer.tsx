@@ -60,8 +60,8 @@ export const ToonixPreviewer: React.FC<ToonixPreviewerProps> = ({
       - style: Aplica el ancho y alto dinámicos.
     */
     <div
-      className="flex flex-col items-center justify-center relative select-none"
-      style={{ width, height, maxWidth: '100%', maxHeight: '100%' }}
+      className="absolute inset-0 flex flex-col items-center justify-center relative select-none"
+      style={{ zIndex: 10, width, height, maxWidth: '100%', maxHeight: '100%' }}
     >
 
       {/* 

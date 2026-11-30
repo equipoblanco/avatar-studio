@@ -54,6 +54,7 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
       const validAssets = data.filter(
         (a) =>
           a.spriteUrl &&
+          !(a.categoryCode === 'cuerpo_base' && a.name?.toLowerCase().includes('mango')) &&
           !a.tags?.includes('vacio') &&
           a.name !== 'Torso Básico Neutro' &&
           a.name !== 'Sin Accesorio' &&

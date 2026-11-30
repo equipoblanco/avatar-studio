@@ -35,7 +35,9 @@ export const catalogApi = {
       const res = await fetch(`${API_BASE}/assets?${queryParams.toString()}`, { signal: AbortSignal.timeout(2000) });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) return data;
+        if (Array.isArray(data) && data.length > 0) {
+          return data;
+        }
       }
     } catch (e) {
       // Fallback local

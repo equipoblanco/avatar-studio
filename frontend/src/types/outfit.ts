@@ -28,6 +28,7 @@ export interface OutfitManifestDto {
   metadata?: {
     equippedAssetsSnapshot?: Record<string, EquippedAssetSnapshot | null>;
     previewDataUrl?: string;
+    cosmeticTransforms?: Record<string, any>;
   };
   slots: Record<string, OutfitSlotDto>;
 }

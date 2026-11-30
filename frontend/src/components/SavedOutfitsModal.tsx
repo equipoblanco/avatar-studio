@@ -1,5 +1,7 @@
 import React from 'react';
 import { OutfitResponseDto } from '../types/outfit';
+import { CatalogAsset } from '../types/catalog';
+import { ToonixPreviewer } from './ToonixPreviewer';
 
 interface SavedOutfitsModalProps {
   isOpen: boolean;
@@ -9,6 +11,47 @@ interface SavedOutfitsModalProps {
   onDeleteOutfit: (outfitId: number) => Promise<void>;
   currentOutfitName?: string;
 }
+
+// Catálogo de referencia para reconstruir piezas en miniaturas de outfits
+const KNOWN_COSMETIC_ASSETS: CatalogAsset[] = [
+  // Ojos (Rostro)
+  { id: 9001, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 1', spriteUrl: '/cosmetics/Rostro/ojos/ojos_1.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_1_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9002, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 2', spriteUrl: '/cosmetics/Rostro/ojos/ojos_2.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_2_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9003, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 3', spriteUrl: '/cosmetics/Rostro/ojos/ojos_3.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_3_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9004, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 4', spriteUrl: '/cosmetics/Rostro/ojos/ojos_4.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_4_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9005, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 5', spriteUrl: '/cosmetics/Rostro/ojos/ojos_5.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_5_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9006, categoryId: 4, categoryCode: 'rostro', categoryName: 'Rostro', name: 'Ojos 6', spriteUrl: '/cosmetics/Rostro/ojos/ojos_6.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_6_thumb.png', zIndex: 40, tags: ['ojos'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+
+  // Bocas (Rostro)
+  { id: 9101, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 1', spriteUrl: '/cosmetics/Rostro/bocas/boca_1.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_1_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9102, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 2', spriteUrl: '/cosmetics/Rostro/bocas/boca_2.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_2_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9103, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 3', spriteUrl: '/cosmetics/Rostro/bocas/boca_3.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_3_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9104, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 4', spriteUrl: '/cosmetics/Rostro/bocas/boca_4.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_4_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9105, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 5', spriteUrl: '/cosmetics/Rostro/bocas/boca_5.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_5_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9106, categoryId: 4, categoryCode: 'boca', categoryName: 'Boca', name: 'Boca 6', spriteUrl: '/cosmetics/Rostro/bocas/boca_6.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_6_thumb.png', zIndex: 41, tags: ['boca'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+
+  // Cabello (Peinado)
+  { id: 9201, categoryId: 7, categoryCode: 'peinado', categoryName: 'Cabello', name: 'Cabello 1', spriteUrl: '/cosmetics/cabello/cabello_1.png', thumbnailUrl: '/cosmetics/cabello/cabello_1_thumb.png', zIndex: 50, tags: ['cabello'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9202, categoryId: 7, categoryCode: 'peinado', categoryName: 'Cabello', name: 'Cabello 2', spriteUrl: '/cosmetics/cabello/cabello_2.png', thumbnailUrl: '/cosmetics/cabello/cabello_2_thumb.png', zIndex: 50, tags: ['cabello'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9203, categoryId: 7, categoryCode: 'peinado', categoryName: 'Cabello', name: 'Cabello 3', spriteUrl: '/cosmetics/cabello/cabello_3.png', thumbnailUrl: '/cosmetics/cabello/cabello_3_thumb.png', zIndex: 50, tags: ['cabello'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9204, categoryId: 7, categoryCode: 'peinado', categoryName: 'Cabello', name: 'Cabello 4', spriteUrl: '/cosmetics/cabello/cabello_4.png', thumbnailUrl: '/cosmetics/cabello/cabello_4_thumb.png', zIndex: 50, tags: ['cabello'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+
+  // Ropa Superior
+  { id: 9301, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior', name: 'Camisa 1', spriteUrl: '/cosmetics/ropa_superior/camisa1.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa1_thumb.png', zIndex: 30, tags: ['camisa', '1'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9302, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior', name: 'Camisa 2', spriteUrl: '/cosmetics/ropa_superior/camisa2.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa2_thumb.png', zIndex: 30, tags: ['camisa', '2'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9303, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior', name: 'Camisa 3', spriteUrl: '/cosmetics/ropa_superior/camisa3.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa3_thumb.png', zIndex: 30, tags: ['camisa', '3'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9304, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior', name: 'Camisa 4', spriteUrl: '/cosmetics/ropa_superior/camisa4.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa4_thumb.png', zIndex: 30, tags: ['camisa', '4'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+
+  // Ropa Inferior
+  { id: 9501, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior', name: 'Pantalón Negro Clásico', spriteUrl: '/cosmetics/ropa_inferior/ropa_inf1.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf1_thumb.png', zIndex: 20, tags: ['pantalon', 'negro'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9502, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior', name: 'Bermuda Mostaza', spriteUrl: '/cosmetics/ropa_inferior/ropa_inf2.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf2_thumb.png', zIndex: 20, tags: ['bermuda', 'mostaza'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9503, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior', name: 'Short Gris Claro', spriteUrl: '/cosmetics/ropa_inferior/ropa_inf3.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf3_thumb.png', zIndex: 20, tags: ['short', 'gris'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9504, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior', name: 'Short Rosa', spriteUrl: '/cosmetics/ropa_inferior/ropa_inf4.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf4_thumb.png', zIndex: 20, tags: ['short', 'rosa'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+
+  // Calzado / Zapatos
+  { id: 9401, categoryId: 2, categoryCode: 'calzado', categoryName: 'Zapatos', name: 'Zapatos Negros Urbanos', spriteUrl: '/cosmetics/zapatos/zapatos_1.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_1_thumb.png', zIndex: 15, tags: ['zapatos', 'negro'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+  { id: 9402, categoryId: 2, categoryCode: 'calzado', categoryName: 'Zapatos', name: 'Zapatos Guinda Urbanos', spriteUrl: '/cosmetics/zapatos/zapatos_2.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_2_thumb.png', zIndex: 15, tags: ['zapatos', 'guinda'], isDefault: false, supportsTint: false, isEquipable: true, acquisitionType: 'UNLOCKED' },
+];
 
 export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
   isOpen,
@@ -40,24 +83,19 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
         className="w-full max-w-4xl max-h-[88vh] bg-white border-2 border-[#252137] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Encabezado del Modal */}
+        {/* Encabezado del Modal: Sólo el título y contador */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E3ED] bg-[#FAF9FD]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#EEE7FF] text-[#7446E8] flex items-center justify-center text-xl shadow-xs border border-purple-200">
               📁
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-black text-[#252137] tracking-tight">
-                  Guardarropa de Outfits
-                </h2>
-                <span className="bg-[#7446E8] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-2xs">
-                  {outfits.length} {outfits.length === 1 ? 'outfit' : 'outfits'}
-                </span>
-              </div>
-              <p className="text-xs text-stone-500 font-medium">
-                Múltiples combinaciones guardadas en tu cuenta (HU-02 / Relación 1:N)
-              </p>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-black text-[#252137] tracking-tight">
+                Guardarropa de Outfits
+              </h2>
+              <span className="bg-[#7446E8] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-2xs">
+                {outfits.length} {outfits.length === 1 ? 'outfit' : 'outfits'}
+              </span>
             </div>
           </div>
 
@@ -82,7 +120,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                 Aún no tienes outfits guardados
               </h3>
               <p className="text-xs text-stone-500 max-w-sm mb-4">
-                Personaliza a tu Mango con diferentes ropas, peinados o expresiones y pulsa el botón{' '}
+                Personaliza a tu Mango con diferentes cosméticos, peinados o expresiones y pulsa el botón{' '}
                 <span className="font-bold text-[#7446E8]">"Guardar"</span> para crear tu primera combinación.
               </p>
             </div>
@@ -90,11 +128,35 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {outfits.map((outfit) => {
                 const manifest = outfit.manifest;
-                const snapshot = manifest?.metadata?.equippedAssetsSnapshot || {};
-                const bodyId = manifest?.bodyId || 'mango_maduro';
-                const hasHair = Boolean(snapshot['peinado'] || manifest?.slots?.['peinado']);
+                const snapshot = (manifest?.metadata?.equippedAssetsSnapshot || {}) as Record<string, CatalogAsset | null>;
 
-                // Determinar imagen del cuerpo base del outfit
+                // Reconstruir mapa de todos los activos equipados (cross-checking snapshot y slots)
+                const resolvedMap: Record<string, CatalogAsset> = {};
+
+                // 1. Activos registrados en snapshot
+                for (const [key, item] of Object.entries(snapshot)) {
+                  if (item && item.categoryCode !== 'cuerpo_base') {
+                    resolvedMap[key] = item;
+                  }
+                }
+
+                // 2. Cross-check con manifest.slots para recuperar piezas que falten
+                if (manifest?.slots) {
+                  for (const [slotKey, slotData] of Object.entries(manifest.slots)) {
+                    if (!slotData?.assetId || slotKey === 'cuerpo_base') continue;
+                    if (!resolvedMap[slotKey]) {
+                      const found = KNOWN_COSMETIC_ASSETS.find((a) => a.id === slotData.assetId);
+                      if (found) {
+                        resolvedMap[slotKey] = found;
+                      }
+                    }
+                  }
+                }
+
+                const bodyId = manifest?.bodyId || 'mango_maduro';
+                const hasHair = Boolean(resolvedMap['peinado'] || manifest?.slots?.['peinado']);
+
+                // Determinar imagen del cuerpo base del mango (con o sin tallo para que encaje el cabello)
                 let baseBodyUrl = '/mango_base.png';
                 if (bodyId === 'mango_verde') {
                   baseBodyUrl = hasHair ? '/mango_verde_bald.png' : '/mango_verde.png';
@@ -104,9 +166,9 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                   baseBodyUrl = hasHair ? '/mango_base_bald.png' : '/mango_base.png';
                 }
 
-                // Extraer piezas equipadas ordenadas por zIndex
-                const layers = Object.values(snapshot).filter(
-                  (item): item is NonNullable<typeof item> =>
+                // Extraer todas las capas equipadas ordenadas por zIndex para el renderizado
+                const layers = Object.values(resolvedMap).filter(
+                  (item): item is CatalogAsset =>
                     item !== null && item !== undefined && item.categoryCode !== 'cuerpo_base'
                 );
                 layers.sort((a, b) => a.zIndex - b.zIndex);
@@ -138,7 +200,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                             await onDeleteOutfit(outfit.id);
                           }
                         }}
-                        className="text-stone-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors"
+                        className="text-stone-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
                         title="Eliminar este outfit"
                       >
                         <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -147,20 +209,24 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                       </button>
                     </div>
 
-                    {/* Centro: Vista previa del avatar vestido en sí */}
+                    {/* Centro: Vista previa fiel del avatar con TODOS los cosméticos aplicados */}
                     <div className="flex items-center gap-3">
                       <div className="relative w-24 h-24 rounded-2xl bg-[#F8F7FC] border border-[#E5E3ED] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-                        {/* Mango Base */}
-                        <img
-                          src={baseBodyUrl}
-                          alt="Mango Base"
-                          className="w-full h-full object-contain pointer-events-none select-none drop-shadow-2xs"
+                        {/* Base del Mango con soporte para rasgos procedurales */}
+                        <ToonixPreviewer
+                          baseImageUrl={baseBodyUrl}
+                          skinColorHex={manifest?.skinColor || '#FFFFFF'}
+                          eyesStyle={(manifest?.eyesStyle as any) || 'none'}
+                          mouthStyle={(manifest?.mouthStyle as any) || 'none'}
+                          width={96}
+                          height={96}
+                          showPedestal={false}
                         />
 
-                        {/* Capas superpuestas */}
+                        {/* Capas superpuestas de todos los cosméticos: cabello, ojos, boca, ropa, accesorios */}
                         {layers.map((layer) => (
                           <img
-                            key={layer.id}
+                            key={layer.id || layer.name}
                             src={layer.spriteUrl}
                             alt={layer.name}
                             style={{ zIndex: layer.zIndex }}
@@ -169,29 +235,44 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                         ))}
                       </div>
 
-                      {/* Resumen de piezas equipadas */}
+                      {/* Resumen detallado de todos los cosméticos aplicados */}
                       <div className="flex-1 min-w-0 text-[11px] space-y-1">
-                        <div className="text-stone-500 font-semibold truncate">
+                        <div className="text-stone-600 font-bold truncate">
                           🥭 {bodyId.replace('_', ' ')}
                         </div>
-                        {snapshot['peinado'] && (
+                        {resolvedMap['peinado'] && (
                           <div className="text-stone-600 font-medium truncate">
-                            💇 {snapshot['peinado'].name}
+                            💇 {resolvedMap['peinado'].name}
                           </div>
                         )}
-                        {snapshot['rostro'] && (
+                        {resolvedMap['rostro'] && (
                           <div className="text-stone-600 font-medium truncate">
-                            👁 {snapshot['rostro'].name}
+                            👁 {resolvedMap['rostro'].name}
                           </div>
                         )}
-                        {snapshot['boca'] && (
+                        {manifest?.eyesStyle && manifest.eyesStyle !== 'none' && !resolvedMap['rostro'] && (
                           <div className="text-stone-600 font-medium truncate">
-                            👄 {snapshot['boca'].name}
+                            👁 Ojos: {manifest.eyesStyle}
                           </div>
                         )}
-                        {snapshot['ropa_superior'] && (
+                        {resolvedMap['boca'] && (
                           <div className="text-stone-600 font-medium truncate">
-                            👕 {snapshot['ropa_superior'].name}
+                            👄 {resolvedMap['boca'].name}
+                          </div>
+                        )}
+                        {manifest?.mouthStyle && manifest.mouthStyle !== 'none' && !resolvedMap['boca'] && (
+                          <div className="text-stone-600 font-medium truncate">
+                            👄 Boca: {manifest.mouthStyle}
+                          </div>
+                        )}
+                        {resolvedMap['ropa_superior'] && (
+                          <div className="text-stone-600 font-medium truncate">
+                            👕 {resolvedMap['ropa_superior'].name}
+                          </div>
+                        )}
+                        {resolvedMap['accesorios'] && (
+                          <div className="text-stone-600 font-medium truncate">
+                            👓 {resolvedMap['accesorios'].name}
                           </div>
                         )}
                       </div>
@@ -213,13 +294,12 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
           )}
         </div>
 
-        {/* Pie del modal */}
-        <div className="px-6 py-3 border-t border-[#E5E3ED] bg-[#FAF9FD] flex justify-between items-center text-xs text-stone-500">
-          <span>Relación 1:N activa en MySQL (Columna nativa JSON)</span>
+        {/* Pie del modal: Limpio, sólo botón Cerrar */}
+        <div className="px-6 py-3 border-t border-[#E5E3ED] bg-[#FAF9FD] flex justify-end items-center">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-white border border-[#E5E3ED] text-stone-700 font-bold rounded-xl hover:bg-stone-50 transition-colors"
+            className="px-4 py-1.5 bg-white border border-[#E5E3ED] text-stone-700 font-bold rounded-xl hover:bg-stone-50 transition-colors cursor-pointer"
           >
             Cerrar
           </button>

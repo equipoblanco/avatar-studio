@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Category, CatalogAsset } from '../types/catalog';
 import { IncompatibilityRule } from '../types/incompatibility';
 import { catalogApi } from '../services/catalogApi';
@@ -240,7 +240,7 @@ export const ROSTRO_MOUTH_ASSETS: CatalogAsset[] = [
 
 export const ROSTRO_COSMETIC_ASSETS = ROSTRO_EYE_ASSETS;
 
-// ─── Cosméticos de Cabello (locales) ─────────────────────────────────────────
+// â”€â”€â”€ Cosméticos de Cabello (locales) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const CABELLO_ASSETS: CatalogAsset[] = [
   {
     id: 9201,
@@ -304,6 +304,177 @@ export const CABELLO_ASSETS: CatalogAsset[] = [
   },
 ];
 
+// ─── Cosméticos de Ropa Superior (locales) ─────────────────────────────────────────
+export const ROPA_SUPERIOR_ASSETS: CatalogAsset[] = [
+  {
+    id: 9301,
+    categoryId: 5,
+    categoryCode: 'ropa_superior',
+    categoryName: 'Ropa superior',
+    name: 'Camiseta Azul',
+    spriteUrl: '/cosmetics/ropa_superior/camisa1.png',
+    thumbnailUrl: '/cosmetics/ropa_superior/camisa1_thumb.png',
+    zIndex: 30,
+    tags: ['camiseta', 'azul', 'ropa'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9302,
+    categoryId: 5,
+    categoryCode: 'ropa_superior',
+    categoryName: 'Ropa superior',
+    name: 'Camiseta Negra Mango',
+    spriteUrl: '/cosmetics/ropa_superior/camisa2.png',
+    thumbnailUrl: '/cosmetics/ropa_superior/camisa2_thumb.png',
+    zIndex: 30,
+    tags: ['camiseta', 'negra', 'mango', 'ropa'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9303,
+    categoryId: 5,
+    categoryCode: 'ropa_superior',
+    categoryName: 'Ropa superior',
+    name: 'Camiseta Rosa Paleta',
+    spriteUrl: '/cosmetics/ropa_superior/camisa3.png',
+    thumbnailUrl: '/cosmetics/ropa_superior/camisa3_thumb.png',
+    zIndex: 30,
+    tags: ['camiseta', 'rosa', 'paleta', 'ropa'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9304,
+    categoryId: 5,
+    categoryCode: 'ropa_superior',
+    categoryName: 'Ropa superior',
+    name: 'Camiseta Blanca Mango',
+    spriteUrl: '/cosmetics/ropa_superior/camisa4.png',
+    thumbnailUrl: '/cosmetics/ropa_superior/camisa4_thumb.png',
+    zIndex: 30,
+    tags: ['camiseta', 'blanca', 'mango', 'ropa'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+];
+
+// â”€â”€â”€ Cosméticos de Ropa Inferior (locales) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export const ROPA_INFERIOR_ASSETS: CatalogAsset[] = [
+  {
+    id: 9501,
+    categoryId: 3,
+    categoryCode: 'ropa_inferior',
+    categoryName: 'Ropa inferior',
+    name: 'Pantalón Negro Clásico',
+    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf1.png',
+    thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf1_thumb.png',
+    zIndex: 20,
+    tags: ['pantalon', 'negro', 'ropa_inferior'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9502,
+    categoryId: 3,
+    categoryCode: 'ropa_inferior',
+    categoryName: 'Ropa inferior',
+    name: 'Bermuda Mostaza',
+    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf2.png',
+    thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf2_thumb.png',
+    zIndex: 20,
+    tags: ['bermuda', 'mostaza', 'ropa_inferior'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9503,
+    categoryId: 3,
+    categoryCode: 'ropa_inferior',
+    categoryName: 'Ropa inferior',
+    name: 'Short Gris Claro',
+    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf3.png',
+    thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf3_thumb.png',
+    zIndex: 20,
+    tags: ['short', 'gris', 'ropa_inferior'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9504,
+    categoryId: 3,
+    categoryCode: 'ropa_inferior',
+    categoryName: 'Ropa inferior',
+    name: 'Short Rosa',
+    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf4.png',
+    thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf4_thumb.png',
+    zIndex: 20,
+    tags: ['short', 'rosa', 'ropa_inferior'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+];
+
+// â”€â”€â”€ Cosméticos de Calzado / Zapatos (locales) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+export const CALZADO_ASSETS: CatalogAsset[] = [
+  {
+    id: 9401,
+    categoryId: 2,
+    categoryCode: 'calzado',
+    categoryName: 'Zapatos',
+    name: 'Zapatos Negros Urbanos',
+    spriteUrl: '/cosmetics/zapatos/zapatos_1.png',
+    thumbnailUrl: '/cosmetics/zapatos/zapatos_1_thumb.png',
+    zIndex: 15,
+    tags: ['zapatos', 'negro', 'calzado'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+  {
+    id: 9402,
+    categoryId: 2,
+    categoryCode: 'calzado',
+    categoryName: 'Zapatos',
+    name: 'Zapatos Guinda Urbanos',
+    spriteUrl: '/cosmetics/zapatos/zapatos_2.png',
+    thumbnailUrl: '/cosmetics/zapatos/zapatos_2_thumb.png',
+    zIndex: 15,
+    tags: ['zapatos', 'guinda', 'calzado'],
+    isDefault: false,
+    supportsTint: false,
+    isEquipable: true,
+    acquisitionType: 'UNLOCKED',
+  },
+];
+
+export const ALL_EDITOR_KNOWN_ASSETS: CatalogAsset[] = [
+  ...ROSTRO_EYE_ASSETS,
+  ...ROSTRO_MOUTH_ASSETS,
+  ...CABELLO_ASSETS,
+  ...ROPA_SUPERIOR_ASSETS,
+  ...ROPA_INFERIOR_ASSETS,
+  ...CALZADO_ASSETS,
+];
+
 export interface MangoBodyOption {
   id: string;
   name: string;
@@ -343,6 +514,57 @@ export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
 interface AvatarStudioEditorPageProps {
   onNavigateToAdmin?: () => void;
 }
+
+/**
+ * Devuelve el z-index correcto para cada categoría de cosmético.
+ * Orden estricto: Cuerpo base (10) -> Calzado (15) -> Pantalón (20) -> Camisa (30) -> Rostro (50) -> Boca (51) -> Cabello (60) -> Accesorios (70).
+ * Calzado debajo de ropa_inferior para que los pantalones largos lo cubran adecuadamente.
+ */
+function getCategoryZIndex(categoryCode: string): number {
+  switch (categoryCode) {
+    case 'cuerpo_base':   return 10;
+    case 'calzado':       return 15;
+    case 'ropa_inferior': return 20;
+    case 'ropa_superior': return 30;
+    case 'rostro':        return 50;
+    case 'boca':          return 51;
+    case 'peinado':       return 60;
+    case 'accesorios':    return 70;
+    default:              return 35;
+  }
+}
+
+/**
+ * Renderizado de capas cosméticas sobre el canvas del avatar.
+ * Dibuja cada imagen original completa sin deformaciones ni recortes forzados.
+ */
+function drawAdaptedLayer(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  categoryCode: string,
+  width = 512,
+  height = 512
+) {
+  ctx.drawImage(img, 0, 0, width, height);
+}
+
+/**
+ * Componente que renderiza una capa cosmética adaptada sobre el avatar (lienzo)
+ * mientras el catálogo mantiene la imagen original completa.
+ */
+const AdaptedLayerImg: React.FC<{
+  item: CatalogAsset;
+  zIndex: number;
+}> = ({ item, zIndex }) => {
+  return (
+    <img
+      src={item.spriteUrl}
+      alt={item.name}
+      style={{ zIndex }}
+      className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+    />
+  );
+};
 
 /**
  * ==========================================================================================
@@ -474,14 +696,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
    */
   const handleRandomize = async () => {
     try {
-      const allAssets = await catalogApi.getCatalogAssets({ availableOnly: true });
-      const availableHairs = CABELLO_ASSETS; // usar cosméticos locales de cabello
-      const availableTops = allAssets.filter((a) => a.categoryCode === 'ropa_superior');
-      const availableBottoms = allAssets.filter((a) => a.categoryCode === 'ropa_inferior');
-      const availableShoes = allAssets.filter((a) => a.categoryCode === 'calzado');
-      const availableAccs = allAssets.filter((a) => a.categoryCode === 'accesorios');
-
-      const pickRandom = (arr: CatalogAsset[]) => (arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : null);
+      const pickRandom = (arr: CatalogAsset[]) =>
+        arr.length > 0 ? arr[Math.floor(Math.random() * arr.length)] : null;
 
       // Seleccionar estado de mango aleatorio
       const randomMango = MANGO_BODY_OPTIONS[Math.floor(Math.random() * MANGO_BODY_OPTIONS.length)];
@@ -501,15 +717,21 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
           ? ROSTRO_MOUTH_ASSETS[Math.floor(Math.random() * ROSTRO_MOUTH_ASSETS.length)]
           : null;
 
+      // Usar assets locales (z-index garantizado) para ropa y zapatos
+      const randomTop    = Math.random() > 0.15 ? pickRandom(ROPA_SUPERIOR_ASSETS) : null;
+      const randomBottom = Math.random() > 0.15 ? pickRandom(ROPA_INFERIOR_ASSETS) : null;
+      const randomShoes  = Math.random() > 0.15 ? pickRandom(CALZADO_ASSETS)       : null;
+      const randomHair   = Math.random() > 0.15 ? pickRandom(CABELLO_ASSETS)        : null;
+
       setEquippedAssets((prev) => ({
         ...prev,
         rostro: randomEye,
         boca: randomMouth,
-        peinado: pickRandom(availableHairs),
-        ropa_superior: pickRandom(availableTops),
-        ropa_inferior: pickRandom(availableBottoms),
-        calzado: pickRandom(availableShoes),
-        accesorios: Math.random() > 0.4 ? pickRandom(availableAccs) : null,
+        peinado: randomHair,
+        ropa_superior: randomTop,
+        ropa_inferior: randomBottom,
+        calzado: randomShoes,
+        accesorios: null,
       }));
       setHasUnsavedChanges(true);
     } catch (e) {
@@ -574,7 +796,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         console.warn('Error al cargar imagen base para exportar:', err);
       }
 
-      // 2. Capas cosméticas equipadas ordenadas por zIndex
+      // 2. Capas cosméticas equipadas ordenadas por zIndex garantizado por categoría
       const layersToDraw = Object.values(equippedAssets)
         .filter(
           (a): a is CatalogAsset =>
@@ -582,12 +804,12 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             a.categoryCode !== 'cuerpo_base' &&
             !(a.categoryCode === 'rostro' && a.isDefault)
         )
-        .sort((a, b) => a.zIndex - b.zIndex);
+        .sort((a, b) => getCategoryZIndex(a.categoryCode) - getCategoryZIndex(b.categoryCode));
 
       for (const layer of layersToDraw) {
         try {
           const layerImg = await loadImage(layer.spriteUrl);
-          ctx.drawImage(layerImg, 0, 0, 512, 512);
+          drawAdaptedLayer(ctx, layerImg, layer.categoryCode, 512, 512);
         } catch (err) {
           console.warn('Error al cargar capa cosmética para exportar:', layer.name, err);
         }
@@ -635,12 +857,18 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         };
       }
 
-      // Rostro: Se asigna el activo facial (ojos o boca) a la ranura oficial 'rostro'
-      const facialAsset = equippedAssets.rostro || equippedAssets.boca;
-      if (facialAsset) {
+      // Rostro: Ojos y Boca tienen ranuras oficiales independientes
+      if (equippedAssets.rostro) {
         slotsPayload['rostro'] = {
-          assetId: facialAsset.id,
-          zIndex: facialAsset.zIndex,
+          assetId: equippedAssets.rostro.id,
+          zIndex: equippedAssets.rostro.zIndex,
+        };
+      }
+
+      if (equippedAssets.boca) {
+        slotsPayload['boca'] = {
+          assetId: equippedAssets.boca.id,
+          zIndex: equippedAssets.boca.zIndex,
         };
       }
 
@@ -726,8 +954,18 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
 
     // 4. Restaurar piezas equipadas (desde snapshot o mapeo de ranuras)
     if (manifest.metadata?.equippedAssetsSnapshot) {
-      // El snapshot fue guardado como CatalogAsset, simplemente asignarlo
-      setEquippedAssets(manifest.metadata.equippedAssetsSnapshot as Record<string, CatalogAsset | null>);
+      const restored = { ...manifest.metadata.equippedAssetsSnapshot } as Record<string, CatalogAsset | null>;
+      // Si faltara alguna ranura en snapshot pero está en slots, resolverla
+      if (manifest.slots) {
+        for (const [slotKey, slotData] of Object.entries(manifest.slots)) {
+          if (!slotData?.assetId) continue;
+          if (!restored[slotKey]) {
+            const found = ALL_EDITOR_KNOWN_ASSETS.find((a) => a.id === slotData.assetId);
+            if (found) restored[slotKey] = found;
+          }
+        }
+      }
+      setEquippedAssets(restored);
     } else if (manifest.slots) {
       const restored: Record<string, CatalogAsset | null> = {
         cuerpo_base: equippedAssets.cuerpo_base || null,
@@ -749,6 +987,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         if (mouth) { restored['boca'] = mouth; continue; }
         const hair = CABELLO_ASSETS.find((a) => a.id === assetId);
         if (hair) { restored['peinado'] = hair; continue; }
+        const top = ROPA_SUPERIOR_ASSETS.find((a) => a.id === assetId);
+        if (top) { restored['ropa_superior'] = top; continue; }
       }
       setEquippedAssets(restored);
     }
@@ -774,7 +1014,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
     }
   };
 
-  // --- TEXTO PRINCIPAL ESTÁTICO DE LA PLATAFORMA ---
+  // --- TEXTO PRINCIPAL ESTÃTICO DE LA PLATAFORMA ---
   const pageHeadline = 'Hazlo a tu manera.';
   const pageSubtitle = 'Mezcla, prueba y crea un avatar que sea tan único como tú.';
 
@@ -830,11 +1070,11 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
           {/* COLUMNA IZQUIERDA: VISOR DEL AVATAR */}
-          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-white border-2 border-[#252137] rounded-3xl p-5 shadow-sm min-h-0 overflow-hidden">
+          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-white border-2 border-[#252137] rounded-3xl p-5 shadow-sm min-h-0 overflow-hidden relative">
             <div className="flex-1 min-h-0 flex flex-col items-center justify-center relative overflow-hidden py-1">
 
               <div
-                className="relative z-10 w-[340px] h-[340px] max-w-full max-h-full aspect-square flex items-center justify-center transition-transform"
+                className="relative w-[340px] h-[340px] max-w-full max-h-full aspect-square transition-transform"
                 style={{ transform: `scale(${zoomLevel / 100})` }}
               >
                 <ToonixPreviewer
@@ -852,7 +1092,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   showPedestal={false}
                 />
 
-                {/* Superposición de prendas equipadas */}
+                {/* Superposición de prendas equipadas — z-index garantizado por categoría */}
                 {Object.values(equippedAssets)
                   .filter(
                     (a): a is CatalogAsset =>
@@ -860,14 +1100,12 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                       a.categoryCode !== 'cuerpo_base' &&
                       !(a.categoryCode === 'rostro' && a.isDefault)
                   )
-                  .sort((a, b) => a.zIndex - b.zIndex)
+                  .sort((a, b) => getCategoryZIndex(a.categoryCode) - getCategoryZIndex(b.categoryCode))
                   .map((item) => (
-                    <img
+                    <AdaptedLayerImg
                       key={item.id}
-                      src={item.spriteUrl}
-                      alt={item.name}
-                      style={{ zIndex: item.zIndex }}
-                      className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+                      item={item}
+                      zIndex={getCategoryZIndex(item.categoryCode)}
                     />
                   ))}
               </div>
@@ -878,9 +1116,16 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               <button
                 type="button"
                 onClick={handleRandomize}
-                className="border border-[#E5E3ED] bg-white rounded-xl px-3.5 py-1.5 text-xs font-bold text-[#252137] flex items-center gap-1.5 hover:bg-stone-50 shadow-2xs transition-all active:scale-95"
+                className="border border-[#E5E3ED] bg-white rounded-xl px-3.5 py-1.5 text-xs font-bold text-[#252137] flex items-center gap-1.5 hover:bg-stone-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
               >
-                <span>🎲</span>
+                <svg className="w-3.5 h-3.5 text-stone-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="3" />
+                  <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+                  <circle cx="16" cy="8" r="1.5" fill="currentColor" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                  <circle cx="8" cy="16" r="1.5" fill="currentColor" />
+                  <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+                </svg>
                 <span>Aleatorio</span>
               </button>
 
@@ -888,10 +1133,10 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
-                  className="hover:text-stone-900 px-1 font-bold text-sm"
+                  className="hover:text-stone-900 px-1 font-bold text-sm cursor-pointer select-none"
                   title="Alejar"
                 >
-                  −
+                  -
                 </button>
                 <span className="min-w-[40px] text-center font-mono">{zoomLevel}%</span>
                 <button
@@ -909,9 +1154,13 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   type="button"
                   onClick={handleExportPng}
                   title="Descargar avatar en formato PNG transparente (512x512)"
-                  className="border border-[#7446E8]/30 bg-[#FAF5FF] hover:bg-[#EEE7FF] text-[#7446E8] rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                  className="border border-[#7446E8]/30 bg-[#FAF5FF] hover:bg-[#EEE7FF] text-[#7446E8] rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all active:scale-95 cursor-pointer"
                 >
-                  <span>📥</span>
+                  <svg className="w-3.5 h-3.5 text-[#7446E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
                   <span>PNG</span>
                 </button>
 
@@ -921,7 +1170,10 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   title="Reiniciar avatar al estado base"
                   className="border border-[#E5E3ED] bg-white w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-[#252137] hover:bg-stone-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
                 >
-                  ↺
+                  <svg className="w-3.5 h-3.5 text-stone-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -952,7 +1204,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   className="bg-[#F3EEFF] hover:bg-[#EAE1FF] text-[#7446E8] border border-purple-200 font-bold rounded-xl px-3 py-2 text-xs shadow-2xs transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
                   title="Abrir guardarropa de outfits guardados"
                 >
-                  <span className="text-sm">📁</span>
+                  <svg className="w-3.5 h-3.5 text-[#7446E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
                   <span>Mis Outfits ({savedOutfits.length})</span>
                 </button>
 
@@ -966,7 +1218,9 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                     <span>Guardando...</span>
                   ) : (
                     <>
-                      <span>✓</span>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
                       <span>Guardar</span>
                     </>
                   )}
@@ -1014,7 +1268,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   {/* SECCIÓN 1: OJOS */}
                   <div>
                     <div className="flex items-center gap-1.5 mb-2">
-                      <span className="text-sm">👁</span>
+                      <span className="text-sm">ðŸ‘</span>
                       <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
                         Ojos
                       </h3>
@@ -1084,7 +1338,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   {/* SECCIÓN 2: BOCAS */}
                   <div>
                     <div className="flex items-center gap-1.5 mb-2">
-                      <span className="text-sm">👄</span>
+                      <svg className="w-4 h-4 text-stone-600 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 13a5 5 0 0 0 10 0" /></svg>
                       <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
                         Bocas
                       </h3>
@@ -1207,7 +1461,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               {activeTab === 'peinado' && (
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 mb-2">
-                    <span className="text-sm">💇</span>
+                    <svg className="w-4 h-4 text-stone-600 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /></svg>
                     <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
                       Peinados
                     </h3>
@@ -1273,7 +1527,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               )}
 
               {/* =========================================================
-                  VISTA 3B: PRENDAS Y ACCESORIOS (CATÁLOGO DINÁMICO)
+                  VISTA 3B: PRENDAS Y ACCESORIOS (CATÃLOGO DINÃMICO)
                   ========================================================= */}
               {(activeTab === 'ropa_superior' ||
                 activeTab === 'ropa_inferior' ||
@@ -1306,3 +1560,4 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
     </div>
   );
 };
+

@@ -1,5 +1,17 @@
 export type AssetStatus = 'ACTIVE' | 'INACTIVE';
 
+/**
+ * Transformación de ajuste fino aplicada a un cosmético equipado.
+ * Permite desplazar, escalar, rotar y reordenar cada capa sin modificar el PNG original.
+ */
+export interface CosmeticTransform {
+  offsetX:  number;  // px offset horizontal (relativo al canvas de 340 px)
+  offsetY:  number;  // px offset vertical
+  scale:    number;  // factor de escala (1.0 = sin cambio)
+  rotation: number;  // grados de rotación
+  zIndex:   number;  // orden de capa override
+}
+
 export interface Category {
   id: number;
   code: string;
