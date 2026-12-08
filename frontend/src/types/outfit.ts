@@ -3,9 +3,33 @@ export interface OutfitSlotDto {
   zIndex?: number;
 }
 
+export interface EquippedAssetSnapshot {
+  id: number;
+  name: string;
+  categoryCode: string;
+  categoryId?: number;
+  categoryName?: string;
+  spriteUrl: string;
+  thumbnailUrl?: string;
+  zIndex: number;
+  tags?: string[];
+  isDefault?: boolean;
+  supportsTint?: boolean;
+  isEquipable?: boolean;
+  acquisitionType?: string;
+}
+
 export interface OutfitManifestDto {
   name: string;
   skinColor: string;
+  bodyId?: string;
+  eyesStyle?: string;
+  mouthStyle?: string;
+  metadata?: {
+    equippedAssetsSnapshot?: Record<string, EquippedAssetSnapshot | null>;
+    previewDataUrl?: string;
+    cosmeticTransforms?: Record<string, any>;
+  };
   slots: Record<string, OutfitSlotDto>;
 }
 

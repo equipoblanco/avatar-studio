@@ -380,121 +380,76 @@ const SPRITE_ACC_DRAGON_WINGS = makeSvgSprite(`
 `);
 
 export const INITIAL_CATEGORIES: Category[] = [
-  { id: 1, code: 'cuerpo_base',   name: 'Cuerpo',           zIndexDefault: 10, defaultAssetId: 1, defaultAssetName: 'Base Blanco Neutro', defaultAssetSpriteUrl: SPRITE_BASE_WHITE, isRequired: true },
-  { id: 2, code: 'calzado',       name: 'Zapatos',          zIndexDefault: 20, defaultAssetId: 2, defaultAssetName: 'Pies Descalzos', defaultAssetSpriteUrl: SPRITE_FEET_BARE, isRequired: false },
-  { id: 3, code: 'ropa_inferior', name: 'Ropa inferior',    zIndexDefault: 25, defaultAssetId: 3, defaultAssetName: 'Short Básico Azul', defaultAssetSpriteUrl: SPRITE_SHORTS_BLUE, isRequired: false },
-  { id: 4, code: 'rostro',        name: 'Rostro',           zIndexDefault: 40, defaultAssetId: 4, defaultAssetName: 'Expresión Feliz Clásica', defaultAssetSpriteUrl: SPRITE_FACE_HAPPY, isRequired: true },
-  { id: 5, code: 'ropa_superior', name: 'Ropa superior',    zIndexDefault: 35, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 1, code: 'cuerpo_base',   name: 'Cuerpo',           zIndexDefault: 10, defaultAssetId: 1, defaultAssetName: 'Mango Maduro', defaultAssetSpriteUrl: '/mango_base.png', isRequired: true },
+  { id: 2, code: 'calzado',       name: 'Zapatos',          zIndexDefault: 15, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 3, code: 'ropa_inferior', name: 'Ropa inferior',    zIndexDefault: 20, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 4, code: 'rostro',        name: 'Rostro',           zIndexDefault: 50, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 5, code: 'ropa_superior', name: 'Ropa superior',    zIndexDefault: 30, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
   { id: 6, code: 'accesorios',    name: 'Accesorios',       zIndexDefault: 70, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
-  { id: 7, code: 'peinado',       name: 'Cabello',          zIndexDefault: 50, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
+  { id: 7, code: 'peinado',       name: 'Cabello',          zIndexDefault: 60, defaultAssetId: null, defaultAssetName: null, defaultAssetSpriteUrl: null, isRequired: false },
 ];
 
 export const INITIAL_ASSETS: Asset[] = [
-  { id: 1, categoryId: 1, categoryCode: 'cuerpo_base',   categoryName: 'Cuerpo',           name: 'Base Blanco Neutro',         spriteUrl: SPRITE_BASE_WHITE, thumbnailUrl: SPRITE_BASE_WHITE, zIndex: 10, tags: ['base', 'avatar', 'blanco'], status: 'ACTIVE', isDefault: true, supportsTint: true, obtainable: false, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 2, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Pies Descalzos',             spriteUrl: SPRITE_FEET_BARE, thumbnailUrl: SPRITE_FEET_BARE, zIndex: 20, tags: ['pies', 'descalzo'],           status: 'ACTIVE', isDefault: true, supportsTint: true, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 3, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Short Básico Azul',          spriteUrl: SPRITE_SHORTS_BLUE, thumbnailUrl: SPRITE_SHORTS_BLUE, zIndex: 25, tags: ['short', 'azul', 'inferior'], status: 'ACTIVE', isDefault: true, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 4, categoryId: 4, categoryCode: 'rostro',        categoryName: 'Rostro',           name: 'Expresión Feliz Clásica',    spriteUrl: SPRITE_FACE_HAPPY, thumbnailUrl: SPRITE_FACE_HAPPY, zIndex: 40, tags: ['rostro', 'feliz', 'ojos'],    status: 'ACTIVE', isDefault: true, supportsTint: false, obtainable: false, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- CUERPO BASE (CATEGORÍA 1: CUERPO) ---
+  { id: 1, categoryId: 1, categoryCode: 'cuerpo_base',   categoryName: 'Cuerpo',           name: 'Mango Maduro',               spriteUrl: '/mango_base.png', thumbnailUrl: '/mango_base.png', zIndex: 10, tags: ['mango', 'maduro', 'cuerpo', 'base'], status: 'ACTIVE', isDefault: true, supportsTint: false, obtainable: false, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 2, categoryId: 1, categoryCode: 'cuerpo_base',   categoryName: 'Cuerpo',           name: 'Mango Pintón',               spriteUrl: '/mango_pinton.png', thumbnailUrl: '/mango_pinton.png', zIndex: 10, tags: ['mango', 'pinton', 'cuerpo'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 3, categoryId: 1, categoryCode: 'cuerpo_base',   categoryName: 'Cuerpo',           name: 'Mango Verde',                spriteUrl: '/mango_verde.png', thumbnailUrl: '/mango_verde.png', zIndex: 10, tags: ['mango', 'verde', 'cuerpo'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- PEINADOS (SOLO CABELLOS - Z-INDEX: 50 ESTRICTO DIRECTO SOBRE CABEZA) ---
-  { id: 110, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Corto Negro',        spriteUrl: SPRITE_HAIR_SHORT_BLACK, thumbnailUrl: SPRITE_HAIR_SHORT_BLACK, zIndex: 50, tags: ['corto', 'hombre', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 14,  categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Corto Castaño',      spriteUrl: SPRITE_HAIR_BROWN_EXEC, thumbnailUrl: SPRITE_HAIR_BROWN_EXEC, zIndex: 50, tags: ['ejecutivo', 'castaño', 'peinado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 12,  categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Anime Rubio',        spriteUrl: SPRITE_HAIR_ANIME_BLONDE, thumbnailUrl: SPRITE_HAIR_ANIME_BLONDE, zIndex: 50, tags: ['anime', 'puntas', 'rubio'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 111, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Anime Azul',         spriteUrl: SPRITE_HAIR_ANIME_BLUE, thumbnailUrl: SPRITE_HAIR_ANIME_BLUE, zIndex: 50, tags: ['anime', 'azul', 'electrico'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 11,  categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Afro Negro',         spriteUrl: SPRITE_AFRO_HAIR, thumbnailUrl: SPRITE_AFRO_HAIR, zIndex: 50, tags: ['afro', 'voluminoso', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 112, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Afro Castaño',       spriteUrl: SPRITE_HAIR_AFRO_BROWN, thumbnailUrl: SPRITE_HAIR_AFRO_BROWN, zIndex: 50, tags: ['afro', 'voluminoso', 'castaño'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 113, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Melena Larga Castaña',       spriteUrl: SPRITE_HAIR_LONG_BROWN, thumbnailUrl: SPRITE_HAIR_LONG_BROWN, zIndex: 50, tags: ['melena', 'larga', 'mujer', 'castaño'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 114, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Melena Larga Rubia',         spriteUrl: SPRITE_HAIR_LONG_BLONDE, thumbnailUrl: SPRITE_HAIR_LONG_BLONDE, zIndex: 50, tags: ['melena', 'larga', 'mujer', 'rubio'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 115, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Melena Larga Pelirroja',     spriteUrl: SPRITE_HAIR_LONG_RED, thumbnailUrl: SPRITE_HAIR_LONG_RED, zIndex: 50, tags: ['melena', 'larga', 'mujer', 'pelirrojo'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 15,  categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Moño Bun Chic Negro',        spriteUrl: SPRITE_HAIR_TOP_BUN, thumbnailUrl: SPRITE_HAIR_TOP_BUN, zIndex: 50, tags: ['moño', 'bun', 'chic', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 117, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Corte Bob Rosa',             spriteUrl: SPRITE_HAIR_BOB_PINK, thumbnailUrl: SPRITE_HAIR_BOB_PINK, zIndex: 50, tags: ['bob', 'rosa', 'mujer'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 118, categoryId: 7, categoryCode: 'peinado',     categoryName: 'Cabello',          name: 'Cabello Ondulado Violeta',   spriteUrl: SPRITE_HAIR_WAVY_PURPLE, thumbnailUrl: SPRITE_HAIR_WAVY_PURPLE, zIndex: 50, tags: ['ondulado', 'violeta'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- ROSTRO: OJOS (Z-INDEX: 40) ---
+  { id: 9001, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 1',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_1.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_1_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9002, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 2',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_2.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_2_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9003, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 3',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_3.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_3_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9004, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 4',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_4.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_4_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9005, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 5',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_5.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_5_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9006, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Ojos 6',                     spriteUrl: '/cosmetics/Rostro/ojos/ojos_6.png', thumbnailUrl: '/cosmetics/Rostro/ojos/ojos_6_thumb.png', zIndex: 40, tags: ['ojos', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- CALZADO (Z-INDEX: 20) ---
-  { id: 20, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Sneakers Urbanos Rojos',     spriteUrl: SPRITE_SHOES_RED_SNEAKERS, thumbnailUrl: SPRITE_SHOES_RED_SNEAKERS, zIndex: 20, tags: ['sneakers', 'zapatillas', 'rojo', 'urbano'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 21, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Botas Militares de Cuero',   spriteUrl: SPRITE_SHOES_BLACK_BOOTS, thumbnailUrl: SPRITE_SHOES_BLACK_BOOTS, zIndex: 20, tags: ['botas', 'cuero', 'negro', 'militar'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 22, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Zapatillas Deportivas Neón', spriteUrl: SPRITE_SHOES_GREEN_RUNNERS, thumbnailUrl: SPRITE_SHOES_GREEN_RUNNERS, zIndex: 20, tags: ['deportivas', 'verde', 'neon'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 23, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Pantuflas de Garra',         spriteUrl: SPRITE_SHOES_YELLOW_CLAWS, thumbnailUrl: SPRITE_SHOES_YELLOW_CLAWS, zIndex: 20, tags: ['pantuflas', 'garra', 'amarillo'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 24, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Botas Chelsea Marrones',     spriteUrl: SPRITE_SHOES_CHELSEA_BROWN, thumbnailUrl: SPRITE_SHOES_CHELSEA_BROWN, zIndex: 20, tags: ['botas', 'chelsea', 'cuero', 'marron'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 25, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Sandalias Playeras Negras',  spriteUrl: SPRITE_SHOES_SANDALS_BLACK, thumbnailUrl: SPRITE_SHOES_SANDALS_BLACK, zIndex: 20, tags: ['sandalias', 'playeras', 'verano'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 26, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',          name: 'Sneakers Clásicos Blancos',  spriteUrl: SPRITE_SHOES_SNEAKERS_WHITE, thumbnailUrl: SPRITE_SHOES_SNEAKERS_WHITE, zIndex: 20, tags: ['sneakers', 'blanco', 'clasico'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- ROSTRO: BOCAS (Z-INDEX: 41 - Forman parte de la categoría Rostro) ---
+  { id: 9101, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 1',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_1.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_1_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9102, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 2',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_2.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_2_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9103, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 3',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_3.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_3_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9104, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 4',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_4.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_4_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9105, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 5',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_5.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_5_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9106, categoryId: 4, categoryCode: 'rostro',     categoryName: 'Rostro',           name: 'Boca 6',                     spriteUrl: '/cosmetics/Rostro/bocas/boca_6.png', thumbnailUrl: '/cosmetics/Rostro/bocas/boca_6_thumb.png', zIndex: 41, tags: ['boca', 'rostro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- ROPA SUPERIOR (Z-INDEX: 35) ---
-  { id: 9,  categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Sudadera Hoodie Cyan',       spriteUrl: SPRITE_HOODIE_CYAN, thumbnailUrl: SPRITE_HOODIE_CYAN, zIndex: 35, tags: ['sudadera', 'hoodie', 'cyan', 'invierno'], status: 'ACTIVE', isDefault: false, supportsTint: true, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 30, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Camiseta Rayas Skater',      spriteUrl: SPRITE_SHIRT_STRIPED, thumbnailUrl: SPRITE_SHIRT_STRIPED, zIndex: 35, tags: ['camiseta', 'rayas', 'skater'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 31, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Camiseta Roja Avatar',       spriteUrl: SPRITE_SHIRT_RED_TEE, thumbnailUrl: SPRITE_SHIRT_RED_TEE, zIndex: 35, tags: ['camiseta', 'rojo'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 32, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Chaqueta Cuero Rocker',      spriteUrl: SPRITE_SHIRT_BLACK_JACKET, thumbnailUrl: SPRITE_SHIRT_BLACK_JACKET, zIndex: 35, tags: ['chaqueta', 'cuero', 'rocker', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 33, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Camisa Hawaiana Amarilla',   spriteUrl: SPRITE_SHIRT_HAWAIIAN, thumbnailUrl: SPRITE_SHIRT_HAWAIIAN, zIndex: 35, tags: ['camisa', 'hawaiana', 'amarillo', 'playa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 34, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Chaqueta Bomber Varsity',    spriteUrl: SPRITE_SHIRT_VARSITY_BOMBER, thumbnailUrl: SPRITE_SHIRT_VARSITY_BOMBER, zIndex: 35, tags: ['chaqueta', 'bomber', 'varsity', 'azul'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 35, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Suéter Tejido Nórdico',      spriteUrl: SPRITE_SHIRT_NORDIC_SWEATER, thumbnailUrl: SPRITE_SHIRT_NORDIC_SWEATER, zIndex: 35, tags: ['sueter', 'tejido', 'nordico', 'invierno'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 36, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Camiseta Básica Blanca',     spriteUrl: SPRITE_SHIRT_WHITE_BASIC, thumbnailUrl: SPRITE_SHIRT_WHITE_BASIC, zIndex: 35, tags: ['camiseta', 'blanca', 'basico'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 37, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',    name: 'Hoodie Urbano Gris',         spriteUrl: SPRITE_SHIRT_HOODIE_GREY, thumbnailUrl: SPRITE_SHIRT_HOODIE_GREY, zIndex: 35, tags: ['hoodie', 'gris', 'urbano', 'sudadera'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- PEINADOS: CABELLO MANGO (Z-INDEX: 50) ---
+  { id: 9201, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 1',                  spriteUrl: '/cosmetics/cabello/cabello_1.png', thumbnailUrl: '/cosmetics/cabello/cabello_1_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9202, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 2',                  spriteUrl: '/cosmetics/cabello/cabello_2.png', thumbnailUrl: '/cosmetics/cabello/cabello_2_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9203, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 3',                  spriteUrl: '/cosmetics/cabello/cabello_3.png', thumbnailUrl: '/cosmetics/cabello/cabello_3_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9204, categoryId: 7, categoryCode: 'peinado',    categoryName: 'Cabello',          name: 'Cabello 4',                  spriteUrl: '/cosmetics/cabello/cabello_4.png', thumbnailUrl: '/cosmetics/cabello/cabello_4_thumb.png', zIndex: 50, tags: ['cabello', 'mango'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- ROPA INFERIOR (Z-INDEX: 25) ---
-  { id: 40, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Jeans Vaqueros Denim',       spriteUrl: SPRITE_PANTS_JEANS_DENIM, thumbnailUrl: SPRITE_PANTS_JEANS_DENIM, zIndex: 25, tags: ['jeans', 'vaqueros', 'denim', 'azul'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 41, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Joggers Deportivos Negros',  spriteUrl: SPRITE_PANTS_JOGGERS_BLACK, thumbnailUrl: SPRITE_PANTS_JOGGERS_BLACK, zIndex: 25, tags: ['joggers', 'deportivo', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 42, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Bermudas Cargo Verde Militar', spriteUrl: SPRITE_PANTS_CARGO_GREEN, thumbnailUrl: SPRITE_PANTS_CARGO_GREEN, zIndex: 25, tags: ['cargo', 'bermudas', 'verde'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 43, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Falda Escocesa Roja',        spriteUrl: SPRITE_PANTS_SKIRT_RED, thumbnailUrl: SPRITE_PANTS_SKIRT_RED, zIndex: 25, tags: ['falda', 'escocesa', 'roja'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 44, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Pantalón Cargo Negro',       spriteUrl: SPRITE_PANTS_CARGO_BLACK, thumbnailUrl: SPRITE_PANTS_CARGO_BLACK, zIndex: 25, tags: ['cargo', 'negro', 'tactico'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 45, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Falda Tenis Blanca',         spriteUrl: SPRITE_PANTS_TENNIS_SKIRT, thumbnailUrl: SPRITE_PANTS_TENNIS_SKIRT, zIndex: 25, tags: ['falda', 'tenis', 'blanca'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 46, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',    name: 'Shorts Denim Desgastados',   spriteUrl: SPRITE_PANTS_SHORTS_DENIM, thumbnailUrl: SPRITE_PANTS_SHORTS_DENIM, zIndex: 25, tags: ['shorts', 'denim', 'desgastado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- ROPA SUPERIOR (Z-INDEX: 30) ---
+  { id: 9301, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Azul',             spriteUrl: '/cosmetics/ropa_superior/camisa1.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa1_thumb.png', zIndex: 30, tags: ['camiseta', 'azul', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9302, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Negra Mango',      spriteUrl: '/cosmetics/ropa_superior/camisa2.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa2_thumb.png', zIndex: 30, tags: ['camiseta', 'negra', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9303, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Rosa Paleta',      spriteUrl: '/cosmetics/ropa_superior/camisa3.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa3_thumb.png', zIndex: 30, tags: ['camiseta', 'rosa', 'paleta', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9304, categoryId: 5, categoryCode: 'ropa_superior', categoryName: 'Ropa superior',  name: 'Camiseta Blanca Mango',     spriteUrl: '/cosmetics/ropa_superior/camisa4.png', thumbnailUrl: '/cosmetics/ropa_superior/camisa4_thumb.png', zIndex: 30, tags: ['camiseta', 'blanca', 'mango', 'ropa'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // --- ACCESORIOS (ORDEN ESTRICTO: ESPALDA Z=8, FACIAL Z=52-60, CABEZA/SOMBREROS Z=70-75 SOBRE CABELLO) ---
-  { id: 54, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Alas de Dragón Púrpuras',    spriteUrl: SPRITE_ACC_DRAGON_WINGS, thumbnailUrl: SPRITE_ACC_DRAGON_WINGS, zIndex: 8, tags: ['alas', 'dragon', 'purpura', 'espaldas'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 53, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Bigote Clásico Caballero',   spriteUrl: SPRITE_ACC_MUSTACHE, thumbnailUrl: SPRITE_ACC_MUSTACHE, zIndex: 52, tags: ['bigote', 'caballero', 'facial'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 50, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Gafas de Sol Wayfarer',      spriteUrl: SPRITE_ACC_SUNGLASSES, thumbnailUrl: SPRITE_ACC_SUNGLASSES, zIndex: 58, tags: ['gafas', 'sol', 'wayfarer', 'negro'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 52, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Bufanda Roja Abrigada',      spriteUrl: SPRITE_ACC_SCARF_RED, thumbnailUrl: SPRITE_ACC_SCARF_RED, zIndex: 60, tags: ['bufanda', 'rojo', 'invierno'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- ROPA INFERIOR (Z-INDEX: 20) ---
+  { id: 9501, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Pantalón Negro Clásico',    spriteUrl: '/cosmetics/ropa_inferior/ropa_inf1.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf1_thumb.png', zIndex: 20, tags: ['pantalon', 'negro', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9502, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Bermuda Mostaza',           spriteUrl: '/cosmetics/ropa_inferior/ropa_inf2.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf2_thumb.png', zIndex: 20, tags: ['bermuda', 'mostaza', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9503, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Short Gris Claro',          spriteUrl: '/cosmetics/ropa_inferior/ropa_inf3.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf3_thumb.png', zIndex: 20, tags: ['short', 'gris', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9504, categoryId: 3, categoryCode: 'ropa_inferior', categoryName: 'Ropa inferior',  name: 'Short Rosa',                spriteUrl: '/cosmetics/ropa_inferior/ropa_inf4.png', thumbnailUrl: '/cosmetics/ropa_inferior/ropa_inf4_thumb.png', zIndex: 20, tags: ['short', 'rosa', 'ropa_inferior'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 
-  // Sombreros, Gorras, Gorros y Coronas (Z-Index 70..75: Se renderizan estrictamente SOBRE el cabello Z=50)
-  { id: 8,  categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Gorra Urbana Negra',         spriteUrl: SPRITE_CAP_BLACK, thumbnailUrl: SPRITE_CAP_BLACK, zIndex: 70, tags: ['gorra', 'urbano', 'calle', 'negro', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 57, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Gorra Skate Visera Azul',    spriteUrl: SPRITE_CAP_BLUE_SKATE, thumbnailUrl: SPRITE_CAP_BLUE_SKATE, zIndex: 70, tags: ['gorra', 'skate', 'azul', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 13, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Gorro Beanie Invernal',      spriteUrl: SPRITE_HAIR_BEANIE_RED, thumbnailUrl: SPRITE_HAIR_BEANIE_RED, zIndex: 70, tags: ['gorro', 'beanie', 'invierno', 'rojo', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 56, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Corona Real Dorada',         spriteUrl: SPRITE_ACC_GOLD_CROWN, thumbnailUrl: SPRITE_ACC_GOLD_CROWN, zIndex: 72, tags: ['corona', 'oro', 'rey', 'reina', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 58, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Corona Real Plateada y Azul', spriteUrl: SPRITE_ACC_SILVER_BLUE_CROWN, thumbnailUrl: SPRITE_ACC_SILVER_BLUE_CROWN, zIndex: 72, tags: ['corona', 'plata', 'azul', 'reina', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 10, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Sombrero de Mago Grande',    spriteUrl: SPRITE_WIZARD_HAT, thumbnailUrl: SPRITE_WIZARD_HAT, zIndex: 75, tags: ['sombrero', 'mago', 'magia', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
-  { id: 51, categoryId: 6, categoryCode: 'accesorios',   categoryName: 'Accesorios',       name: 'Auriculares Gamer RGB',      spriteUrl: SPRITE_ACC_GAMER_HEADSET, thumbnailUrl: SPRITE_ACC_GAMER_HEADSET, zIndex: 75, tags: ['auriculares', 'gamer', 'headset', 'rgb', 'cabeza'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  // --- CALZADO / ZAPATOS (Z-INDEX: 15) ---
+  { id: 9401, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',        name: 'Zapatos Negros Urbanos',    spriteUrl: '/cosmetics/zapatos/zapatos_1.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_1_thumb.png', zIndex: 15, tags: ['zapatos', 'negro', 'calzado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
+  { id: 9402, categoryId: 2, categoryCode: 'calzado',       categoryName: 'Zapatos',        name: 'Zapatos Guinda Urbanos',    spriteUrl: '/cosmetics/zapatos/zapatos_2.png', thumbnailUrl: '/cosmetics/zapatos/zapatos_2_thumb.png', zIndex: 15, tags: ['zapatos', 'guinda', 'calzado'], status: 'ACTIVE', isDefault: false, supportsTint: false, obtainable: true, createdAt: '2026-11-01', updatedAt: '2026-11-01' },
 ];
 
-export const INITIAL_RULES: IncompatibilityRule[] = [
-  {
-    id: 1,
-    assetAId: 8,
-    assetAName: 'Gorra Urbana Negra',
-    assetACategoryId: 6,
-    assetACategoryName: 'Accesorios',
-    assetASpriteUrl: SPRITE_CAP_BLACK,
-    assetBId: 11,
-    assetBName: 'Cabello Afro Negro',
-    assetBCategoryId: 7,
-    assetBCategoryName: 'Cabello',
-    assetBSpriteUrl: SPRITE_AFRO_HAIR,
-    reason: 'Colisión visual: El cabello afro voluminoso atraviesa la visera y copa de la gorra.',
-    createdAt: '2026-11-01',
-  },
-  {
-    id: 2,
-    assetAId: 54,
-    assetAName: 'Alas de Dragón Púrpuras',
-    assetACategoryId: 6,
-    assetACategoryName: 'Accesorios',
-    assetASpriteUrl: SPRITE_ACC_DRAGON_WINGS,
-    assetBId: 9,
-    assetBName: 'Sudadera Hoodie Cyan',
-    assetBCategoryId: 5,
-    assetBCategoryName: 'Ropa superior',
-    assetBSpriteUrl: SPRITE_HOODIE_CYAN,
-    reason: 'Colisión visual: La capucha abultada se superpone con los tirantes de la espalda.',
-    createdAt: '2026-11-01',
-  },
-];
+export const INITIAL_RULES: IncompatibilityRule[] = [];
 
 export const USER_1_INVENTORY_IDS = [
-  1, 2, 3, 4, 8, 9, 10, 11,
-  12, 13, 14, 15,
-  20, 21, 22, 23, 24, 25, 26,
-  30, 31, 32, 33, 34, 35, 36, 37,
-  40, 41, 42, 43, 44, 45, 46,
-  50, 51, 52, 53, 54, 56, 57, 58,
-  110, 111, 112, 113, 114, 115, 117, 118,
+  1, 2, 3,
+  // Ojos (rostro)
+  9001, 9002, 9003, 9004, 9005, 9006,
+  // Bocas (rostro)
+  9101, 9102, 9103, 9104, 9105, 9106,
+  // Cabellos mango
+  9201, 9202, 9203, 9204,
+  // Ropa superior
+  9301, 9302, 9303, 9304,
+  // Zapatos
+  9401, 9402,
+  // Ropa inferior
+  9501, 9502, 9503, 9504,
 ];
 
 // Manejador reactivo de almacenamiento local
@@ -508,6 +463,14 @@ class MockDataStore {
     this.categories = [...INITIAL_CATEGORIES];
     this.assets = [...INITIAL_ASSETS];
     this.rules = [...INITIAL_RULES];
+    try {
+      const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('avatar_studio_user_outfits_v5') : null;
+      if (stored) {
+        this.outfits = JSON.parse(stored);
+      }
+    } catch {
+      this.outfits = [];
+    }
   }
 
   getCategories(): Category[] {
@@ -668,8 +631,9 @@ class MockDataStore {
   }
 
   saveOutfit(manifest: OutfitManifestDto): OutfitResponseDto {
+    const nextId = this.outfits.length > 0 ? Math.max(...this.outfits.map(o => o.id)) + 1 : 1;
     const outfit: OutfitResponseDto = {
-      id: this.outfits.length + 1,
+      id: nextId,
       userId: 1,
       name: manifest.name,
       skinColor: manifest.skinColor,
@@ -678,7 +642,33 @@ class MockDataStore {
       updatedAt: new Date().toISOString(),
     };
     this.outfits.unshift(outfit);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('avatar_studio_user_outfits_v5', JSON.stringify(this.outfits));
+      }
+    } catch {}
     return outfit;
+  }
+
+  getUserOutfits(): OutfitResponseDto[] {
+    try {
+      const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('avatar_studio_user_outfits_v5') : null;
+      if (stored) {
+        this.outfits = JSON.parse(stored);
+      }
+    } catch {}
+    return [...this.outfits];
+  }
+
+  deleteOutfit(id: number): boolean {
+    const initialLen = this.outfits.length;
+    this.outfits = this.outfits.filter(o => o.id !== id);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('avatar_studio_user_outfits_v5', JSON.stringify(this.outfits));
+      }
+    } catch {}
+    return this.outfits.length < initialLen;
   }
 }
 

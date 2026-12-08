@@ -1,0 +1,82 @@
+{
+  "hair_1": {
+    "id": "hair_1",
+    "archivo": "hair_1_fitted.png",
+    "nombre": "Cabello Hojas Frondosas",
+    "scale": 0.245,
+    "offsetX": 114,
+    "offsetY": 3,
+    "anchor": "stem_base (255, 58)",
+    "zIndex": 50,
+    "width": 269,
+    "height": 233,
+    "canvasWidth": 512,
+    "canvasHeight": 512,
+    "bbox_in_canvas": [
+      114,
+      3,
+      383,
+      236
+    ]
+  },
+  "hair_2": {
+    "id": "hair_2",
+    "archivo": "hair_2_fitted.png",
+    "nombre": "Cabello Flequillo Hojas",
+    "scale": 0.265,
+    "offsetX": 118,
+    "offsetY": 4,
+    "anchor": "stem_base (255, 58)",
+    "zIndex": 50,
+    "width": 269,
+    "height": 177,
+    "canvasWidth": 512,
+    "canvasHeight": 512,
+    "bbox_in_canvas": [
+      118,
+      4,
+      387,
+      181
+    ]
+  },
+  "hair_3": {
+    "id": "hair_3",
+    "archivo": "hair_3_fitted.png",
+    "nombre": "Cabello Coleta Lateral",
+    "scale": 0.28,
+    "offsetX": 151,
+    "offsetY": 4,
+    "anchor": "forehead_part / stem_base (255, 58)",
+    "zIndex": 50,
+    "width": 288,
+    "height": 275,
+    "canvasWidth": 512,
+    "canvasHeight": 512,
+    "bbox_in_canvas": [
+      151,
+      4,
+      439,
+      279
+    ]
+  },
+  "hair_4": {
+    "id": "hair_4",
+    "archivo": "hair_4_fitted.png",
+    "nombre": "Cabello Lazos Dobles",
+    "scale": 0.255,
+    "offsetX": 108,
+    "offsetY": 9,
+    "anchor": "stem_base (255, 58)",
+    "zIndex": 50,
+    "width": 292,
+    "height": 146,
+    "canvasWidth": 512,
+    "canvasHeight": 512,
+    "bbox_in_canvas": [
+      108,
+      9,
+      400,
+      155
+    ]
+  }
+}
