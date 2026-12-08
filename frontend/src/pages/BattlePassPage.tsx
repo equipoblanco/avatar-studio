@@ -1,6 +1,12 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { BattlePassPage as PageModel, BattlePassReward, RewardRarity } from '../types/battlePass';
-import { battlePassStore, STARTING_POINTS, getDaysRemaining } from '../services/battlePassMock';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  BattlePassPage as PageModel,
+  BattlePassProgress,
+  BattlePassReward,
+  BattlePassSeason,
+  RewardRarity,
+} from '../types/battlePass';
+import { battlePassApi, DataSource } from '../services/battlePassApi';
 
 /**
  * ==========================================================================================
@@ -9,7 +15,10 @@ import { battlePassStore, STARTING_POINTS, getDaysRemaining } from '../services/
  * - Páginas apiladas en VERTICAL (scroll hacia abajo), sin riel horizontal.
  * - El jugador ELIGE qué desbloquear gastando puntos en una cuadrícula de items.
  * - Para abrir la siguiente página hay que gastar X puntos en la anterior.
- * - Solo vía gratis (sin premium). Datos 100% mock.
+ * - Solo vía gratis (sin premium).
+ *
+ * Datos: backend `/api/v1/battle-pass` si responde; si no, fallback a mock
+ * (ver `services/battlePassApi.ts`). La UI no distingue entre ambos modos.
  */
 
 // ---------------------------------------------------------------------------------------------
@@ -134,49 +143,91 @@ const RewardCard: React.FC<{
 // PÁGINA DEL PASE DE BATALLA
 // ---------------------------------------------------------------------------------------------
 export const BattlePassPage: React.FC = () => {
-  // La temporada se lee del store compartido (la admin puede editarla)
-  const season = battlePassStore.getSeason();
-  const pages = season.pages;
-  const daysLeft = useMemo(() => getDaysRemaining(), []);
-
-  // Estado mock del jugador
-  const [points, setPoints] = useState(STARTING_POINTS);
-  const [owned, setOwned] = useState<Set<string>>(new Set());
+  const [season, setSeason] = useState<BattlePassSeason | null>(null);
+  const [progress, setProgress] = useState<BattlePassProgress | null>(null);
+  const [source, setSource] = useState<DataSource>('mock');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<boolean>(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
 
-  /** Puntos gastados en una página concreta. */
-  const spentOn = (page: PageModel): number =>
-    page.rewards.reduce((sum, r) => (owned.has(r.id) ? sum + r.cost : sum), 0);
+  // Carga inicial: temporada + progreso (backend o mock, según disponibilidad)
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { season: loaded, source: src } = await battlePassApi.getSeason();
+      if (cancelled) return;
+      setSeason(loaded);
+      setSource(src);
+      const p = await battlePassApi.getProgress(loaded.id);
+      if (!cancelled) setProgress(p);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  /** ¿La página está desbloqueada? (la primera siempre; el resto requiere gastar X en la anterior) */
+  if (!season || !progress) {
+    return (
+      <div className="h-full flex items-center justify-center bg-[#FAF9FD] text-[#252137]">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 border-2 border-[#252137] border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-bold text-stone-500">Cargando pase de batalla…</span>
+        </div>
+      </div>
+    );
+  }
+
+  const pages = season.pages;
+  const daysLeft = Math.max(
+    0,
+    Math.ceil((new Date(season.endDate).getTime() - Date.now()) / 86_400_000),
+  );
+
+  /** Puntos gastados en una página concreta (según el progreso del servidor). */
+  const spentOn = (page: PageModel): number =>
+    progress.spentByPage[String(page.pageNumber ?? page.id)] ?? 0;
+
+  /** ¿La página está abierta? El backend la calcula; en mock se deriva igual. */
   const isUnlocked = (idx: number): boolean => {
-    if (idx === 0) return true;
-    const prev = pages[idx - 1];
-    return isUnlocked(idx - 1) && spentOn(prev) >= prev.pointsToUnlockNext;
+    const page = pages[idx];
+    return progress.unlockedPageNumbers.includes(page.pageNumber ?? page.id);
   };
 
   /** Desbloquea una recompensa gastando puntos. */
-  const unlock = (reward: BattlePassReward) => {
-    if (owned.has(reward.id) || points < reward.cost) return;
-    setOwned((prev) => {
-      const next = new Set(prev);
-      next.add(reward.id);
-      return next;
-    });
-    setPoints((p) => p - reward.cost);
+  const unlock = async (reward: BattlePassReward) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await battlePassApi.unlock(season.id, reward.id);
+    if (res.error) setError(res.error);
+    else if (res.progress) setProgress(res.progress);
+    setBusy(false);
   };
 
   /** Reinicia la demo. */
-  const reset = () => {
-    setPoints(STARTING_POINTS);
-    setOwned(new Set());
+  const reset = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await battlePassApi.resetProgress(season.id);
+    if (res.error) setError(res.error);
+    else if (res.progress) setProgress(res.progress);
+    setBusy(false);
     scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   /** Añade puntos (demo). */
-  const gainPoints = (amount: number) => setPoints((p) => p + amount);
+  const gainPoints = async (amount: number) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await battlePassApi.addPoints(season.id, amount);
+    if (res.error) setError(res.error);
+    else if (res.progress) setProgress(res.progress);
+    setBusy(false);
+  };
 
   /** Scroll suave a una página. */
   const goToPage = (idx: number) => {
@@ -212,6 +263,22 @@ export const BattlePassPage: React.FC = () => {
               ⏳ {daysLeft} días restantes
             </span>
 
+            {/* Origen de los datos */}
+            <span
+              title={
+                source === 'api'
+                  ? 'Progreso leído y guardado en el backend'
+                  : 'Backend del pase no disponible: usando datos locales de demostración'
+              }
+              className={`text-[11px] font-bold px-3 py-1.5 rounded-lg border ${
+                source === 'api'
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                  : 'bg-stone-100 text-stone-500 border-stone-200'
+              }`}
+            >
+              {source === 'api' ? '● Backend en vivo' : '○ Modo demo (mock)'}
+            </span>
+
             {/* Gastado */}
             <span className="text-[11px] font-bold text-stone-500 bg-stone-100 border border-stone-200 px-3 py-1.5 rounded-lg tabular-nums">
               Gastado: {totalSpent} pts
@@ -222,13 +289,14 @@ export const BattlePassPage: React.FC = () => {
               <span className="w-4 h-4 rounded-full bg-[#FACC15] text-[#252137] flex items-center justify-center text-[9px] font-black">
                 P
               </span>
-              {points} PTS
+              {progress.points} PTS
             </span>
 
             {/* Ganar puntos (demo) */}
             <button
               onClick={() => gainPoints(50)}
-              className="text-[11px] font-black text-[#252137] bg-[#FACC15] border-2 border-[#252137] px-3 py-1.5 rounded-lg hover:brightness-95 active:scale-95 transition-all shadow-xs"
+              disabled={busy}
+              className="text-[11px] font-black text-[#252137] bg-[#FACC15] border-2 border-[#252137] px-3 py-1.5 rounded-lg hover:brightness-95 active:scale-95 transition-all shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
               title="Simula 50 puntos de demostración"
             >
               +50 PTS (demo)
@@ -237,12 +305,27 @@ export const BattlePassPage: React.FC = () => {
             {/* Reiniciar demo */}
             <button
               onClick={reset}
-              className="text-[11px] font-bold text-stone-500 bg-white border border-stone-300 px-3 py-1.5 rounded-lg hover:bg-stone-50 active:scale-95 transition-all"
+              disabled={busy}
+              className="text-[11px] font-bold text-stone-500 bg-white border border-stone-300 px-3 py-1.5 rounded-lg hover:bg-stone-50 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Reiniciar
             </button>
           </div>
         </div>
+
+        {/* Error de la última operación */}
+        {error && (
+          <div className="flex items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold px-3 py-2 rounded-lg">
+            <span>⚠ {error}</span>
+            <button
+              onClick={() => setError(null)}
+              className="text-red-400 hover:text-red-700 font-black"
+              title="Cerrar"
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
         {/* Fila 2: navegación entre páginas (scroll vertical) */}
         <div className="flex items-center gap-2 flex-wrap">
@@ -343,8 +426,8 @@ export const BattlePassPage: React.FC = () => {
                       <RewardCard
                         key={reward.id}
                         reward={reward}
-                        owned={owned.has(reward.id)}
-                        canAfford={points >= reward.cost}
+                        owned={progress.ownedRewardIds.includes(reward.id)}
+                        canAfford={progress.points >= reward.cost}
                         pageLocked={!unlocked}
                         onUnlock={() => unlock(reward)}
                       />
@@ -372,7 +455,9 @@ export const BattlePassPage: React.FC = () => {
           })}
 
           <p className="text-center text-[10px] text-stone-400 pb-4">
-            Datos de demostración (mock) — las recompensas se conectarán al catálogo real cuando el backend esté listo.
+            {source === 'api'
+              ? 'Conectado al backend — el progreso se guarda en el servidor.'
+              : 'Modo demostración (mock): el backend del pase aún no está desplegado. Se usará automáticamente en cuanto responda.'}
           </p>
         </div>
       </div>

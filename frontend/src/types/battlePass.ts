@@ -26,15 +26,20 @@ export interface BattlePassReward {
   name: string;
   /** Coste en puntos para desbloquearla. */
   cost: number;
-  /** Cantidad solo aplica para `currency`. */
-  quantity?: number;
+  /**
+   * Cantidad solo aplica para `currency`.
+   * El backend la envía explícitamente como `null` en los cosméticos.
+   */
+  quantity?: number | null;
   /** Categoría del cosmético (Cabello, Accesorio, ...). Solo informativo. */
-  kind?: string;
+  kind?: string | null;
 }
 
 /** Página del pase: cuadrícula de recompensas + requisito para abrir la siguiente. */
 export interface BattlePassPage {
   id: number;
+  /** Posición de la página en el pase (1-based). El backend lo envía aparte de `id`. */
+  pageNumber?: number;
   title: string;
   subtitle: string;
   /**
@@ -55,4 +60,21 @@ export interface BattlePassSeason {
   /** ISO date — se usa para calcular los días restantes. */
   endDate: string;
   pages: BattlePassPage[];
+}
+
+/**
+ * Progreso del jugador en una temporada.
+ * Contrato de `GET /api/v1/battle-pass/seasons/{code}/progress` (ver docs/API.md §7.3).
+ */
+export interface BattlePassProgress {
+  userId: number;
+  seasonId: string;
+  /** Saldo disponible. La primera llamada devuelve 100 sin crear registros. */
+  points: number;
+  /** Códigos de recompensas ya desbloqueadas (`p1-s0`, ...). */
+  ownedRewardIds: string[];
+  /** Páginas abiertas. **Se calcula** de `spentByPage`, no se almacena. */
+  unlockedPageNumbers: number[];
+  /** Puntos gastados por página, keyed por número de página (`"1"`, `"2"`, ...). */
+  spentByPage: Record<string, number>;
 }
