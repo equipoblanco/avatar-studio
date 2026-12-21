@@ -102,6 +102,10 @@ Los endpoints que devuelven `Page` aceptan `page` (0-based), `size` y `sort` (`s
 | DELETE | `/api/v1/battle-pass/seasons/{code}/progress` | Público | Reiniciar progreso (demo). |
 | POST | `/api/v1/battle-pass/rewards/{code}/unlock` | Público | Desbloquear recompensa. |
 | POST | `/api/v1/battle-pass/seasons/{code}/points` | Público | Añadir puntos (demo). |
+| GET | `/api/v1/battle-pass/seasons/{code}/boxes/config` | Público | Pool y nº de cajas por página (§7.8). |
+| GET | `/api/v1/battle-pass/seasons/{code}/boxes` | Público | Cajas ganadas/abiertas + histórico (§7.9). |
+| POST | `/api/v1/battle-pass/seasons/{code}/boxes/open` | Público | Abrir caja: sortea del pool (§7.10). |
+| POST | `/api/v1/battle-pass/seasons/{code}/boxes/gift` | Público | Regalar una repetida (§7.11). |
 | POST | `/api/v1/admin/assets` | Admin | Alta de activo (multipart). |
 | GET | `/api/v1/admin/assets` | Admin | Buscar activos paginado. |
 | GET | `/api/v1/admin/assets/{id}` | Admin | Detalle de activo. |
@@ -313,7 +317,7 @@ Devuelve la temporada vigente. Si ninguna está vigente por fechas, se devuelve 
       "subtitle": "Primeros recursos de la temporada",
       "pointsToUnlockNext": 60,
       "rewards": [
-        { "id": "p1-s0", "type": "cosmetic", "rarity": "common", "name": "Pantalón Táctico", "cost": 5, "quantity": null, "kind": "Ropa inferior" }
+        { "id": "p1-s0", "type": "cosmetic", "rarity": "common", "name": "Pantalón Táctico", "cost": 5, "quantity": null, "kind": "Ropa inferior", "imageUrl": "/uploads/ropa_inferior/pantalon_tactico.png" }
       ]
     }
   ]
@@ -321,6 +325,13 @@ Devuelve la temporada vigente. Si ninguna está vigente por fechas, se devuelve 
 ```
 
 `id` de recompensa (`p1-s0`) es el código público que se usa para desbloquearla.
+
+**Campo `imageUrl` (vista previa del objeto, opcional):**
+
+- URL o ruta relativa del PNG que se muestra en la cuadrícula del pase en lugar del icono genérico.
+- Puede ser `null` o ausente → la UI cae al icono de tipo (camisa / moneda).
+- El valor lo fija el administrador desde el panel del pase; si el backend aún no lo persiste, puede resolverse apuntando al `thumbnailUrl`/`spriteUrl` del catálogo (`GET /api/catalog/assets`).
+- Requiere columna nueva en `battle_pass_rewards` (p. ej. `image_url VARCHAR(255)`) — ver issue #5 (CRUD admin del pase).
 
 ### 7.2 `GET /api/v1/battle-pass/seasons/{code}`
 
@@ -362,7 +373,96 @@ Acción de demostración "ganar puntos":
 
 ### 7.6 `DELETE /api/v1/battle-pass/seasons/{code}/progress?userId=1`
 
-Reinicia la demo: borra recompensas obtenidas y saldo acumulado, y devuelve el progreso inicial (100 puntos).
+Reinicia la demo: borra recompensas obtenidas y saldo acumulado, y devuelve el progreso inicial (100 puntos). También debe limpiar el histórico de cajas del usuario en esa temporada.
+
+### 7.7 Mystery box navideña (cajas por página completada)
+
+**Reglas de negocio:**
+
+- Cada página **completada** otorga `boxesPerPage` cajitas (2 de momento, configurable).
+- **Página completada** = gastados los `pointsToUnlockNext` puntos (páginas 1..n-1); la **última página** (`pointsToUnlockNext = 0`) se considera completada cuando todas sus recompensas están poseídas.
+- Las cajas se **consumen al abrirlas**; el saldo total por temporada es `2 × nº de páginas` como máximo.
+- Al abrir se sortea un ítem del **pool ponderado**: el `weight` de cada ítem es directamente su % de aparición (la suma del pool de ejemplo = 100).
+- Si el ítem sorteado ya estaba poseído → **repetida**, disponible para **regalar** a otro usuario (`giftedTo`).
+
+**Esquema del pool (mock de ejemplo — el backend lo sustituirá por el real):**
+
+```json
+{ "id": "nav-gorro-noel", "name": "Gorro de Papá Noel", "kind": "Accesorio",
+  "rarity": "common", "weight": 22, "imageUrl": null }
+```
+
+### 7.8 `GET /api/v1/battle-pass/seasons/{code}/boxes/config`
+
+Configuración de las cajas (sin `userId`: es global de la temporada).
+
+```json
+{
+  "seasonId": "temporada-01",
+  "boxesPerPage": 2,
+  "pool": [ { "id": "nav-gorro-noel", "name": "Gorro de Papá Noel", "kind": "Accesorio",
+             "rarity": "common", "weight": 22, "imageUrl": null } ]
+}
+```
+
+**Administración del pool** (los endpoints admin se engloban en el CRUD admin del pase, issue #5):
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| PUT | `/api/v1/admin/battle-pass/boxes/config` | `{ "boxesPerPage": 2 }` (0..10). |
+| POST | `/api/v1/admin/battle-pass/boxes/pool` | Alta de prenda: `{ "name", "kind", "rarity", "weight", "imageUrl" }`. `weight` 1..100. |
+| PUT | `/api/v1/battle-pass/boxes/pool/{itemId}` | Edición parcial del mismo esquema. |
+| DELETE | `/api/v1/battle-pass/boxes/pool/{itemId}` | Baja. `409` si es la última prenda del pool. |
+
+Notas de negocio:
+
+- El **sorteo es proporcional**: `weight / suma(total weights)` — no hace falta que sumen 100,
+  pero si suman 100 el peso es directamente el % (así está pensado el pool de ejemplo).
+- El frontend admin muestra la suma y avisa si ≠ 100.
+- El admin local (mock) muta `mysteryBoxStore`; al conectar el backend se sustituye por estas rutas
+  con el patrón API-first + fallback ya usado en `battlePassApi.ts`.
+
+### 7.9 `GET /api/v1/battle-pass/seasons/{code}/boxes?userId=1`
+
+```json
+{
+  "seasonId": "temporada-01",
+  "boxesEarned": 4,
+  "boxesOpened": 1,
+  "history": [
+    { "id": "box-1", "itemId": "nav-bufanda", "itemName": "Bufanda Festiva",
+      "rarity": "common", "duplicate": false, "giftedTo": null,
+      "openedAt": "2026-12-16T18:22:10" }
+  ]
+}
+```
+
+- `boxesEarned` se **deriva** del progreso (2 × páginas completadas), no se almacena.
+- Restantes = `boxesEarned − boxesOpened`.
+- `history` ordenado del más reciente al más antiguo.
+
+### 7.10 `POST /api/v1/battle-pass/seasons/{code}/boxes/open?userId=1`
+
+Sin cuerpo. Consume 1 caja y sortea del pool. **409** si no quedan cajas.
+
+```json
+{
+  "state": { "seasonId": "temporada-01", "boxesEarned": 4, "boxesOpened": 2, "history": ["…"] },
+  "drawn": { "id": "box-2", "itemId": "nav-estrella", "itemName": "Estrella de Belén",
+             "rarity": "legendary", "duplicate": true, "giftedTo": null,
+             "openedAt": "2026-12-16T18:25:00" }
+}
+```
+
+### 7.11 `POST /api/v1/battle-pass/seasons/{code}/boxes/gift?userId=1`
+
+Regala una repetida del histórico. **409** si el ítem no existe, no es repetida o ya fue regalado.
+
+```json
+{ "historyId": "box-2", "toUserId": 3 }
+```
+
+Devuelve el `MysteryBoxState` actualizado.
 
 ---
 

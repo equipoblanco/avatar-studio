@@ -65,7 +65,15 @@ pagina *n+1* debe gastar `pointsToUnlockNext` en la pagina *n*. Temporada semill
 | GET | `/api/v1/battle-pass/seasons/{code}/progress?userId=1` | Saldo, obtenidas, paginas abiertas |
 | POST | `/api/v1/battle-pass/rewards/{code}/unlock?userId=1` | Sin cuerpo. `200`/`404`/`409`/`422` |
 | POST | `/api/v1/battle-pass/seasons/{code}/points?userId=1` | `{ "points": 50 }` (1..1000), demo |
-| DELETE | `/api/v1/battle-pass/seasons/{code}/progress?userId=1` | Reinicia a 100 pts, demo |
+| DELETE | `/api/v1/battle-pass/seasons/{code}/progress?userId=1` | Reinicia a 100 pts + limpia cajas, demo |
+| GET | `/api/v1/battle-pass/seasons/{code}/boxes/config` | Pool navideño + `boxesPerPage` (§3.x) |
+| GET | `/api/v1/battle-pass/seasons/{code}/boxes?userId=1` | `boxesEarned`/`boxesOpened`/`history` |
+| POST | `/api/v1/battle-pass/seasons/{code}/boxes/open?userId=1` | Sin cuerpo. Sortea del pool. `409` si no quedan |
+| POST | `/api/v1/battle-pass/seasons/{code}/boxes/gift?userId=1` | `{ "historyId", "toUserId" }`. `409` si no es repetida |
+| PUT | `/api/v1/admin/battle-pass/boxes/config` | `{ "boxesPerPage": 0..10 }`, admin |
+| POST | `/api/v1/admin/battle-pass/boxes/pool` | Alta de prenda del pool, admin |
+| PUT | `/api/v1/battle-pass/boxes/pool/{itemId}` | Edicion de prenda, admin |
+| DELETE | `/api/v1/battle-pass/boxes/pool/{itemId}` | Baja. `409` si es la ultima, admin |
 
 **Temporada (respuesta resumida):**
 
@@ -81,13 +89,17 @@ pagina *n+1* debe gastar `pointsToUnlockNext` en la pagina *n*. Temporada semill
       "pointsToUnlockNext": 60,
       "rewards": [
         { "id": "p1-s0", "type": "cosmetic", "rarity": "common",
-          "name": "Pantalón Táctico", "cost": 5, "quantity": null, "kind": "Ropa inferior" }
+          "name": "Pantalón Táctico", "cost": 5, "quantity": null, "kind": "Ropa inferior",
+          "imageUrl": "/uploads/ropa_inferior/pantalon_tactico.png" }
       ] }
   ]
 }
 ```
 
 `id` de recompensa (`p1-s0`) es el codigo publico que se pasa a `unlock`.
+
+`imageUrl` (opcional) es la vista previa PNG que muestra el pase; `null` = icono
+generico. Lo fija el admin; requiere columna `image_url` en la tabla de recompensas.
 
 **Progreso:**
 
@@ -115,6 +127,22 @@ Notas clave:
 2. `GET /seasons/temporada-01/progress?userId=1` → saldo y paginas
 3. `POST /rewards/p1-s0/unlock?userId=1` → descuenta
 4. Repetir hasta gastar 60 en la pagina 1 → se abre la 2
+
+**Mystery box navideña (cajas):**
+
+- 2 cajitas (`boxesPerPage`) por cada **pagina completada**; completada = gastados
+  los `pointsToUnlockNext` pts (la ultima pagina: todas sus recompensas poseidas).
+- `boxesEarned` **se deriva** del progreso (no se almacena); restantes = `earned - opened`.
+- Al abrir: sorteo **ponderado** — `weight` del item = su % de aparicion (pool de
+  ejemplo en `battlePassMock.ts`, suma 100; el backend lo sustituye por el real).
+- Item ya poseido → `duplicate: true` → se puede **regalar** (`boxes/gift`); una vez
+  regalado `giftedTo` deja de ser `null` y no se puede regalar otra vez.
+- El sorteo es **proporcional**: `weight / suma(total)`. No hace falta que sumen 100,
+  pero si suman 100 el peso es el % directo (pool de ejemplo: suma 100).
+- El admin del pase gestiona `boxesPerPage` y el pool (CRUD, ver rutas admin de arriba);
+  en mock lo muta `mysteryBoxStore` (`battlePassMock.ts`).
+- `DELETE .../progress` debe limpiar tambien el historico de cajas.
+- Contrato completo: `docs/API.md` §7.7–§7.11.
 
 ## 4. Estado del backend en local
 
