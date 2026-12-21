@@ -33,6 +33,12 @@ export interface BattlePassReward {
   quantity?: number | null;
   /** Categoría del cosmético (Cabello, Accesorio, ...). Solo informativo. */
   kind?: string | null;
+  /**
+   * Imagen de vista previa del objeto (PNG del catálogo o URL externa).
+   * Si es `null`/`undefined`, la UI muestra el icono genérico de tipo.
+   * La elige el admin desde el panel del pase de batalla.
+   */
+  imageUrl?: string | null;
 }
 
 /** Página del pase: cuadrícula de recompensas + requisito para abrir la siguiente. */
@@ -77,4 +83,71 @@ export interface BattlePassProgress {
   unlockedPageNumbers: number[];
   /** Puntos gastados por página, keyed por número de página (`"1"`, `"2"`, ...). */
   spentByPage: Record<string, number>;
+}
+
+/**
+ * ==========================================================================================
+ * MYSTERY BOX NAVIDEÑA (caja misteriosa por página completada)
+ * ==========================================================================================
+ * Reglas (fase front, contrato listo para REST):
+ * - Cada página COMPLETADA otorga `boxesPerPage` cajitas (2 de momento).
+ * - Las cajas se consumen al abrirlas y quedan en el histórico.
+ * - Al abrir se sortea un ítem del pool por peso (% de aparición).
+ * - Si el ítem ya se poseía → repetida, y las repetidas se pueden REGALAR
+ *   a otros usuarios.
+ */
+
+/** Ítem del pool de la mystery box. */
+export interface MysteryBoxItem {
+  id: string;
+  name: string;
+  /** Categoría del cosmético (Accesorio, Ropa superior, ...). */
+  kind: string;
+  rarity: RewardRarity;
+  /** Peso relativo en el pool (la suma de todos = 100 → el peso es ya el %). */
+  weight: number;
+  /** PNG de vista previa; si es null la UI muestra un icono genérico. */
+  imageUrl?: string | null;
+}
+
+/** Configuración de las cajas de una temporada. */
+export interface MysteryBoxConfig {
+  seasonId: string;
+  /** Cajas otorgadas por cada página completada. */
+  boxesPerPage: number;
+  /** Pool sorteaable (lo define el backend; mock trae uno navideño de ejemplo). */
+  pool: MysteryBoxItem[];
+}
+
+/** Entrada del histórico de aperturas. */
+export interface MysteryBoxHistoryEntry {
+  /** Código único de la apertura (`box-3`). */
+  id: string;
+  itemId: string;
+  itemName: string;
+  rarity: RewardRarity;
+  /** true → ya se poseía: es una repetida y está disponible para regalar. */
+  duplicate: boolean;
+  /** Usuario al que se regaló la repetida; null = aún disponible. */
+  giftedTo?: number | null;
+  /** ISO date */
+  openedAt: string;
+}
+
+/** Estado de las cajas del jugador en una temporada. */
+export interface MysteryBoxState {
+  seasonId: string;
+  /** Cajas ganadas (2 × páginas completadas). */
+  boxesEarned: number;
+  /** Cajas ya abiertas. Restantes = earned − opened. */
+  boxesOpened: number;
+  /** Histórico, más reciente primero. */
+  history: MysteryBoxHistoryEntry[];
+}
+
+/** Respuesta de `POST .../boxes/open`. */
+export interface MysteryBoxOpenResponse {
+  state: MysteryBoxState;
+  /** Ítem sorteado en esta apertura (con `duplicate`). */
+  drawn: MysteryBoxHistoryEntry;
 }

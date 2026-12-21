@@ -1,5 +1,5 @@
-import { BattlePassPage, BattlePassProgress, BattlePassSeason } from '../types/battlePass';
-import { battlePassStore, STARTING_POINTS } from './battlePassMock';
+import { BattlePassPage, BattlePassProgress, BattlePassSeason, MysteryBoxConfig, MysteryBoxHistoryEntry, MysteryBoxState } from '../types/battlePass';
+import { battlePassStore, mysteryBoxStore, STARTING_POINTS } from './battlePassMock';
 
 /**
  * ==========================================================================================
@@ -80,6 +80,45 @@ const buildMockProgress = (): BattlePassProgress => {
     spentByPage,
   };
 };
+
+// ---------------------------------------------------------------------------------------------
+// CAJAS (mystery box) EN MODO MOCK
+// ---------------------------------------------------------------------------------------------
+/**
+ * ¿Está completada una página? Regla única para front y back:
+ *  - Páginas 1..n-1 → se han gastado los `pointsToUnlockNext` puntos.
+ *  - Última página (`pointsToUnlockNext === 0`) → todas sus recompensas poseídas.
+ */
+const isPageCompleted = (page: BattlePassPage, progress: BattlePassProgress): boolean => {
+  const spent = progress.spentByPage[String(page.pageNumber ?? page.id)] ?? 0;
+  if (page.pointsToUnlockNext > 0) return spent >= page.pointsToUnlockNext;
+  return (
+    page.rewards.length > 0 &&
+    page.rewards.every((r) => progress.ownedRewardIds.includes(r.id))
+  );
+};
+
+/** Estado mock de cajas: ganadas = 2 × páginas completadas, abiertas = histórico. */
+const buildMockBoxState = (): MysteryBoxState => {
+  const season = battlePassStore.getSeason();
+  const progress = buildMockProgress();
+  const completed = season.pages.filter((p) => isPageCompleted(p, progress)).length;
+  const history = mysteryBoxStore.getHistory();
+  return {
+    seasonId: season.id,
+    boxesEarned: completed * mysteryBoxStore.getConfig().boxesPerPage,
+    boxesOpened: history.length,
+    history,
+  };
+};
+
+/** Resultado de operaciones sobre cajas. */
+export interface BoxOperationResult {
+  state?: MysteryBoxState;
+  /** Ítem sorteado (solo en `openBox`). */
+  drawn?: MysteryBoxHistoryEntry;
+  error?: string;
+}
 
 // ---------------------------------------------------------------------------------------------
 // DISPONIBILIDAD DEL BACKEND
@@ -240,11 +279,80 @@ export const battlePassApi = {
 
     mockPoints = STARTING_POINTS;
     mockOwned.clear();
+    mysteryBoxStore.resetBoxes();
     return { progress: buildMockProgress() };
   },
 
   /** Fuente de datos en uso — para el indicador de la UI. */
   async getSource(): Promise<DataSource> {
     return (await isBackendAvailable()) ? 'api' : 'mock';
+  },
+
+  // ---------------------------------------------------------------------------------------
+  // MYSTERY BOX (cajas navideñas) — contrato docs/API.md §7.6
+  // ---------------------------------------------------------------------------------------
+
+  /** Estado de las cajas del jugador: ganadas, abiertas e histórico. */
+  async getMysteryBoxState(seasonId: string): Promise<MysteryBoxState> {
+    if (await isBackendAvailable()) {
+      const state = await request<MysteryBoxState>(
+        `/seasons/${encodeURIComponent(seasonId)}/boxes?userId=${USER_ID}`,
+      );
+      if (state) return state;
+    }
+    return buildMockBoxState();
+  },
+
+  /** Configuración de las cajas: nº por página y pool con % de aparición. */
+  async getMysteryBoxConfig(seasonId: string): Promise<MysteryBoxConfig> {
+    if (await isBackendAvailable()) {
+      const cfg = await request<MysteryBoxConfig>(
+        `/seasons/${encodeURIComponent(seasonId)}/boxes/config`,
+      );
+      if (cfg) return cfg;
+    }
+    return mysteryBoxStore.getConfig();
+  },
+
+  /** Abre una caja: consume 1 del saldo y sortea un ítem del pool. */
+  async openMysteryBox(seasonId: string): Promise<BoxOperationResult> {
+    if (await isBackendAvailable()) {
+      const res = await requestStrict<MysteryBoxState & { drawn?: MysteryBoxHistoryEntry }>(
+        `/seasons/${encodeURIComponent(seasonId)}/boxes/open?userId=${USER_ID}`,
+        post(),
+      );
+      if (res.error) return { error: res.error };
+      if (res.data) return { state: res.data, drawn: res.data.drawn };
+    }
+
+    // -------- Fallback mock (mismas reglas que el backend) --------
+    const state = buildMockBoxState();
+    if (state.boxesOpened >= state.boxesEarned) {
+      return { error: 'No te quedan cajas por abrir. Completa más páginas del pase.' };
+    }
+    const drawn = mysteryBoxStore.openBox();
+    return { state: buildMockBoxState(), drawn };
+  },
+
+  /** Regala una repetida del histórico a otro usuario. */
+  async giftMysteryBoxItem(seasonId: string, historyId: string, toUserId: number): Promise<BoxOperationResult> {
+    if (!Number.isInteger(toUserId) || toUserId <= 0) {
+      return { error: 'Indica un usuario válido.' };
+    }
+
+    if (await isBackendAvailable()) {
+      const res = await requestStrict<MysteryBoxState>(
+        `/seasons/${encodeURIComponent(seasonId)}/boxes/gift?userId=${USER_ID}`,
+        post({ historyId, toUserId }),
+      );
+      if (res.error) return { error: res.error };
+      if (res.data) return { state: res.data };
+    }
+
+    // -------- Fallback mock --------
+    if (!mysteryBoxStore.giftBox(historyId, toUserId)) {
+      return { error: 'Esta repetida no está disponible para regalar.' };
+    }
+    return { state: buildMockBoxState() };
   },
 };
