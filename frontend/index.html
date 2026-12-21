@@ -8,14 +8,18 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tipografía gamesUDONE: Righteous (títulos) + Fredoka (texto) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
     <style>
+      /* Fondo de plataforma para evitar destello blanco antes de montar React
+         (mismo valor que --bg-grad-bot en src/styles/platform.css) */
       body {
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        background-color: #090414;
+        font-family: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
       }
     </style>
   </head>
-  <body class="bg-stone-100 text-stone-900 antialiased min-h-screen">
+  <body class="text-stone-900 antialiased min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

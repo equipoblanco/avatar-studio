@@ -1,0 +1,243 @@
+/* ==========================================================================
+   TOKENS Y CLASES TÁCTILES DE gamesUDONE
+   --------------------------------------------------------------------------
+   Portado desde PlatformStyles.css (plataforma base) para que los módulos de
+   avatar-studio compartan la identidad visual de gamesUDONE.
+
+   ATENCIÓN: aquí se incluye SOLO la sección de tokens (:root) y las clases
+   utilitarias (.tactile-*). Se omiten deliberadamente los resets globales de
+   PlatformStyles.css (html/body/#root con overflow:hidden, * { margin: 0 },
+   scrollbar...) porque el layout de este frontend ya tiene su propio esqueleto
+   y aplicarlos rompería la app.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Righteous&display=swap');
+
+:root {
+  --bg-grad-top: #2c1654;
+  --bg-grad-mid: #160a2c;
+  --bg-grad-bot: #090414;
+
+  --panel-elevated: rgba(48, 26, 86, 0.9);
+  --panel-base: rgba(24, 12, 46, 0.95);
+  --panel-inset-bg: rgba(12, 6, 24, 0.92);
+  --panel-card-bg: rgba(34, 18, 64, 0.92);
+  --panel-border-outer: #b565f7;
+  --bevel-corner-highlight: #f3d5ff;
+
+  --primary-top: #b565f7;
+  --primary-mid: #7b2cbf;
+  --primary-bot: #480ca8;
+  --primary-shadow: #240046;
+  --primary-border: #e0aaff;
+
+  --secondary-btn-top: rgba(68, 40, 115, 0.95);
+  --secondary-btn-bot: rgba(36, 20, 66, 0.98);
+  --secondary-btn-shadow: #120824;
+
+  --accent-gold: #ffd166;
+  --accent-gold-dark: #d97706;
+  --accent-crimson: #ff2a6d;
+  --accent-emerald: #05d5aa;
+
+  --text-main: #f8f5ff;
+  --text-soft: #d0bfe8;
+  --text-dim: #9d88c4;
+
+  --font-main: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Righteous', 'Fredoka', sans-serif;
+  --surface-glass-blur: blur(12px);
+  --border-thick: 3px;
+
+  --surface-panel-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.52),
+    0 3px 0 rgba(0, 0, 0, 0.5),
+    inset 0 2px 2px rgba(255, 255, 255, 0.28);
+
+  --bevel-btn-primary:
+    0 4px 0 var(--primary-shadow),
+    0 7px 14px rgba(0, 0, 0, 0.4),
+    inset 0 2px 2px rgba(255, 255, 255, 0.5);
+
+  --bevel-btn-secondary:
+    0 4px 0 var(--secondary-btn-shadow),
+    0 6px 12px rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
+
+  --bevel-inset:
+    inset 0 3px 7px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth-push: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Derivados (transparencias): Tailwind no puede aplicar opacidad a var(),
+     así que los canales translúcidos se declaran aquí. */
+  --panel-border-soft: rgba(181, 101, 247, 0.45);
+  --panel-border-faint: rgba(181, 101, 247, 0.28);
+  --overlay-scrim: rgba(12, 6, 24, 0.94);
+  --accent-emerald-soft: rgba(5, 213, 170, 0.14);
+  --accent-crimson-soft: rgba(255, 42, 109, 0.12);
+  --primary-soft: rgba(181, 101, 247, 0.16);
+  --accent-gold-soft: rgba(255, 209, 102, 0.16);
+}
+
+/* Tipografía de la plataforma: títulos en Righteous, resto en Fredoka. */
+.platform-skin h1,
+.platform-skin h2,
+.platform-skin h3,
+.platform-skin h4 {
+  font-family: var(--font-display);
+}
+
+.platform-skin {
+  font-family: var(--font-main);
+  letter-spacing: 0.4px;
+  color: var(--text-main);
+}
+
+.platform-skin button,
+.platform-skin input,
+.platform-skin select,
+.platform-skin textarea {
+  font-family: var(--font-main);
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   4. PANELES Y BOTONES TACTILES (idéntico a PlatformStyles.css)
+   ========================================================================== */
+.tactile-panel {
+  position: relative;
+  background: linear-gradient(165deg, var(--panel-elevated) 0%, var(--panel-base) 100%);
+  backdrop-filter: var(--surface-glass-blur);
+  -webkit-backdrop-filter: var(--surface-glass-blur);
+  border: var(--border-thick) solid var(--panel-border-outer);
+  box-shadow: var(--surface-panel-shadow);
+  border-radius: 20px 3px 20px 3px;
+  color: var(--text-main);
+}
+
+.tactile-btn-purple {
+  background: linear-gradient(180deg, var(--primary-top) 0%, var(--primary-mid) 48%, var(--primary-bot) 100%);
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
+  border: var(--border-thick) solid var(--primary-border);
+  border-radius: 14px 3px 14px 3px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--bevel-btn-primary);
+  transition: transform 0.25s var(--ease-squish), filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tactile-btn-purple:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px) scale(1.04, 0.97);
+}
+
+.tactile-btn-purple:active {
+  transform: translateY(2px) scale(0.96, 1.04);
+}
+
+.tactile-btn-dark {
+  background: linear-gradient(180deg, var(--secondary-btn-top) 0%, var(--secondary-btn-bot) 100%);
+  color: var(--text-main);
+  border: var(--border-thick) solid var(--panel-border-outer);
+  border-radius: 14px 3px 14px 3px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--bevel-btn-secondary);
+  transition: transform 0.25s var(--ease-squish), filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tactile-btn-dark:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px) scale(1.04, 0.97);
+}
+
+.tactile-btn-dark.active-state {
+  background: linear-gradient(180deg, var(--primary-top) 0%, var(--primary-bot) 100%);
+  border-color: #ffffff;
+  box-shadow: var(--bevel-btn-primary);
+  color: #ffffff;
+}
+
+.icon-close-x-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px 2px 10px 2px;
+  background: linear-gradient(180deg, var(--accent-crimson), #990f3d);
+  color: #ffffff;
+  border: 2px solid #ff9ebb;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #590520;
+  transition: transform 0.22s var(--ease-squish), filter 0.2s ease;
+  flex-shrink: 0;
+}
+
+.icon-close-x-btn:hover {
+  filter: brightness(1.15);
+  transform: scale(1.08);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   MYSTERY BOX NAVIDEÑA (prefijo .bp- para no colisionar con el resto)
+   ---------------------------------------------------------------------------------------------- */
+
+/* Balanceo suave de la caja cuando hay cajas disponibles */
+@keyframes bp-box-idle {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-6px); }
+}
+
+.bp-box-idle {
+  animation: bp-box-idle 2.4s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+/* Sacudida intensa mientras la caja se abre */
+@keyframes bp-box-shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(-14deg) scale(1.05); }
+  30% { transform: rotate(12deg) scale(1.08); }
+  45% { transform: rotate(-10deg) scale(1.05); }
+  60% { transform: rotate(8deg) scale(1.1); }
+  75% { transform: rotate(-5deg) scale(1.06); }
+}
+
+.bp-box-shake {
+  animation: bp-box-shake 0.55s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+/* Revelado del premio (pop con rebote) */
+@keyframes bp-reveal {
+  0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+  80% { transform: scale(0.95) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.bp-reveal {
+  animation: bp-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-box-idle,
+  .bp-box-shake,
+  .bp-reveal {
+    animation: none;
+  }
+}

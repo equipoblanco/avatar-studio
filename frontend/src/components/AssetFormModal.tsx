@@ -146,10 +146,10 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
   const selectedCategory = categories.find((c) => c.id === categoryId);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col md:flex-row">
+    <div className="platform-skin fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay-scrim)] backdrop-blur-[2px] p-4">
+      <div className="tactile-panel max-w-4xl w-full overflow-hidden flex flex-col md:flex-row">
         {/* Columna Izquierda: Previsualizador Toonix en Vivo */}
-        <div className="md:w-5/12 bg-stone-100 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-stone-200">
+        <div className="md:w-5/12 bg-[var(--panel-inset-bg)] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[var(--panel-border-soft)]">
           <ToonixPreviewer
             spritePreviewUrl={previewUrl}
             zIndex={zIndex}
@@ -157,7 +157,7 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
             width={280}
             height={280}
           />
-          <p className="text-xs text-stone-500 text-center mt-3">
+          <p className="text-xs text-[var(--text-soft)] text-center mt-3">
             Comprobación visual de encaje anatómico del avatar.
           </p>
         </div>
@@ -166,38 +166,38 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
         <div className="md:w-7/12 p-6 flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-stone-900">
+              <h3 className="text-xl text-[var(--text-main)]">
                 {initialAsset ? 'Editar Activo Cosmético' : 'Registrar Nuevo Activo 2D'}
               </h3>
-              <button onClick={onClose} className="text-stone-400 hover:text-stone-700 text-lg">✕</button>
+              <button onClick={onClose} className="icon-close-x-btn">✕</button>
             </div>
 
             {validationError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+              <div className="mb-4 p-3 bg-[var(--accent-crimson-soft)] border-[3px] border-[var(--accent-crimson)] text-[var(--accent-crimson)] text-xs rounded-[10px_2px_10px_2px]">
                 ⚠️ {validationError}
               </div>
             )}
 
             <form id="asset-form" onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase mb-1">Nombre</label>
+                <label className="block text-xs font-semibold text-[var(--text-soft)] uppercase mb-1">Nombre</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ej: Gorra Curva Roja"
-                  className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none"
+                  className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 uppercase mb-1">Categoría (7 Ranuras)</label>
+                  <label className="block text-xs font-semibold text-[var(--text-soft)] uppercase mb-1">Categoría (7 Ranuras)</label>
                   <select
                     value={categoryId}
                     onChange={handleCategoryChange}
-                    className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -208,7 +208,7 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 uppercase mb-1">Z-Index (Profundidad)</label>
+                  <label className="block text-xs font-semibold text-[var(--text-soft)] uppercase mb-1">Z-Index (Profundidad)</label>
                   <input
                     type="number"
                     required
@@ -216,36 +216,36 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
                     max={100}
                     value={zIndex}
                     onChange={(e) => setZIndex(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase mb-1">Etiquetas (Separadas por comas)</label>
+                <label className="block text-xs font-semibold text-[var(--text-soft)] uppercase mb-1">Etiquetas (Separadas por comas)</label>
                 <input
                   type="text"
                   value={tagsString}
                   onChange={(e) => setTagsString(e.target.value)}
                   placeholder="sombrero, rojo, urbano"
-                  className="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-amber-500 outline-none"
+                  className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-sm text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
                 />
               </div>
 
               <div className="flex gap-4 items-center">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-stone-800">
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[var(--text-main)]">
                   <input
                     type="checkbox"
                     checked={supportsTint}
                     onChange={(e) => setSupportsTint(e.target.checked)}
-                    className="rounded text-amber-600 focus:ring-amber-500"
+                    className="rounded accent-[var(--primary-mid)]"
                   />
                   Soporta Tinte Dinámico RGB
                 </label>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase mb-1">
+                <label className="block text-xs font-semibold text-[var(--text-soft)] uppercase mb-1">
                   Sprite 2D ({initialAsset ? 'Opcional si no se reemplaza' : 'Requerido: 512x512 PNG/WebP'})
                 </label>
                 <input
@@ -254,17 +254,17 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
                   onChange={(e) => {
                     if (e.target.files?.[0]) handleFileChange(e.target.files[0]);
                   }}
-                  className="block w-full text-xs text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100"
+                  className="block w-full text-xs text-[var(--text-soft)] file:mr-4 file:py-2 file:px-4 file:rounded-[10px_2px_10px_2px] file:border-0 file:text-xs file:font-bold file:bg-[var(--panel-card-bg)] file:text-[var(--primary-border)] hover:file:bg-[var(--primary-soft)]"
                 />
               </div>
             </form>
           </div>
 
-          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-stone-200">
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-[var(--panel-border-soft)]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-lg"
+              className="tactile-btn-dark px-4 py-2 text-xs"
             >
               Cancelar
             </button>
@@ -272,7 +272,7 @@ export const AssetFormModal: React.FC<AssetFormModalProps> = ({
               type="submit"
               form="asset-form"
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-semibold text-white bg-amber-500 hover:bg-amber-600 disabled:opacity-50 rounded-lg shadow-sm"
+              className="tactile-btn-purple px-5 py-2 text-xs disabled:opacity-60"
             >
               {isSubmitting ? 'Guardando...' : initialAsset ? 'Guardar Cambios' : 'Registrar Activo'}
             </button>

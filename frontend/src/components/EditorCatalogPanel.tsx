@@ -125,13 +125,13 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
           placeholder={`Buscar en ${activeCategory?.name.toLowerCase() || 'piezas'}... /`}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl pl-9 pr-8 py-2.5 text-xs text-stone-700 placeholder-stone-400 outline-none focus:border-[#7446E8]"
+          className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] pl-9 pr-8 py-2.5 text-xs text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
         />
-        <span className="absolute left-3 top-3 text-stone-400 text-xs">🔍</span>
+        <span className="absolute left-3 top-3 text-[var(--text-dim)] text-xs">🔍</span>
         {searchQuery && (
           <button
             onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-2.5 text-stone-400 hover:text-stone-700 text-xs"
+            className="absolute right-3 top-2.5 text-[var(--text-dim)] hover:text-[var(--text-main)] text-xs"
           >
             ✕
           </button>
@@ -139,14 +139,14 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
       </div>
 
       {error && (
-        <div className="p-3 bg-rose-50 border border-rose-300 text-rose-800 text-xs rounded-2xl">
+        <div className="p-3 bg-[var(--accent-crimson-soft)] border-[3px] border-[var(--accent-crimson)] text-[var(--accent-crimson)] text-xs rounded-[14px_3px_14px_3px]">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="flex flex-col items-center justify-center h-48 text-stone-500 text-xs space-y-2">
-          <div className="w-7 h-7 border-3 border-[#7446E8] border-t-transparent rounded-full animate-spin" />
+        <div className="flex flex-col items-center justify-center h-48 text-[var(--text-soft)] text-xs space-y-2">
+          <div className="w-7 h-7 border-[3px] border-[var(--primary-top)] border-t-transparent rounded-full animate-spin" />
           <span className="font-bold">Cargando piezas...</span>
         </div>
       ) : (
@@ -159,18 +159,18 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
               type="button"
               onClick={() => onUnequipAsset && onUnequipAsset(currentCategoryCode)}
               title="Ninguno / Desequipar"
-              className={`p-3 rounded-2xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${equippedInCurrentSlot === null || equippedInCurrentSlot === undefined
-                  ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                  : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+              className={`p-3 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${equippedInCurrentSlot === null || equippedInCurrentSlot === undefined
+                  ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                  : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                 }`}
             >
               {(equippedInCurrentSlot === null || equippedInCurrentSlot === undefined) && (
-                <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
+                <div className="w-5 h-5 rounded-full bg-[var(--primary-mid)] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-[var(--bevel-btn-secondary)]">
                   ✓
                 </div>
               )}
 
-              <div className="w-full h-full flex items-center justify-center text-stone-400">
+              <div className="w-full h-full flex items-center justify-center text-[var(--text-dim)]">
                 <svg viewBox="0 0 24 24" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                   <circle cx="12" cy="12" r="9" />
                   <line x1="6" y1="6" x2="18" y2="18" />
@@ -190,23 +190,23 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
                 type="button"
                 onClick={() => handleSelectAsset(asset)}
                 title={conflict ? `Incompatible con ${conflict.equippedAsset.name}` : asset.name}
-                className={`p-3 rounded-2xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${isEquipped
-                    ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
+                className={`p-3 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${isEquipped
+                    ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
                     : conflict
-                      ? 'bg-rose-50/60 border border-rose-300 hover:border-rose-400'
-                      : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                      ? 'bg-[var(--accent-crimson-soft)] border border-[var(--accent-crimson)] hover:brightness-125'
+                      : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                   }`}
               >
                 {/* Badge de selección check morado */}
                 {isEquipped && (
-                  <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-xs">
+                  <div className="w-5 h-5 rounded-full bg-[var(--primary-mid)] text-white text-[10px] font-black flex items-center justify-center absolute top-2 right-2 shadow-[var(--bevel-btn-secondary)]">
                     ✓
                   </div>
                 )}
 
                 {/* Badge de conflicto */}
                 {conflict && (
-                  <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-xs">
+                  <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[var(--accent-crimson)] text-white text-[9px] font-black flex items-center justify-center shadow-[var(--bevel-btn-secondary)]">
                     !
                   </span>
                 )}
@@ -226,12 +226,12 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
 
           {/* 3. Mensaje de "No se encontraron piezas" si la lista está vacía */}
           {assets.length === 0 && (
-            <div className="col-span-full flex flex-col items-center justify-center h-40 text-center p-6 bg-[#FAF9F5] rounded-2xl border border-dashed border-[#DEDCE7] mt-2">
+            <div className="col-span-full flex flex-col items-center justify-center h-40 text-center p-6 bg-[var(--panel-inset-bg)] rounded-[20px_3px_20px_3px] border-[3px] border-dashed border-[var(--panel-border-soft)] mt-2">
               <span className="text-3xl mb-2">🔍</span>
-              <h4 className="font-bold text-stone-800 text-xs mb-1">
+              <h4 className="font-bold text-[var(--text-main)] text-xs mb-1">
                 No se encontraron piezas
               </h4>
-              <p className="text-[11px] text-stone-500 max-w-xs">
+              <p className="text-[11px] text-[var(--text-soft)] max-w-xs">
                 {searchQuery
                   ? `Sin resultados para "${searchQuery}".`
                   : 'No hay piezas disponibles en esta categoría.'}
@@ -239,7 +239,7 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="mt-3 px-3 py-1 bg-stone-700 hover:bg-stone-800 text-white text-[11px] font-bold rounded-xl"
+                  className="tactile-btn-dark mt-3 px-3 py-1 text-[11px] font-bold"
                 >
                   Ver todas
                 </button>
@@ -251,22 +251,22 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
 
       {/* Modal de Conflicto de Incompatibilidad */}
       {activeConflict && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border-2 border-[#252137] animate-fadeIn text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-2xl font-black mx-auto shadow-md">
+        <div className="fixed inset-0 z-50 bg-[var(--overlay-scrim)] backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[var(--panel-base)] rounded-[20px_3px_20px_3px] shadow-[var(--surface-panel-shadow)] max-w-sm w-full p-6 border-[3px] border-[var(--panel-border-outer)] animate-fadeIn text-center space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[var(--accent-crimson)] text-white flex items-center justify-center text-2xl font-black mx-auto shadow-[var(--bevel-btn-secondary)]">
               !
             </div>
 
             <div>
-              <h4 className="text-sm font-black text-[#252137]">
+              <h4 className="text-sm font-black text-[var(--text-main)]">
                 Incompatibilidad de Piezas
               </h4>
-              <p className="text-xs text-stone-600 mt-2 leading-relaxed">
+              <p className="text-xs text-[var(--text-soft)] mt-2 leading-relaxed">
                 Esta pieza no se puede combinar con{' '}
-                <strong className="text-[#252137]">"{activeConflict.equippedAsset.name}"</strong>{' '}
+                <strong className="text-[var(--text-main)]">"{activeConflict.equippedAsset.name}"</strong>{' '}
                 actualmente equipada en tu avatar.
               </p>
-              <p className="text-[11px] text-stone-500 italic mt-1">
+              <p className="text-[11px] text-[var(--text-soft)] italic mt-1">
                 {activeConflict.rule.reason || 'Colisión visual entre piezas'}
               </p>
             </div>
@@ -275,14 +275,14 @@ export const EditorCatalogPanel: React.FC<EditorCatalogPanelProps> = ({
               <button
                 type="button"
                 onClick={handleResolveConflictAndEquip}
-                className="w-full py-2.5 rounded-xl bg-[#7446E8] hover:bg-[#6335D7] text-white font-extrabold text-xs shadow-md transition-all active:scale-95"
+                className="w-full tactile-btn-purple py-2.5 text-xs font-extrabold transition-all"
               >
                 Reemplazar y equipar nueva pieza
               </button>
               <button
                 type="button"
                 onClick={() => setActiveConflict(null)}
-                className="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-extrabold text-xs transition-all active:scale-95"
+                className="w-full tactile-btn-dark py-2.5 text-xs font-extrabold transition-all"
               >
                 Cancelar
               </button>
