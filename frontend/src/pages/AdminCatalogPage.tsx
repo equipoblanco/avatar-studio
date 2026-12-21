@@ -3,13 +3,15 @@ import { Asset, AssetFormData, Category } from '../types/catalog';
 import { IncompatibilityRule, IncompatibilityRuleFormData } from '../types/incompatibility';
 import { adminCatalogApi } from '../services/adminCatalogApi';
 import { adminIncompatibilityApi } from '../services/adminIncompatibilityApi';
+import { AdminBattlePassManager } from '../components/AdminBattlePassManager';
 
 interface AdminCatalogPageProps {
   onNavigateToEditor?: () => void;
+  onNavigateToBattlePass?: () => void;
 }
 
-export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateToEditor }) => {
-  const [activeTab, setActiveTab] = useState<'catalog' | 'rules'>('catalog');
+export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateToEditor, onNavigateToBattlePass }) => {
+  const [activeTab, setActiveTab] = useState<'catalog' | 'rules' | 'battlepass'>('catalog');
   const [categories, setCategories] = useState<Category[]>([]);
   const [assets, setAssets] = useState<Asset[]>([]);
   const [rules, setRules] = useState<IncompatibilityRule[]>([]);
@@ -254,20 +256,20 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
   const categoriesCount = categories.length;
 
   return (
-    <div className="h-full flex overflow-hidden bg-[#FAF9FD] text-[#252137]">
+    <div className="platform-skin h-full flex overflow-hidden bg-[var(--bg-grad-bot)] text-[var(--text-main)]">
       {/* BARRA LATERAL IZQUIERDA */}
-      <aside className="w-64 bg-white border-r border-[#E5E3ED] flex flex-col justify-between p-4 shrink-0">
+      <aside className="w-64 bg-[var(--panel-base)] border-r-[3px] border-[var(--panel-border-soft)] flex flex-col justify-between p-4 shrink-0">
         <div className="space-y-6">
           <div>
-            <span className="text-[10px] font-black tracking-widest text-stone-600 uppercase px-3 block mb-3">
+            <span className="text-[10px] font-black tracking-widest text-[var(--text-dim)] uppercase px-3 block mb-3">
               ESPACIO DE GESTIÓN
             </span>
             <nav className="space-y-1">
               <button
                 onClick={() => setActiveTab('catalog')}
-                className={`w-full text-left p-3 rounded-2xl text-xs font-bold transition-all flex items-center gap-2.5 ${activeTab === 'catalog'
-                  ? 'bg-[#EEE7FF] text-[#7446E8] shadow-2xs'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+                className={`w-full text-left p-3 rounded-[14px_3px_14px_3px] text-xs font-bold transition-all flex items-center gap-2.5 ${activeTab === 'catalog'
+                  ? 'bg-[var(--primary-mid)] text-white shadow-[var(--bevel-btn-primary)]'
+                  : 'text-[var(--text-soft)] hover:text-[var(--text-main)] hover:bg-[var(--primary-soft)]'
                   }`}
               >
                 <span>📦</span>
@@ -276,19 +278,30 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
 
               <button
                 onClick={() => setActiveTab('rules')}
-                className={`w-full text-left p-3 rounded-2xl text-xs font-bold transition-all flex items-center gap-2.5 ${activeTab === 'rules'
-                  ? 'bg-[#EEE7FF] text-[#7446E8] shadow-2xs'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+                className={`w-full text-left p-3 rounded-[14px_3px_14px_3px] text-xs font-bold transition-all flex items-center gap-2.5 ${activeTab === 'rules'
+                  ? 'bg-[var(--primary-mid)] text-white shadow-[var(--bevel-btn-primary)]'
+                  : 'text-[var(--text-soft)] hover:text-[var(--text-main)] hover:bg-[var(--primary-soft)]'
                   }`}
               >
                 <span>⚙️</span>
                 <span>Categorías y reglas</span>
               </button>
 
+              <button
+                onClick={() => setActiveTab('battlepass')}
+                className={`w-full text-left p-3 rounded-[14px_3px_14px_3px] text-xs font-bold transition-all flex items-center gap-2.5 ${activeTab === 'battlepass'
+                  ? 'bg-[var(--primary-mid)] text-white shadow-[var(--bevel-btn-primary)]'
+                  : 'text-[var(--text-soft)] hover:text-[var(--text-main)] hover:bg-[var(--primary-soft)]'
+                  }`}
+              >
+                <span>🏆</span>
+                <span>Pase de batalla</span>
+              </button>
+
               {onNavigateToEditor && (
                 <button
                   onClick={onNavigateToEditor}
-                  className="w-full text-left p-3 rounded-2xl text-xs font-bold text-stone-600 hover:text-[#7446E8] hover:bg-stone-50 transition-all flex items-center gap-2.5 mt-2"
+                  className="w-full text-left p-3 rounded-[14px_3px_14px_3px] text-xs font-bold text-[var(--text-soft)] hover:text-[var(--primary-border)] hover:bg-[var(--primary-soft)] transition-all flex items-center gap-2.5 mt-2"
                 >
                   <span>↗</span>
                   <span>Ir al editor de avatar</span>
@@ -299,12 +312,12 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
         </div>
 
         {/* Tarjeta de sugerencia */}
-        <div className="bg-[#FEF9E7] border border-[#FDE68A] rounded-2xl p-4 text-xs text-[#8C6D1F] space-y-1.5 shadow-2xs">
+        <div className="bg-[var(--accent-gold-soft)] border-[3px] border-[var(--accent-gold)] rounded-[20px_3px_20px_3px] p-4 text-xs text-[var(--accent-gold)] space-y-1.5">
           <div className="flex items-center gap-1.5 font-black">
             <span>💡</span>
             <span>Todo en su sitio.</span>
           </div>
-          <p className="text-[11px] leading-relaxed text-[#975A16]">
+          <p className="text-[11px] leading-relaxed text-[var(--accent-gold)]">
             Cada pieza tiene una capa. El Z-index define qué va delante.
           </p>
         </div>
@@ -312,27 +325,27 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
 
       {/* CONTENIDO PRINCIPAL */}
       <main className="flex-1 flex overflow-hidden relative">
-        <div className="flex-1 overflow-y-auto p-8 space-y-6 scrollbar-thin scrollbar-thumb-stone-200">
+        <div className="flex-1 overflow-y-auto p-8 space-y-6 scrollbar-thin scrollbar-thumb-[var(--panel-border-soft)]">
 
           {/* VISTA 1: CATÁLOGO DE PIEZAS */}
           {activeTab === 'catalog' && (
             <div className="space-y-6 max-w-6xl">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
-                  <span className="text-[10px] font-bold tracking-wider text-stone-600 uppercase block mb-1">
+                  <span className="text-[10px] font-bold tracking-wider text-[var(--text-dim)] uppercase block mb-1">
                     ADMINISTRACIÓN / CATÁLOGO MAESTRO
                   </span>
-                  <h1 className="text-3xl font-black text-[#252137] tracking-tight">
+                  <h1 className="text-3xl text-[var(--text-main)] tracking-tight">
                     Las piezas de la personalidad.
                   </h1>
-                  <p className="text-xs text-stone-500 font-medium mt-1">
+                  <p className="text-xs text-[var(--text-soft)] font-medium mt-1">
                     Gestiona sprites, capas y disponibilidad desde un mismo lugar.
                   </p>
                 </div>
 
                 <button
                   onClick={openCreateDrawer}
-                  className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-5 py-2.5 text-xs shadow-md shadow-[#7446E8]/30 flex items-center gap-2 transition-all active:scale-95"
+                  className="tactile-btn-purple px-5 py-2.5 text-xs flex items-center gap-2"
                 >
                   <span>+</span>
                   <span>Nuevo activo</span>
@@ -341,24 +354,24 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
 
               {/* Tarjetas KPI */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#EBF8FF] border border-[#BEE3F8] rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
-                  <div className="text-2xl font-black text-[#2B6CB0]">{assets.length}</div>
-                  <div className="text-xs font-bold text-[#2B6CB0]">piezas en el catálogo</div>
+                <div className="bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[14px_3px_14px_3px] p-4 flex items-center gap-3.5">
+                  <div className="text-2xl font-black text-[var(--primary-border)]">{assets.length}</div>
+                  <div className="text-xs font-bold text-[var(--primary-border)]">piezas en el catálogo</div>
                 </div>
 
-                <div className="bg-[#FAF5FF] border border-[#E9D8FD] rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
-                  <div className="text-2xl font-black text-[#6B46C1]">{activeAssetsCount}</div>
-                  <div className="text-xs font-bold text-[#6B46C1]">activas en el editor</div>
+                <div className="bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[14px_3px_14px_3px] p-4 flex items-center gap-3.5">
+                  <div className="text-2xl font-black text-[var(--accent-emerald)]">{activeAssetsCount}</div>
+                  <div className="text-xs font-bold text-[var(--accent-emerald)]">activas en el editor</div>
                 </div>
 
-                <div className="bg-[#FEFCBF] border border-[#FAF089] rounded-2xl p-4 flex items-center gap-3.5 shadow-2xs">
-                  <div className="text-2xl font-black text-[#975A16]">{categoriesCount}</div>
-                  <div className="text-xs font-bold text-[#975A16]">categorías de cosméticos</div>
+                <div className="bg-[var(--panel-card-bg)] border-[3px] border-[var(--accent-gold)] rounded-[14px_3px_14px_3px] p-4 flex items-center gap-3.5">
+                  <div className="text-2xl font-black text-[var(--accent-gold)]">{categoriesCount}</div>
+                  <div className="text-xs font-bold text-[var(--accent-gold)]">categorías de cosméticos</div>
                 </div>
               </div>
 
               {/* Barra de Filtros */}
-              <div className="bg-white border border-[#E5E3ED] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+              <div className="bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] p-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 flex-1">
                   <div className="relative w-72">
                     <input
@@ -366,15 +379,15 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                       placeholder="Buscar por nombre, ID o etiqueta... /"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl pl-8 pr-4 py-2 text-xs text-stone-700 placeholder-stone-400 outline-none focus:border-[#7446E8]"
+                      className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] pl-8 pr-4 py-2 text-xs text-[var(--text-main)] placeholder:text-[var(--text-dim)] outline-none focus:border-[var(--primary-border)]"
                     />
-                    <span className="absolute left-2.5 top-2.5 text-stone-400 text-xs">🔍</span>
+                    <span className="absolute left-2.5 top-2.5 text-[var(--text-dim)] text-xs">🔍</span>
                   </div>
 
                   <select
                     value={selectedCategoryId || ''}
                     onChange={(e) => setSelectedCategoryId(e.target.value ? Number(e.target.value) : null)}
-                    className="bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 outline-none focus:border-[#7446E8]"
+                    className="bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs font-semibold text-[var(--text-main)] outline-none focus:border-[var(--primary-border)]"
                   >
                     <option value="">Todas las categorías ⌄</option>
                     {categories.map((c) => (
@@ -385,7 +398,7 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                   <select
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
-                    className="bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 outline-none focus:border-[#7446E8]"
+                    className="bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs font-semibold text-[var(--text-main)] outline-none focus:border-[var(--primary-border)]"
                   >
                     <option value="ALL">Todos los estados ⌄</option>
                     <option value="ACTIVE">Activo</option>
@@ -393,15 +406,15 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                   </select>
                 </div>
 
-                <div className="text-xs font-bold text-stone-500">
+                <div className="text-xs font-bold text-[var(--text-soft)]">
                   {filteredAssets.length} resultados
                 </div>
               </div>
 
               {/* Tabla de Activos */}
-              <div className="bg-white border border-[#E5E3ED] rounded-2xl shadow-sm overflow-hidden">
+              <div className="bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] overflow-hidden">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF9FD] border-b border-[#E5E3ED] text-[10px] font-bold text-stone-500 uppercase tracking-wider">
+                  <thead className="bg-[var(--panel-inset-bg)] border-b border-[var(--panel-border-faint)] text-[10px] font-bold text-[var(--text-soft)] uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-4">Sprite</th>
                       <th className="py-3 px-4">Nombre / ID</th>
@@ -412,16 +425,16 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                       <th className="py-3 px-4 text-center">Acciones</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E3ED]/60 font-medium text-stone-700">
+                  <tbody className="divide-y divide-[var(--panel-border-faint)] font-medium text-[var(--text-soft)]">
                     {filteredAssets.map((asset) => {
                       const isSelected = editingAsset?.id === asset.id && isDrawerOpen;
                       return (
                         <tr
                           key={asset.id}
-                          className={`transition-colors ${isSelected ? 'bg-[#F4EFFF]' : 'hover:bg-stone-50/70'}`}
+                          className={`transition-colors ${isSelected ? 'bg-[var(--primary-soft)]' : 'hover:bg-[var(--panel-card-bg)]'}`}
                         >
                           <td className="py-2.5 px-4">
-                            <div className="w-10 h-10 rounded-xl bg-stone-50 border border-[#E5E3ED] flex items-center justify-center p-1">
+                            <div className="w-10 h-10 rounded-[10px_2px_10px_2px] bg-[var(--panel-inset-bg)] border border-[var(--panel-border-soft)] flex items-center justify-center p-1">
                               <img
                                 src={asset.thumbnailUrl || asset.spriteUrl}
                                 alt={asset.name}
@@ -430,26 +443,26 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                             </div>
                           </td>
                           <td className="py-2.5 px-4">
-                            <div className="font-bold text-[#252137]">{asset.name}</div>
-                            <div className="text-[10px] text-stone-600 font-mono">ID #{String(asset.id).padStart(3, '0')}</div>
+                            <div className="font-bold text-[var(--text-main)]">{asset.name}</div>
+                            <div className="text-[10px] text-[var(--text-dim)] font-mono">ID #{String(asset.id).padStart(3, '0')}</div>
                           </td>
-                          <td className="py-2.5 px-4 font-semibold text-stone-600">{asset.categoryName}</td>
-                          <td className="py-2.5 px-4 font-mono font-bold text-stone-800">{asset.zIndex}</td>
+                          <td className="py-2.5 px-4 font-semibold text-[var(--text-soft)]">{asset.categoryName}</td>
+                          <td className="py-2.5 px-4 font-mono font-bold text-[var(--text-main)]">{asset.zIndex}</td>
                           <td className="py-2.5 px-4">
                             {asset.isDefault ? (
-                              <span className="bg-[#FEF9E7] text-[#8C6D1F] border border-[#FDE68A] text-[10px] font-bold px-2 py-0.5 rounded-md">
+                              <span className="bg-[var(--accent-gold-soft)] text-[var(--accent-gold)] border border-[var(--accent-gold)] text-[10px] font-bold px-2 py-0.5 rounded-[10px_2px_10px_2px]">
                                 Predet.
                               </span>
                             ) : (
-                              <span className="text-stone-300">—</span>
+                              <span className="text-[var(--text-dim)]">—</span>
                             )}
                           </td>
                           <td className="py-2.5 px-4">
                             <button
                               onClick={() => handleToggleStatus(asset)}
-                              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full transition-all cursor-pointer ${asset.status === 'ACTIVE'
-                                ? 'bg-[#E6F4EA] text-[#137333] hover:bg-emerald-200'
-                                : 'bg-stone-100 text-stone-500 hover:bg-stone-200'
+                              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-[10px_2px_10px_2px] transition-all cursor-pointer ${asset.status === 'ACTIVE'
+                                ? 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] hover:brightness-125'
+                                : 'bg-[var(--panel-inset-bg)] text-[var(--text-soft)] hover:brightness-125'
                                 }`}
                             >
                               {asset.status === 'ACTIVE' ? 'Activo' : 'Baja'}
@@ -458,9 +471,9 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                           <td className="py-2.5 px-4 text-center space-x-2">
                             <button
                               onClick={() => openEditDrawer(asset)}
-                              className={`w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs transition-all ${isSelected
-                                ? 'bg-[#7446E8] text-white shadow-xs'
-                                : 'bg-stone-100 hover:bg-[#EEE7FF] text-stone-600 hover:text-[#7446E8]'
+                              className={`w-7 h-7 rounded-[10px_2px_10px_2px] inline-flex items-center justify-center text-xs transition-all ${isSelected
+                                ? 'bg-[var(--primary-mid)] text-white shadow-[var(--bevel-btn-primary)]'
+                                : 'bg-[var(--panel-inset-bg)] hover:bg-[var(--primary-soft)] text-[var(--text-soft)] hover:text-[var(--primary-border)]'
                                 }`}
                               title="Editar pieza"
                             >
@@ -470,7 +483,7 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                             {/* BOTÓN DE ELIMINAR AÑADIDO */}
                             <button
                               onClick={() => handleDeleteAsset(asset)}
-                              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 transition-all"
+                              className="w-7 h-7 rounded-[10px_2px_10px_2px] inline-flex items-center justify-center text-xs bg-[var(--accent-crimson-soft)] hover:brightness-125 text-[var(--accent-crimson)] transition-all"
                               title="Eliminar pieza"
                             >
                               🗑
@@ -490,41 +503,41 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
             <div className="space-y-6 max-w-6xl">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
-                  <span className="text-[10px] font-bold tracking-wider text-stone-600 uppercase block mb-1">
+                  <span className="text-[10px] font-bold tracking-wider text-[var(--text-dim)] uppercase block mb-1">
                     ADMINISTRACIÓN / CATEGORÍAS Y REGLAS
                   </span>
-                  <h1 className="text-3xl font-black text-[#252137] tracking-tight">
+                  <h1 className="text-3xl text-[var(--text-main)] tracking-tight">
                     Un sistema. Siete posibilidades.
                   </h1>
-                  <p className="text-xs text-stone-500 font-medium mt-1">
+                  <p className="text-xs text-[var(--text-soft)] font-medium mt-1">
                     Organiza las capas, sus piezas predeterminadas y las combinaciones permitidas.
                   </p>
                 </div>
 
                 <button
                   onClick={() => setActiveTab('catalog')}
-                  className="border border-[#E5E3ED] bg-white text-[#252137] hover:bg-stone-50 font-bold rounded-xl px-5 py-2 text-xs flex items-center gap-2 shadow-2xs transition-all"
+                  className="tactile-btn-dark px-5 py-2 text-xs flex items-center gap-2"
                 >
                   <span>↗</span>
                   <span>Ver catálogo</span>
                 </button>
               </div>
 
-              <div className="bg-[#FEF9E7] border border-[#FDE68A] text-[#8C6D1F] rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 shadow-2xs">
+              <div className="bg-[var(--accent-gold-soft)] border-[3px] border-[var(--accent-gold)] text-[var(--accent-gold)] rounded-[20px_3px_20px_3px] p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div className="flex items-start gap-2.5">
                   <span className="text-base">🛡</span>
                   <div>
-                    <h4 className="text-xs font-black text-[#8C6D1F]">Que ningún avatar se quede a medias.</h4>
-                    <p className="text-[11px] text-[#975A16] mt-0.5">Al dar de baja una pieza equipada, su fallback la sustituye automáticamente en los avatares guardados.</p>
+                    <h4 className="text-xs font-black text-[var(--accent-gold)]">Que ningún avatar se quede a medias.</h4>
+                    <p className="text-[11px] text-[var(--accent-gold)] mt-0.5">Al dar de baja una pieza equipada, su fallback la sustituye automáticamente en los avatares guardados.</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold bg-white/70 px-3 py-1 rounded-xl border border-[#FDE68A] shrink-0">2 de 7 con fallback</span>
+                <span className="text-[11px] font-bold bg-[var(--panel-card-bg)] px-3 py-1 rounded-[10px_2px_10px_2px] border border-[var(--accent-gold)] shrink-0">2 de 7 con fallback</span>
               </div>
 
               <div>
                 <div className="flex justify-between items-center mb-3">
-                  <h2 className="text-base font-black text-[#252137]">Categorías y piezas predeterminadas</h2>
-                  <span className="text-[11px] text-stone-600">Una pieza de respaldo por categoría</span>
+                  <h2 className="text-base font-black text-[var(--text-main)]">Categorías y piezas predeterminadas</h2>
+                  <span className="text-[11px] text-[var(--text-soft)]">Una pieza de respaldo por categoría</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -533,34 +546,34 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                     return (
                       <div
                         key={cat.id}
-                        className="bg-white border border-[#E5E3ED] rounded-2xl p-4 flex flex-col justify-between shadow-2xs hover:border-purple-300 transition-all"
+                        className="bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] p-4 flex flex-col justify-between hover:border-[var(--primary-border)] transition-all"
                       >
                         <div>
                           <div className="flex justify-between items-start mb-2">
-                            <div className="w-9 h-9 rounded-xl bg-stone-50 border border-[#E5E3ED] flex items-center justify-center p-1">
+                            <div className="w-9 h-9 rounded-[10px_2px_10px_2px] bg-[var(--panel-inset-bg)] border border-[var(--panel-border-soft)] flex items-center justify-center p-1">
                               {cat.defaultAssetSpriteUrl ? (
                                 <img src={cat.defaultAssetSpriteUrl} alt={cat.name} className="max-h-full max-w-full object-contain" />
                               ) : (
                                 <span className="text-sm">📁</span>
                               )}
                             </div>
-                            <span className="text-stone-400 hover:text-stone-700 cursor-pointer text-sm font-bold">•••</span>
+                            <span className="text-[var(--text-dim)] hover:text-[var(--text-main)] cursor-pointer text-sm font-bold">•••</span>
                           </div>
 
-                          <h3 className="font-black text-sm text-[#252137]">{cat.name}</h3>
-                          <div className="text-[10px] text-stone-600 font-mono mt-0.5">ID {String(cat.id).padStart(2, '0')} · Z-index {cat.zIndexDefault}</div>
+                          <h3 className="font-black text-sm text-[var(--text-main)]">{cat.name}</h3>
+                          <div className="text-[10px] text-[var(--text-dim)] font-mono mt-0.5">ID {String(cat.id).padStart(2, '0')} · Z-index {cat.zIndexDefault}</div>
 
                           <div className="mt-3">
-                            <label className="text-[9px] font-black uppercase text-stone-600 tracking-wider block mb-1">PIEZA PREDETERMINADA / FALLBACK</label>
-                            <div className="bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-2.5 py-1.5 text-xs text-stone-700 flex justify-between items-center">
+                            <label className="text-[9px] font-black uppercase text-[var(--text-dim)] tracking-wider block mb-1">PIEZA PREDETERMINADA / FALLBACK</label>
+                            <div className="bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-2.5 py-1.5 text-xs text-[var(--text-soft)] flex justify-between items-center">
                               <span className="line-clamp-1 font-semibold">{cat.defaultAssetName || 'Sin asignar'}</span>
-                              <span className="text-stone-400 text-xs">⌄</span>
+                              <span className="text-[var(--text-dim)] text-xs">⌄</span>
                             </div>
                           </div>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-[#E5E3ED]/60 flex justify-between items-center text-[10px]">
-                          <span className={`font-bold flex items-center gap-1 ${hasFallback ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        <div className="mt-4 pt-3 border-t border-[var(--panel-border-faint)] flex justify-between items-center text-[10px]">
+                          <span className={`font-bold flex items-center gap-1 ${hasFallback ? 'text-[var(--accent-emerald)]' : 'text-[var(--accent-gold)]'}`}>
                             <span>●</span>
                             <span>{hasFallback ? 'Protegida' : 'Pendiente'}</span>
                           </span>
@@ -569,7 +582,7 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                               setSelectedCategoryId(cat.id);
                               setActiveTab('catalog');
                             }}
-                            className="font-bold text-[#7446E8] hover:underline"
+                            className="font-bold text-[var(--primary-border)] hover:underline"
                           >
                             {hasFallback ? 'Cambiar fallback ↗' : 'Asignar fallback ↗'}
                           </button>
@@ -578,39 +591,39 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                     );
                   })}
 
-                  <div className="bg-[#F3EEFF] border border-[#DEDCE7] rounded-2xl p-4 flex flex-col justify-between text-[#252137] shadow-2xs">
+                  <div className="bg-[var(--primary-soft)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] p-4 flex flex-col justify-between text-[var(--text-main)]">
                     <div>
-                      <div className="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center text-[#7446E8] text-base mb-2 font-black">📚</div>
-                      <h3 className="font-black text-sm text-[#252137]">Todo por capas.</h3>
-                      <p className="text-[11px] leading-relaxed text-stone-600 mt-2">Un Z-index más alto coloca la pieza delante. El cuerpo es la base; los accesorios van al final.</p>
+                      <div className="w-8 h-8 rounded-[10px_2px_10px_2px] bg-[var(--panel-inset-bg)] flex items-center justify-center text-[var(--primary-border)] text-base mb-2 font-black">📚</div>
+                      <h3 className="font-black text-sm text-[var(--text-main)]">Todo por capas.</h3>
+                      <p className="text-[11px] leading-relaxed text-[var(--text-soft)] mt-2">Un Z-index más alto coloca la pieza delante. El cuerpo es la base; los accesorios van al final.</p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-purple-200/60 font-mono text-[11px] font-black text-[#7446E8]">10 · 20 · 25 · 35 · 40 · 50 · 70</div>
+                    <div className="mt-4 pt-3 border-t border-[var(--panel-border-faint)] font-mono text-[11px] font-black text-[var(--primary-border)]">10 · 20 · 25 · 35 · 40 · 50 · 70</div>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E3ED]">
+              <div className="pt-4 border-t border-[var(--panel-border-soft)]">
                 <div className="flex justify-between items-center mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-base font-black text-[#252137]">Incompatibilidades</h2>
-                      <span className="bg-[#EEE7FF] text-[#7446E8] font-bold text-[10px] px-2.5 py-0.5 rounded-full">{rules.length} reglas activas</span>
+                      <h2 className="text-base font-black text-[var(--text-main)]">Incompatibilidades</h2>
+                      <span className="bg-[var(--primary-soft)] text-[var(--primary-border)] border border-[var(--panel-border-soft)] font-bold text-[10px] px-2.5 py-0.5 rounded-[10px_2px_10px_2px]">{rules.length} reglas activas</span>
                     </div>
-                    <p className="text-[11px] text-stone-500 mt-0.5">Evita que dos piezas que se solapan se equipen al mismo tiempo.</p>
+                    <p className="text-[11px] text-[var(--text-soft)] mt-0.5">Evita que dos piezas que se solapan se equipen al mismo tiempo.</p>
                   </div>
 
                   <button
                     onClick={() => setIsRuleModalOpen(true)}
-                    className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-4 py-2 text-xs shadow-md shadow-[#7446E8]/30 flex items-center gap-1.5 transition-all"
+                    className="tactile-btn-purple px-4 py-2 text-xs flex items-center gap-1.5"
                   >
                     <span>+</span>
                     <span>Nueva regla</span>
                   </button>
                 </div>
 
-                <div className="bg-white border border-[#E5E3ED] rounded-2xl shadow-sm overflow-hidden">
+                <div className="bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAF9FD] border-b border-[#E5E3ED] text-[10px] font-bold text-stone-500 uppercase tracking-wider">
+                    <thead className="bg-[var(--panel-inset-bg)] border-b border-[var(--panel-border-faint)] text-[10px] font-bold text-[var(--text-soft)] uppercase tracking-wider">
                       <tr>
                         <th className="py-3 px-4">Pieza A</th>
                         <th className="py-3 px-4">No se puede combinar con</th>
@@ -619,28 +632,28 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                         <th className="py-3 px-4 text-right">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5E3ED]/60 font-medium text-stone-700">
+                    <tbody className="divide-y divide-[var(--panel-border-faint)] font-medium text-[var(--text-soft)]">
                       {rules.map((rule) => (
-                        <tr key={rule.id} className="hover:bg-stone-50/70">
+                        <tr key={rule.id} className="hover:bg-[var(--panel-card-bg)]">
                           <td className="py-3 px-4">
-                            <div className="font-bold text-[#252137]">{rule.assetAName}</div>
-                            <div className="text-[10px] text-stone-600">{rule.assetACategoryName} · #{String(rule.assetAId).padStart(3, '0')}</div>
+                            <div className="font-bold text-[var(--text-main)]">{rule.assetAName}</div>
+                            <div className="text-[10px] text-[var(--text-dim)]">{rule.assetACategoryName} · #{String(rule.assetAId).padStart(3, '0')}</div>
                           </td>
                           <td className="py-3 px-4">
-                            <div className="font-bold text-[#252137] flex items-center gap-1.5">
-                              <span className="text-purple-600">⚡</span>
+                            <div className="font-bold text-[var(--text-main)] flex items-center gap-1.5">
+                              <span className="text-[var(--primary-top)]">⚡</span>
                               <span>{rule.assetBName}</span>
                             </div>
-                            <div className="text-[10px] text-stone-600">{rule.assetBCategoryName} · #{String(rule.assetBId).padStart(3, '0')}</div>
+                            <div className="text-[10px] text-[var(--text-dim)]">{rule.assetBCategoryName} · #{String(rule.assetBId).padStart(3, '0')}</div>
                           </td>
-                          <td className="py-3 px-4 text-stone-600">Bloquear combinación</td>
+                          <td className="py-3 px-4 text-[var(--text-soft)]">Bloquear combinación</td>
                           <td className="py-3 px-4">
-                            <span className="bg-[#E6F4EA] text-[#137333] font-bold text-[10px] px-2.5 py-0.5 rounded-full">Activa</span>
+                            <span className="bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-bold text-[10px] px-2.5 py-0.5 rounded-[10px_2px_10px_2px]">Activa</span>
                           </td>
                           <td className="py-3 px-4 text-right space-x-2">
                             <button
                               onClick={() => handleDeleteRule(rule.id)}
-                              className="text-stone-400 hover:text-rose-600 text-sm transition-colors"
+                              className="text-[var(--text-dim)] hover:text-[var(--accent-crimson)] text-sm transition-colors"
                               title="Eliminar regla"
                             >
                               🗑
@@ -654,30 +667,35 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
               </div>
             </div>
           )}
+
+          {/* VISTA 3: PASE DE BATALLA */}
+          {activeTab === 'battlepass' && (
+            <AdminBattlePassManager onPreview={onNavigateToBattlePass} />
+          )}
         </div>
 
         {/* DRAWER DE EDICIÓN */}
         {isDrawerOpen && (
-          <div className="w-96 bg-white border-l border-[#E5E3ED] shadow-2xl flex flex-col justify-between p-6 z-40 shrink-0 animate-slideLeft">
+          <div className="w-96 bg-[var(--panel-base)] border-l-[3px] border-[var(--panel-border-soft)] shadow-[var(--surface-panel-shadow)] flex flex-col justify-between p-6 z-40 shrink-0 animate-slideLeft">
             <div className="space-y-5 overflow-y-auto pr-1">
-              <div className="flex justify-between items-center pb-3 border-b border-[#E5E3ED]">
-                <h3 className="text-lg font-black text-[#252137]">{drawerMode === 'edit' ? 'Editar pieza' : 'Nueva pieza'}</h3>
-                <button onClick={() => setIsDrawerOpen(false)} className="text-stone-400 hover:text-stone-800 text-lg font-bold">✕</button>
+              <div className="flex justify-between items-center pb-3 border-b border-[var(--panel-border-soft)]">
+                <h3 className="text-lg text-[var(--text-main)]">{drawerMode === 'edit' ? 'Editar pieza' : 'Nueva pieza'}</h3>
+                <button onClick={() => setIsDrawerOpen(false)} className="icon-close-x-btn">✕</button>
               </div>
 
-              <div className="bg-[#FBFBFE] border border-[#E5E3ED] rounded-2xl p-4 flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-white border border-[#E5E3ED] flex items-center justify-center p-1 shrink-0 shadow-2xs">
+              <div className="bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[20px_3px_20px_3px] p-4 flex items-center gap-4">
+                <div className="w-16 h-16 rounded-[10px_2px_10px_2px] bg-[var(--panel-inset-bg)] border border-[var(--panel-border-soft)] flex items-center justify-center p-1 shrink-0">
                   {formSpritePreview ? (
                     <img src={formSpritePreview} alt="Sprite Preview" className="max-h-full max-w-full object-contain" />
                   ) : (
-                    <span className="text-stone-300 text-xs">Sin sprite</span>
+                    <span className="text-[var(--text-dim)] text-xs">Sin sprite</span>
                   )}
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-bold text-[#252137] truncate">{formName || 'sprite_archivo.png'}</div>
-                  <div className="text-[10px] text-stone-600 mt-0.5">PNG · 512 × 512 px · Lienzo unificado</div>
-                  <label className="text-[10px] font-bold text-[#7446E8] hover:underline cursor-pointer block mt-1">
+                  <div className="text-xs font-bold text-[var(--text-main)] truncate">{formName || 'sprite_archivo.png'}</div>
+                  <div className="text-[10px] text-[var(--text-dim)] mt-0.5">PNG · 512 × 512 px · Lienzo unificado</div>
+                  <label className="text-[10px] font-bold text-[var(--primary-border)] hover:underline cursor-pointer block mt-1">
                     Reemplazar sprite ↗
                     <input type="file" accept="image/png,image/svg+xml" onChange={handleFileChange} className="hidden" />
                   </label>
@@ -686,26 +704,26 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
 
               {editingAsset && (
                 <div className="flex justify-between items-center text-xs font-mono">
-                  <span className="text-stone-600 font-bold">ID #{String(editingAsset.id).padStart(3, '0')}</span>
-                  <span className="bg-[#E6F4EA] text-[#137333] font-bold text-[10px] px-2.5 py-0.5 rounded-full">● Activo</span>
+                  <span className="text-[var(--text-soft)] font-bold">ID #{String(editingAsset.id).padStart(3, '0')}</span>
+                  <span className="bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-bold text-[10px] px-2.5 py-0.5 rounded-[10px_2px_10px_2px]">● Activo</span>
                 </div>
               )}
 
               <form onSubmit={handleSaveDrawer} className="space-y-4 text-xs font-semibold">
                 <div>
-                  <label className="block text-stone-700 mb-1">Nombre de la pieza</label>
+                  <label className="block text-[var(--text-soft)] mb-1">Nombre de la pieza</label>
                   <input
                     type="text"
                     required
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs text-stone-800 outline-none focus:border-[#7446E8]"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs text-[var(--text-main)] outline-none focus:border-[var(--primary-border)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-stone-700 mb-1">Categoría</label>
+                    <label className="block text-[var(--text-soft)] mb-1">Categoría</label>
                     <select
                       value={formCategoryId}
                       onChange={(e) => {
@@ -714,7 +732,7 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                         const c = categories.find((cat) => cat.id === newCatId);
                         if (c) setFormZIndex(c.zIndexDefault);
                       }}
-                      className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-2.5 py-2 text-xs text-stone-800 outline-none focus:border-[#7446E8]"
+                      className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-2.5 py-2 text-xs text-[var(--text-main)] outline-none focus:border-[var(--primary-border)]"
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>{c.name}</option>
@@ -723,13 +741,13 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                   </div>
 
                   <div>
-                    <label className="block text-stone-700 mb-1">Z-index</label>
+                    <label className="block text-[var(--text-soft)] mb-1">Z-index</label>
                     <input
                       type="number"
                       required
                       value={formZIndex}
                       onChange={(e) => setFormZIndex(Number(e.target.value))}
-                      className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs text-stone-800 outline-none focus:border-[#7446E8]"
+                      className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs text-[var(--text-main)] outline-none focus:border-[var(--primary-border)]"
                     />
                   </div>
                 </div>
@@ -737,14 +755,14 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                 <div className="pt-2">
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-stone-700 block">Activo en el editor</span>
-                      <span className="text-[10px] text-stone-600 font-normal">Desactivar aplica una baja lógica.</span>
+                      <span className="text-[var(--text-soft)] block">Activo en el editor</span>
+                      <span className="text-[10px] text-[var(--text-dim)] font-normal">Desactivar aplica una baja lógica.</span>
                     </div>
                     <input
                       type="checkbox"
                       checked={formStatus === 'ACTIVE'}
                       onChange={(e) => setFormStatus(e.target.checked ? 'ACTIVE' : 'INACTIVE')}
-                      className="w-4 h-4 accent-[#7446E8]"
+                      className="w-4 h-4 accent-[var(--primary-mid)]"
                     />
                   </div>
                 </div>
@@ -755,23 +773,23 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                       type="checkbox"
                       checked={formIsDefault}
                       onChange={(e) => setFormIsDefault(e.target.checked)}
-                      className="w-4 h-4 accent-[#7446E8]"
+                      className="w-4 h-4 accent-[var(--primary-mid)]"
                     />
-                    <span className="text-stone-700 text-xs">Usar como fallback de {categories.find((c) => c.id === formCategoryId)?.name}</span>
+                    <span className="text-[var(--text-soft)] text-xs">Usar como fallback de {categories.find((c) => c.id === formCategoryId)?.name}</span>
                   </label>
                 </div>
 
-                <div className="bg-[#FEF9E7] border border-[#FDE68A] text-[#8C6D1F] p-3 rounded-xl text-[11px] leading-relaxed">
+                <div className="bg-[var(--accent-gold-soft)] border-[3px] border-[var(--accent-gold)] text-[var(--accent-gold)] p-3 rounded-[10px_2px_10px_2px] text-[11px] leading-relaxed">
                   ⓘ El fallback sustituye esta categoría cuando una pieza equipada se desactiva.
                 </div>
               </form>
             </div>
 
-            <div className="pt-4 border-t border-[#E5E3ED] flex items-center justify-end gap-2 shrink-0">
+            <div className="pt-4 border-t border-[var(--panel-border-soft)] flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsDrawerOpen(false)}
-                className="px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 text-xs font-bold transition-all"
+                className="tactile-btn-dark px-4 py-2 text-xs"
               >
                 Cancelar
               </button>
@@ -779,7 +797,7 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                 type="button"
                 onClick={handleSaveDrawer}
                 disabled={isSaving}
-                className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-5 py-2 text-xs shadow-md shadow-[#7446E8]/30 transition-all disabled:opacity-60"
+                className="tactile-btn-purple px-5 py-2 text-xs transition-all disabled:opacity-60"
               >
                 {isSaving ? 'Guardando...' : '✓ Guardar cambios'}
               </button>
@@ -789,18 +807,18 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
 
         {/* MODAL DE REGLA */}
         {isRuleModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl p-6 border-2 border-[#252137] max-w-md w-full shadow-2xl space-y-4">
-              <h3 className="text-base font-black text-[#252137]">Nueva regla de incompatibilidad</h3>
-              <p className="text-xs text-stone-500">Selecciona dos piezas que no se pueden equipar al mismo tiempo.</p>
+          <div className="fixed inset-0 z-50 bg-[var(--overlay-scrim)] backdrop-blur-[2px] flex items-center justify-center p-4">
+            <div className="tactile-panel p-6 max-w-md w-full space-y-4">
+              <h3 className="text-base font-black text-[var(--text-main)]">Nueva regla de incompatibilidad</h3>
+              <p className="text-xs text-[var(--text-soft)]">Selecciona dos piezas que no se pueden equipar al mismo tiempo.</p>
 
               <form onSubmit={handleCreateRule} className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-stone-700 font-bold mb-1">Pieza A</label>
+                  <label className="block text-[var(--text-soft)] font-bold mb-1">Pieza A</label>
                   <select
                     value={ruleAssetAId}
                     onChange={(e) => setRuleAssetAId(Number(e.target.value))}
-                    className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs"
                     required
                   >
                     <option value="0">Seleccionar pieza A...</option>
@@ -811,11 +829,11 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                 </div>
 
                 <div>
-                  <label className="block text-stone-700 font-bold mb-1">Pieza B (Incompatible)</label>
+                  <label className="block text-[var(--text-soft)] font-bold mb-1">Pieza B (Incompatible)</label>
                   <select
                     value={ruleAssetBId}
                     onChange={(e) => setRuleAssetBId(Number(e.target.value))}
-                    className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs"
                     required
                   >
                     <option value="0">Seleccionar pieza B...</option>
@@ -826,12 +844,12 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                 </div>
 
                 <div>
-                  <label className="block text-stone-700 font-bold mb-1">Motivo</label>
+                  <label className="block text-[var(--text-soft)] font-bold mb-1">Motivo</label>
                   <input
                     type="text"
                     value={ruleReason}
                     onChange={(e) => setRuleReason(e.target.value)}
-                    className="w-full bg-[#FAF9FD] border border-[#E5E3ED] rounded-xl px-3 py-2 text-xs"
+                    className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-3 py-2 text-xs"
                   />
                 </div>
 
@@ -839,13 +857,13 @@ export const AdminCatalogPage: React.FC<AdminCatalogPageProps> = ({ onNavigateTo
                   <button
                     type="button"
                     onClick={() => setIsRuleModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 text-xs font-bold"
+                    className="tactile-btn-dark px-4 py-2 text-xs"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#7446E8] text-white font-bold rounded-xl px-5 py-2 text-xs shadow-md"
+                    className="tactile-btn-purple px-5 py-2 text-xs"
                   >
                     Crear regla
                   </button>

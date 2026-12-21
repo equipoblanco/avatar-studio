@@ -490,24 +490,24 @@ export const MANGO_BODY_OPTIONS: MangoBodyOption[] = [
     name: 'Mango Maduro',
     imageUrl: '/mango_base.png',
     imageUrlBald: '/mango_base_bald.png',
-    cardBg: 'bg-[#F5F1FF]',
-    pillBg: 'bg-[#EAE4FE]',
+    cardBg: 'bg-[var(--primary-soft)]',
+    pillBg: 'bg-[var(--primary-mid)] text-white',
   },
   {
     id: 'mango_verde',
     name: 'Mango Verde',
     imageUrl: '/mango_verde.png',
     imageUrlBald: '/mango_verde_bald.png',
-    cardBg: 'bg-[#EDF9ED]',
-    pillBg: 'bg-[#DCF5DC]',
+    cardBg: 'bg-[var(--accent-emerald-soft)]',
+    pillBg: 'bg-[var(--accent-emerald)] text-[var(--bg-grad-bot)]',
   },
   {
     id: 'mango_pinton',
     name: 'Mango Pintón',
     imageUrl: '/mango_pinton.png',
     imageUrlBald: '/mango_pinton_bald.png',
-    cardBg: 'bg-[#FFF9EC]',
-    pillBg: 'bg-[#FEF0D5]',
+    cardBg: 'bg-[var(--accent-gold-soft)]',
+    pillBg: 'bg-[var(--accent-gold)] text-[var(--bg-grad-bot)]',
   },
 ];
 
@@ -1022,7 +1022,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
   const activeCategoryName = activeTabObj?.label || 'Cuerpo';
 
   return (
-    <div className="h-full w-full overflow-hidden bg-[#FAF9FD] text-[#252137] flex flex-col px-6 py-4 select-none">
+    <div className="platform-skin h-full w-full overflow-hidden bg-[var(--bg-grad-mid)] text-[var(--text-main)] flex flex-col px-6 py-4 select-none">
       <div className="w-full max-w-7xl mx-auto h-full flex flex-col gap-4 min-h-0">
 
         {/* =====================================================================
@@ -1030,10 +1030,10 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             ===================================================================== */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-3 shrink-0">
           <div>
-            <h1 className="text-3xl font-black text-[#252137] tracking-tight">
+            <h1 className="text-3xl font-black text-[var(--text-main)] tracking-tight">
               {pageHeadline}
             </h1>
-            <p className="text-xs text-stone-500 font-medium mt-1">
+            <p className="text-xs text-[var(--text-soft)] font-medium mt-1">
               {pageSubtitle}
             </p>
           </div>
@@ -1045,9 +1045,9 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-[78px] h-[72px] rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${isActive
-                    ? 'bg-[#7042E7] text-white shadow-md shadow-purple-500/25 border border-purple-600'
-                    : 'bg-white border border-[#ECEAF3] text-[#252137] hover:border-purple-300 hover:bg-[#FAF8FF] shadow-xs'
+                  className={`w-[78px] h-[72px] rounded-[14px_3px_14px_3px] flex flex-col items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${isActive
+                    ? 'bg-[var(--primary-mid)] text-white shadow-[var(--bevel-btn-primary)] border-[3px] border-[var(--primary-border)]'
+                    : 'bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] text-[var(--text-main)] hover:brightness-125 shadow-[var(--bevel-btn-secondary)]'
                     }`}
                 >
                   <img
@@ -1055,7 +1055,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                     alt={tab.label}
                     className="w-6 h-6 object-contain pointer-events-none select-none transition-transform"
                   />
-                  <span className={`text-[10px] font-bold leading-tight line-clamp-1 ${isActive ? 'text-white' : 'text-[#252137]'}`}>
+                  <span className={`text-[10px] font-bold leading-tight line-clamp-1 ${isActive ? 'text-white' : 'text-[var(--text-main)]'}`}>
                     {tab.label}
                   </span>
                 </button>
@@ -1070,7 +1070,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
           {/* COLUMNA IZQUIERDA: VISOR DEL AVATAR */}
-          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-white border-2 border-[#252137] rounded-3xl p-5 shadow-sm min-h-0 overflow-hidden relative">
+          <div className="lg:col-span-5 h-full flex flex-col justify-between bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-outer)] rounded-[20px_3px_20px_3px] p-5 shadow-[var(--surface-panel-shadow)] min-h-0 overflow-hidden relative">
             <div className="flex-1 min-h-0 flex flex-col items-center justify-center relative overflow-hidden py-1">
 
               <div
@@ -1112,13 +1112,13 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             </div>
 
             {/* Controles del visor (Aleatorio, Zoom, Reset) */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#E5E3ED]/60 shrink-0">
+            <div className="flex items-center justify-between pt-3 border-t border-[var(--panel-border-faint)] shrink-0">
               <button
                 type="button"
                 onClick={handleRandomize}
-                className="border border-[#E5E3ED] bg-white rounded-xl px-3.5 py-1.5 text-xs font-bold text-[#252137] flex items-center gap-1.5 hover:bg-stone-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                className="tactile-btn-dark px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
               >
-                <svg className="w-3.5 h-3.5 text-stone-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="w-3.5 h-3.5 text-[var(--text-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="18" height="18" x="3" y="3" rx="3" />
                   <circle cx="8" cy="8" r="1.5" fill="currentColor" />
                   <circle cx="16" cy="8" r="1.5" fill="currentColor" />
@@ -1129,11 +1129,11 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <span>Aleatorio</span>
               </button>
 
-              <div className="flex items-center gap-2 text-xs font-bold text-stone-600 bg-stone-50 px-2.5 py-1 rounded-xl border border-[#E5E3ED]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-soft)] bg-[var(--panel-inset-bg)] px-2.5 py-1 rounded-[10px_2px_10px_2px] border border-[var(--panel-border-soft)]">
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.max(70, z - 10))}
-                  className="hover:text-stone-900 px-1 font-bold text-sm cursor-pointer select-none"
+                  className="hover:text-[var(--text-main)] px-1 font-bold text-sm cursor-pointer select-none"
                   title="Alejar"
                 >
                   -
@@ -1142,7 +1142,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.min(180, z + 10))}
-                  className="hover:text-stone-900 px-1 font-bold text-sm"
+                  className="hover:text-[var(--text-main)] px-1 font-bold text-sm"
                   title="Acercar"
                 >
                   +
@@ -1154,9 +1154,9 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   type="button"
                   onClick={handleExportPng}
                   title="Descargar avatar en formato PNG transparente (512x512)"
-                  className="border border-[#7446E8]/30 bg-[#FAF5FF] hover:bg-[#EEE7FF] text-[#7446E8] rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                  className="tactile-btn-dark px-2.5 py-1.5 text-xs font-bold text-[var(--primary-border)] transition-all cursor-pointer"
                 >
-                  <svg className="w-3.5 h-3.5 text-[#7446E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-3.5 h-3.5 text-[var(--primary-border)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
@@ -1168,9 +1168,9 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   type="button"
                   onClick={handleReset}
                   title="Reiniciar avatar al estado base"
-                  className="border border-[#E5E3ED] bg-white w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-[#252137] hover:bg-stone-50 shadow-2xs transition-all active:scale-95 cursor-pointer"
+                  className="tactile-btn-dark w-8 h-8 text-xs font-bold transition-all cursor-pointer"
                 >
-                  <svg className="w-3.5 h-3.5 text-stone-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-3.5 h-3.5 text-[var(--text-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                     <path d="M3 3v5h5" />
                   </svg>
@@ -1179,10 +1179,10 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
             </div>
 
             {/* Nombre y Botón Guardar */}
-            <div className="mt-3 pt-3 border-t border-[#E5E3ED] space-y-2 shrink-0">
-              <div className="flex justify-between items-center text-[11px] font-bold text-stone-600">
+            <div className="mt-3 pt-3 border-t border-[var(--panel-border-faint)] space-y-2 shrink-0">
+              <div className="flex justify-between items-center text-[11px] font-bold text-[var(--text-soft)]">
                 <span>Nombre de tu avatar</span>
-                <span className="text-stone-400 font-mono">{outfitName.length} / 24</span>
+                <span className="text-[var(--text-dim)] font-mono">{outfitName.length} / 24</span>
               </div>
 
               <input
@@ -1194,17 +1194,17 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   setOutfitName(e.target.value);
                   setHasUnsavedChanges(true);
                 }}
-                className="w-full bg-[#FBFBFE] border border-[#E5E3ED] rounded-xl px-4 py-2 text-xs font-semibold text-[#252137] outline-none focus:border-[#7446E8] focus:ring-2 focus:ring-[#7446E8]/20 transition-all shadow-inner"
+                className="w-full bg-[var(--panel-inset-bg)] border-[3px] border-[var(--panel-border-soft)] rounded-[10px_2px_10px_2px] px-4 py-2 text-xs font-semibold text-[var(--text-main)] outline-none focus:border-[var(--primary-border)] transition-all shadow-[var(--bevel-inset)]"
               />
 
               <div className="flex items-center justify-between pt-0.5 gap-2">
                 <button
                   type="button"
                   onClick={() => setIsOutfitsModalOpen(true)}
-                  className="bg-[#F3EEFF] hover:bg-[#EAE1FF] text-[#7446E8] border border-purple-200 font-bold rounded-xl px-3 py-2 text-xs shadow-2xs transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                  className="tactile-btn-dark px-3 py-2 text-xs font-bold text-[var(--primary-border)] transition-all cursor-pointer"
                   title="Abrir guardarropa de outfits guardados"
                 >
-                  <svg className="w-3.5 h-3.5 text-[#7446E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
+                  <svg className="w-3.5 h-3.5 text-[var(--primary-border)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
                   <span>Mis Outfits ({savedOutfits.length})</span>
                 </button>
 
@@ -1212,7 +1212,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   type="button"
                   onClick={handleSaveOutfit}
                   disabled={isSaving}
-                  className="bg-[#7446E8] hover:bg-[#6335D7] text-white font-bold rounded-xl px-5 py-2 text-xs shadow-md shadow-[#7446E8]/30 transition-all active:scale-95 disabled:opacity-60 flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="tactile-btn-purple px-5 py-2 text-xs font-bold transition-all disabled:opacity-60 cursor-pointer shrink-0"
                 >
                   {isSaving ? (
                     <span>Guardando...</span>
@@ -1228,12 +1228,12 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               </div>
 
               {toastMessage && (
-                <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold px-3 py-1.5 rounded-xl text-center animate-in fade-in">
+                <div className="bg-[var(--accent-emerald-soft)] border-[3px] border-[var(--accent-emerald)] text-[var(--accent-emerald)] text-[11px] font-bold px-3 py-1.5 rounded-[14px_3px_14px_3px] text-center animate-in fade-in">
                   {toastMessage}
                 </div>
               )}
               {feedbackError && (
-                <div className="bg-red-50 border border-red-200 text-red-700 text-[11px] font-bold px-3 py-1.5 rounded-xl text-center animate-in fade-in">
+                <div className="bg-[var(--accent-crimson-soft)] border-[3px] border-[var(--accent-crimson)] text-[var(--accent-crimson)] text-[11px] font-bold px-3 py-1.5 rounded-[14px_3px_14px_3px] text-center animate-in fade-in">
                   {feedbackError}
                 </div>
               )}
@@ -1241,24 +1241,24 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
           </div>
 
           {/* COLUMNA DERECHA: PANEL DE SELECCIÓN */}
-          <div className="lg:col-span-7 h-full flex flex-col bg-white border-2 border-[#252137] rounded-3xl p-6 shadow-sm min-h-0 overflow-hidden">
-            <div className="pb-3 border-b border-[#E5E3ED] shrink-0">
-              <h2 className="text-xl font-black text-[#252137]">
+          <div className="lg:col-span-7 h-full flex flex-col bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-outer)] rounded-[20px_3px_20px_3px] p-6 shadow-[var(--surface-panel-shadow)] min-h-0 overflow-hidden">
+            <div className="pb-3 border-b border-[var(--panel-border-faint)] shrink-0">
+              <h2 className="text-xl font-black text-[var(--text-main)]">
                 {activeCategoryName}
               </h2>
               {activeTab === 'cuerpo_base' && (
-                <p className="text-xs text-stone-500 font-medium mt-0.5">
+                <p className="text-xs text-[var(--text-soft)] font-medium mt-0.5">
                   Selecciona el estado del mango
                 </p>
               )}
               {activeTab === 'rostro' && (
-                <p className="text-xs text-stone-500 font-medium mt-0.5">
+                <p className="text-xs text-[var(--text-soft)] font-medium mt-0.5">
                   Selecciona la expresión de tu avatar
                 </p>
               )}
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto py-3 pr-1 scrollbar-thin scrollbar-thumb-stone-200">
+            <div className="flex-1 min-h-0 overflow-y-auto py-3 pr-1 scrollbar-thin">
 
               {/* =========================================================
                   VISTA 1: ROSTRO (OJOS Y BOCAS)
@@ -1269,7 +1269,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   <div>
                     <div className="flex items-center gap-1.5 mb-2">
                       <span className="text-sm">ðŸ‘</span>
-                      <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                      <h3 className="text-xs font-black tracking-wider uppercase text-[var(--text-soft)]">
                         Ojos
                       </h3>
                     </div>
@@ -1280,19 +1280,19 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                         type="button"
                         onClick={() => handleUnequipAsset('rostro')}
                         title="Sin ojos"
-                        className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                        className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                           equippedAssets.rostro === null || equippedAssets.rostro === undefined
-                            ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                            : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                            ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                            : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                         }`}
                       >
                         {(equippedAssets.rostro === null || equippedAssets.rostro === undefined) && (
-                          <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                          <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                             ✓
                           </div>
                         )}
 
-                        <div className="w-full h-full flex items-center justify-center text-stone-400">
+                        <div className="w-full h-full flex items-center justify-center text-[var(--text-dim)]">
                           <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                             <circle cx="12" cy="12" r="9" />
                             <line x1="6" y1="6" x2="18" y2="18" />
@@ -1309,14 +1309,14 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                             type="button"
                             onClick={() => handleEquipAsset('rostro', asset)}
                             title={asset.name}
-                            className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                            className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                               isEquipped
-                                ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                                : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                                ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                                : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                             }`}
                           >
                             {isEquipped && (
-                              <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                              <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                                 ✓
                               </div>
                             )}
@@ -1338,8 +1338,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                   {/* SECCIÓN 2: BOCAS */}
                   <div>
                     <div className="flex items-center gap-1.5 mb-2">
-                      <svg className="w-4 h-4 text-stone-600 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 13a5 5 0 0 0 10 0" /></svg>
-                      <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                      <svg className="w-4 h-4 text-[var(--text-soft)] inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 13a5 5 0 0 0 10 0" /></svg>
+                      <h3 className="text-xs font-black tracking-wider uppercase text-[var(--text-soft)]">
                         Bocas
                       </h3>
                     </div>
@@ -1350,19 +1350,19 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                         type="button"
                         onClick={() => handleUnequipAsset('boca')}
                         title="Sin boca"
-                        className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                        className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                           equippedAssets.boca === null || equippedAssets.boca === undefined
-                            ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                            : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                            ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                            : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                         }`}
                       >
                         {(equippedAssets.boca === null || equippedAssets.boca === undefined) && (
-                          <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                          <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                             ✓
                           </div>
                         )}
 
-                        <div className="w-full h-full flex items-center justify-center text-stone-400">
+                        <div className="w-full h-full flex items-center justify-center text-[var(--text-dim)]">
                           <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                             <circle cx="12" cy="12" r="9" />
                             <line x1="6" y1="6" x2="18" y2="18" />
@@ -1379,14 +1379,14 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                             type="button"
                             onClick={() => handleEquipAsset('boca', asset)}
                             title={asset.name}
-                            className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                            className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                               isEquipped
-                                ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                                : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                                ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                                : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                             }`}
                           >
                             {isEquipped && (
-                              <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                              <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                                 ✓
                               </div>
                             )}
@@ -1421,15 +1421,15 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                           setSelectedBodyId(mango.id);
                           setHasUnsavedChanges(true);
                         }}
-                        className={`relative rounded-3xl p-4 flex flex-col justify-between items-center cursor-pointer transition-all duration-200 select-none ${mango.cardBg} ${
+                        className={`relative rounded-[20px_3px_20px_3px] p-4 flex flex-col justify-between items-center cursor-pointer transition-all duration-200 select-none ${mango.cardBg} ${
                           isSelected
-                            ? 'border-2 border-[#7446E8] shadow-xs'
-                            : 'border-2 border-transparent hover:border-stone-300'
+                            ? 'border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                            : 'border-[3px] border-transparent hover:brightness-110'
                         }`}
                       >
                         {/* Indicador de Selección con Checkmark */}
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-[#7446E8] text-white flex items-center justify-center text-[10px] font-black absolute top-3.5 right-3.5 shadow-xs">
+                          <div className="w-5 h-5 rounded-full bg-[var(--primary-mid)] text-white flex items-center justify-center text-[10px] font-black absolute top-3.5 right-3.5 shadow-[var(--bevel-btn-secondary)]">
                             ✓
                           </div>
                         )}
@@ -1445,7 +1445,7 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
 
                         {/* Etiqueta / Botón Píldora */}
                         <div
-                          className={`w-full py-2.5 px-3 rounded-2xl text-center text-xs font-black tracking-tight text-[#252137] ${mango.pillBg} shadow-2xs`}
+                          className={`w-full py-2.5 px-3 rounded-[14px_3px_14px_3px] text-center text-xs font-black tracking-tight ${mango.pillBg} shadow-[var(--bevel-btn-secondary)]`}
                         >
                           {mango.name}
                         </div>
@@ -1461,8 +1461,8 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
               {activeTab === 'peinado' && (
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 mb-2">
-                    <svg className="w-4 h-4 text-stone-600 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /></svg>
-                    <h3 className="text-xs font-black tracking-wider uppercase text-stone-700">
+                    <svg className="w-4 h-4 text-[var(--text-soft)] inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /></svg>
+                    <h3 className="text-xs font-black tracking-wider uppercase text-[var(--text-soft)]">
                       Peinados
                     </h3>
                   </div>
@@ -1472,18 +1472,18 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                       type="button"
                       onClick={() => handleUnequipAsset('peinado')}
                       title="Sin cabello"
-                      className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                      className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                         equippedAssets.peinado === null || equippedAssets.peinado === undefined
-                          ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                          : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                          ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                          : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                       }`}
                     >
                       {(equippedAssets.peinado === null || equippedAssets.peinado === undefined) && (
-                        <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                        <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                           ✓
                         </div>
                       )}
-                      <div className="w-full h-full flex items-center justify-center text-stone-400">
+                      <div className="w-full h-full flex items-center justify-center text-[var(--text-dim)]">
                         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                           <circle cx="12" cy="12" r="9" />
                           <line x1="6" y1="6" x2="18" y2="18" />
@@ -1500,14 +1500,14 @@ export const AvatarStudioEditorPage: React.FC<AvatarStudioEditorPageProps> = () 
                           type="button"
                           onClick={() => handleEquipAsset('peinado', asset)}
                           title={asset.name}
-                          className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
+                          className={`p-2 rounded-[14px_3px_14px_3px] flex items-center justify-center transition-all cursor-pointer relative aspect-square ${
                             isEquipped
-                              ? 'bg-[#EEE7FF] border-2 border-[#7446E8] shadow-xs'
-                              : 'bg-[#F7F6FB] border border-[#DEDCE7] hover:border-purple-300'
+                              ? 'bg-[var(--primary-soft)] border-[3px] border-[var(--primary-border)] shadow-[var(--bevel-btn-secondary)]'
+                              : 'bg-[var(--panel-card-bg)] border border-[var(--panel-border-soft)] hover:brightness-125'
                           }`}
                         >
                           {isEquipped && (
-                            <div className="w-4 h-4 rounded-full bg-[#7446E8] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-xs">
+                            <div className="w-4 h-4 rounded-full bg-[var(--primary-mid)] text-white text-[9px] font-black flex items-center justify-center absolute top-1 right-1 shadow-[var(--bevel-btn-secondary)]">
                               ✓
                             </div>
                           )}

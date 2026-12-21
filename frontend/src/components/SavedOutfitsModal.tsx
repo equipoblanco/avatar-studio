@@ -78,22 +78,22 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay-scrim)] backdrop-blur-xs animate-in fade-in duration-200">
       <div
-        className="w-full max-w-4xl max-h-[88vh] bg-white border-2 border-[#252137] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+        className="platform-skin w-full max-w-4xl max-h-[88vh] bg-[var(--panel-base)] border-[3px] border-[var(--panel-border-outer)] rounded-[20px_3px_20px_3px] shadow-[var(--surface-panel-shadow)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Encabezado del Modal: Sólo el título y contador */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E3ED] bg-[#FAF9FD]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--panel-border-faint)] bg-[var(--panel-card-bg)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#EEE7FF] text-[#7446E8] flex items-center justify-center text-xl shadow-xs border border-purple-200">
+            <div className="w-10 h-10 rounded-[14px_3px_14px_3px] bg-[var(--primary-soft)] text-[var(--primary-border)] flex items-center justify-center text-xl shadow-[var(--bevel-btn-secondary)] border border-[var(--panel-border-soft)]">
               📁
             </div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-black text-[#252137] tracking-tight">
+              <h2 className="text-lg font-black text-[var(--text-main)] tracking-tight">
                 Guardarropa de Outfits
               </h2>
-              <span className="bg-[#7446E8] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-2xs">
+              <span className="bg-[var(--primary-mid)] text-white text-[11px] font-black px-2.5 py-0.5 rounded-[10px_2px_10px_2px] shadow-[var(--bevel-btn-secondary)]">
                 {outfits.length} {outfits.length === 1 ? 'outfit' : 'outfits'}
               </span>
             </div>
@@ -102,7 +102,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold flex items-center justify-center transition-all cursor-pointer"
+            className="icon-close-x-btn"
             title="Cerrar ventana"
           >
             ✕
@@ -110,18 +110,18 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
         </div>
 
         {/* Contenido / Lista de Outfits */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-stone-200">
+        <div className="flex-1 min-h-0 overflow-y-auto p-6 scrollbar-thin">
           {outfits.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-center text-stone-400">
-              <div className="w-20 h-20 rounded-3xl bg-stone-100 flex items-center justify-center text-4xl mb-3 shadow-inner">
+            <div className="flex flex-col items-center justify-center py-16 text-center text-[var(--text-dim)]">
+              <div className="w-20 h-20 rounded-[20px_3px_20px_3px] bg-[var(--panel-inset-bg)] flex items-center justify-center text-4xl mb-3 shadow-[var(--bevel-inset)]">
                 📁
               </div>
-              <h3 className="text-base font-black text-stone-700 mb-1">
+              <h3 className="text-base font-black text-[var(--text-soft)] mb-1">
                 Aún no tienes outfits guardados
               </h3>
-              <p className="text-xs text-stone-500 max-w-sm mb-4">
+              <p className="text-xs text-[var(--text-soft)] max-w-sm mb-4">
                 Personaliza a tu Mango con diferentes cosméticos, peinados o expresiones y pulsa el botón{' '}
-                <span className="font-bold text-[#7446E8]">"Guardar"</span> para crear tu primera combinación.
+                <span className="font-bold text-[var(--primary-border)]">"Guardar"</span> para crear tu primera combinación.
               </p>
             </div>
           ) : (
@@ -176,18 +176,18 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                 return (
                   <div
                     key={outfit.id}
-                    className="group bg-white border-2 border-[#E5E3ED] hover:border-[#7446E8] rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition-all relative overflow-hidden"
+                    className="group bg-[var(--panel-card-bg)] border-[3px] border-[var(--panel-border-soft)] hover:border-[var(--primary-border)] rounded-[20px_3px_20px_3px] p-4 flex flex-col justify-between gap-3 shadow-[var(--bevel-btn-secondary)] hover:brightness-110 transition-all relative overflow-hidden"
                   >
                     {/* Fila Superior: Nombre y Botón Eliminar */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h4
-                          className="text-sm font-black text-[#252137] tracking-tight truncate group-hover:text-[#7446E8] transition-colors"
+                          className="text-sm font-black text-[var(--text-main)] tracking-tight truncate group-hover:text-[var(--primary-border)] transition-colors"
                           title={outfit.name}
                         >
                           {outfit.name}
                         </h4>
-                        <span className="text-[10px] font-bold text-stone-400">
+                        <span className="text-[10px] font-bold text-[var(--text-dim)]">
                           {formatDate(outfit.createdAt)}
                         </span>
                       </div>
@@ -200,7 +200,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                             await onDeleteOutfit(outfit.id);
                           }
                         }}
-                        className="text-stone-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                        className="text-[var(--text-dim)] hover:text-[var(--accent-crimson)] p-1.5 rounded-[10px_2px_10px_2px] hover:bg-[var(--accent-crimson-soft)] transition-colors cursor-pointer"
                         title="Eliminar este outfit"
                       >
                         <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -211,7 +211,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
 
                     {/* Centro: Vista previa fiel del avatar con TODOS los cosméticos aplicados */}
                     <div className="flex items-center gap-3">
-                      <div className="relative w-24 h-24 rounded-2xl bg-[#F8F7FC] border border-[#E5E3ED] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                      <div className="relative w-24 h-24 rounded-[14px_3px_14px_3px] bg-[var(--panel-inset-bg)] border border-[var(--panel-border-soft)] flex items-center justify-center overflow-hidden shrink-0 shadow-[var(--bevel-inset)]">
                         {/* Base del Mango con soporte para rasgos procedurales */}
                         <ToonixPreviewer
                           baseImageUrl={baseBodyUrl}
@@ -237,41 +237,41 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
 
                       {/* Resumen detallado de todos los cosméticos aplicados */}
                       <div className="flex-1 min-w-0 text-[11px] space-y-1">
-                        <div className="text-stone-600 font-bold truncate">
+                        <div className="text-[var(--text-soft)] font-bold truncate">
                           🥭 {bodyId.replace('_', ' ')}
                         </div>
                         {resolvedMap['peinado'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             💇 {resolvedMap['peinado'].name}
                           </div>
                         )}
                         {resolvedMap['rostro'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👁 {resolvedMap['rostro'].name}
                           </div>
                         )}
                         {manifest?.eyesStyle && manifest.eyesStyle !== 'none' && !resolvedMap['rostro'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👁 Ojos: {manifest.eyesStyle}
                           </div>
                         )}
                         {resolvedMap['boca'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👄 {resolvedMap['boca'].name}
                           </div>
                         )}
                         {manifest?.mouthStyle && manifest.mouthStyle !== 'none' && !resolvedMap['boca'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👄 Boca: {manifest.mouthStyle}
                           </div>
                         )}
                         {resolvedMap['ropa_superior'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👕 {resolvedMap['ropa_superior'].name}
                           </div>
                         )}
                         {resolvedMap['accesorios'] && (
-                          <div className="text-stone-600 font-medium truncate">
+                          <div className="text-[var(--text-soft)] font-medium truncate">
                             👓 {resolvedMap['accesorios'].name}
                           </div>
                         )}
@@ -282,7 +282,7 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectOutfit(outfit)}
-                      className="w-full bg-[#7446E8] hover:bg-[#6335D7] text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+                      className="w-full tactile-btn-purple text-xs font-bold py-2 px-3 transition-all cursor-pointer"
                     >
                       <span>⚡</span>
                       <span>Cargar Outfit</span>
@@ -295,11 +295,11 @@ export const SavedOutfitsModal: React.FC<SavedOutfitsModalProps> = ({
         </div>
 
         {/* Pie del modal: Limpio, sólo botón Cerrar */}
-        <div className="px-6 py-3 border-t border-[#E5E3ED] bg-[#FAF9FD] flex justify-end items-center">
+        <div className="px-6 py-3 border-t border-[var(--panel-border-faint)] bg-[var(--panel-card-bg)] flex justify-end items-center">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-white border border-[#E5E3ED] text-stone-700 font-bold rounded-xl hover:bg-stone-50 transition-colors cursor-pointer"
+            className="tactile-btn-dark px-4 py-2 text-xs font-bold cursor-pointer"
           >
             Cerrar
           </button>
